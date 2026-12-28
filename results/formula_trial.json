@@ -1,0 +1,65 @@
+{
+ "earlier_steps": {
+  "xgboost": 0.844,
+  "forest_mix": 0.866,
+  "old_formula": 0.849,
+  "self_check": 0.855,
+  "equal": 0.859
+ },
+ "bitcoin": [
+  {
+   "setup": "1-4-8",
+   "label": "Aurora Bank confirms fraud first",
+   "now": 0.8836,
+   "forest": 0.8574,
+   "self_check": 0.856,
+   "alone_now": 0.8691,
+   "alone_forest": 0.851
+  },
+  {
+   "setup": "8-1-4",
+   "label": "Borealis Credit confirms fraud first",
+   "now": 0.848,
+   "forest": 0.8271,
+   "self_check": 0.8267,
+   "alone_now": 0.8243,
+   "alone_forest": 0.803
+  },
+  {
+   "setup": "4-8-1",
+   "label": "Cobalt Trust confirms fraud first",
+   "now": 0.8336,
+   "forest": 0.818,
+   "self_check": 0.8178,
+   "alone_now": 0.8312,
+   "alone_forest": 0.8139
+  },
+  {
+   "setup": "1-1-1",
+   "label": "All banks confirm quickly",
+   "now": 0.8842,
+   "forest": 0.8578,
+   "self_check": 0.8574,
+   "alone_now": 0.8766,
+   "alone_forest": 0.8568
+  }
+ ],
+ "cards": [
+  {
+   "test": "as_it_is",
+   "now": 0.7853,
+   "forest": 0.7548,
+   "self_check": 0.7595,
+   "equal_now": 0.8101,
+   "equal_forest": 0.8026
+  },
+  {
+   "test": "new_fraud",
+   "now": 0.6699,
+   "forest": 0.6475,
+   "self_check": 0.648,
+   "equal_now": 0.7262,
+   "equal_forest": 0.7133
+  }
+ ]
+}

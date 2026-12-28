@@ -1,0 +1,361 @@
+--- a/ml/trees.py
++++ b/ml/trees.py
+@@ -2,6 +2,8 @@
+ import xgboost as xgb
+ 
+ HALF_LIFE = 8        # a label that is 8 steps old counts half as much as a new one
++FOREST_HALF_LIFE = 16        # the random forest forgets more slowly
++FOREST_SHARE = 0.75          # tabular teacher = 75% random forest + 25% XGBoost (chosen on steps 23-34, docs/formula_plan.md)
+ 
+ 
+ def age_weight(step, now):
+@@ -20,3 +22,14 @@
+     model = xgb.XGBRegressor(objective="reg:logistic", n_estimators=150, max_depth=6, learning_rate=0.2, max_bin=64,
+                              colsample_bytree=0.3, tree_method="hist", n_jobs=jobs, random_state=seed)
+     return model.fit(x, answers, sample_weight=importance)
++
++
++def train_forest(x, y, step, now, seed=0):
++    """A bank's random forest: 100 deep trees that vote. On our earlier time steps it beat XGBoost alone."""
++    from sklearn.ensemble import RandomForestClassifier     # only the experiments need scikit-learn
++    model = RandomForestClassifier(n_estimators=100, max_features="sqrt", n_jobs=1, random_state=seed)
++    return model.fit(x, y, sample_weight=0.5 ** ((now - step) / FOREST_HALF_LIFE))
++
++
++def tabular_answer(forest, boost, x):
++    return FOREST_SHARE * forest.predict_proba(x)[:, 1] + (1 - FOREST_SHARE) * boost.predict_proba(x)[:, 1]
+--- a/ml/teachers.py
++++ b/ml/teachers.py
+@@ -9,6 +9,7 @@
+ import argparse
+ import time
+ 
++import joblib
+ import numpy as np
+ import scipy.sparse as sp
+ import torch
+@@ -16,7 +17,7 @@
+ 
+ from config import BANKS, FIRST_LIVE_STEP, LAST_STEP, MAX_DELAY, SHARED, WORK
+ from models import GraphTransformerTeacher, linked_sequences
+-from trees import age_weight, train_tree_teacher
++from trees import age_weight, tabular_answer, train_forest, train_tree_teacher
+ 
+ HORIZONS = list(range(FIRST_LIVE_STEP - MAX_DELAY - 1, LAST_STEP))   # 26 .. 48
+ 
+@@ -35,6 +36,18 @@
+     return WORK / f"tree_{seed}_{bank}_{horizon}.ubj"
+ 
+ 
++def forest_file(seed, bank, horizon):
++    return WORK / f"forest_{seed}_{bank}_{horizon}.joblib"
++
++
++def tabular_predictions(g, seed, k, h, boost, nodes):
++    """Trains the random forest of one bank and horizon and returns the tabular teacher's answers."""
++    known = np.where((g["owner"] == k) & (g["y"] >= 0) & (g["step"] <= h))[0]
++    forest = train_forest(g["x"][known], g["y"][known], g["step"][known], h, seed)
++    joblib.dump(forest, forest_file(seed, k, h), compress=3)
++    return tabular_answer(forest, boost, g["x"][nodes])
++
++
+ def neighbourhood(adjacency, batch):
+     """The batch, its links and its links' links: all a two-layer graph model needs to look at."""
+     keep = np.zeros(adjacency.shape[0], dtype=bool)
+@@ -103,7 +116,7 @@
+             known = np.where(mine & (g["y"] >= 0) & (g["step"] <= h))[0]
+             tree_teacher = train_tree_teacher(g["x"][known], g["y"][known], g["step"][known], h, seed)
+             tree_teacher.save_model(tree_file(seed, k, h))
+-            tree[i] = tree_teacher.predict_proba(g["x"][nodes])[:, 1]
++            tree[i] = tabular_predictions(g, seed, k, h, tree_teacher, nodes)
+             w = age_weight(g["step"], h)
+             train_graph_teacher(model, opt, x, adjacency, seq, g["y"], w, known, 300 if i == 0 else 40, rng)
+             rate = (w[known] * g["y"][known]).sum() / w[known].sum()
+@@ -113,9 +126,24 @@
+         print(f"split {seed}, {BANKS[k]}: {len(HORIZONS)} training rounds in {time.time() - start:.0f} s", flush=True)
+ 
+ 
++def add_forests(seed, bank):
++    """Gives already trained teachers their random forest, without training the XGBoost and graph teachers again."""
++    import xgboost as xgb
++    g, file = load(seed), WORK / f"teachers_{seed}_{bank}.npz"
++    with np.load(file) as f:
++        old = {k: f[k] for k in f.files}
++    for i, h in enumerate(HORIZONS):
++        boost = xgb.XGBClassifier(n_jobs=1)
++        boost.load_model(tree_file(seed, bank, h))
++        old["tree"][i] = tabular_predictions(g, seed, bank, h, boost, old["nodes"])
++    np.savez(file, **old)
++    print(f"split {seed}, {BANKS[bank]}: forests added", flush=True)
++
++
+ if __name__ == "__main__":
+     args = argparse.ArgumentParser()
+     args.add_argument("--seed", type=int, default=0)
+     args.add_argument("--bank", type=int, default=None)
++    args.add_argument("--forests-only", action="store_true")
+     a = args.parse_args()
+-    main(a.seed, a.bank)
++    add_forests(a.seed, a.bank) if a.forests_only else main(a.seed, a.bank)
+--- a/ml/simulate.py
++++ b/ml/simulate.py
+@@ -10,6 +10,7 @@
+ import json
+ import time
+ 
++import joblib
+ import numpy as np
+ import torch
+ import xgboost as xgb
+@@ -18,8 +19,8 @@
+ from config import BANKS, FIRST_LIVE_STEP, LAST_STEP, SHARED, WORK
+ from models import neighbour_mean
+ from student import GraphStudent
+-from teachers import HORIZONS, load, tree_file
+-from trees import train_tree_student
++from teachers import HORIZONS, forest_file, load, tree_file
++from trees import tabular_answer, train_tree_student
+ 
+ PRACTICE = 40000
+ # method: (trust banks by recent experience, weight per transaction, fraud-aware lessons, practice, student)
+@@ -66,9 +67,10 @@
+ 
+     def tree_teacher(self, k, h):
+         if (k, h) not in self._trees:
+-            model = xgb.XGBClassifier(n_jobs=1)
+-            model.load_model(tree_file(self.seed, k, h))
+-            self._trees[k, h] = model
++            boost = xgb.XGBClassifier(n_jobs=1)
++            boost.load_model(tree_file(self.seed, k, h))
++            forest = joblib.load(forest_file(self.seed, k, h))
++            self._trees[k, h] = lambda q, forest=forest, boost=boost: tabular_answer(forest, boost, q)
+         return self._trees[k, h]
+ 
+     def bank_answers(self, known, rows):
+@@ -127,7 +129,7 @@
+                 pick = importance if fraud_aware else np.ones(len(rows))
+                 extra = trust.practice_questions(x, pick, PRACTICE, rng)
+                 # made-up transactions have no links, so only the XGBoost teachers can answer them
+-                p2 = np.stack([self.tree_teacher(k, h).predict_proba(extra)[:, 1] for k, h in enumerate(known)])
++                p2 = np.stack([self.tree_teacher(k, h)(extra) for k, h in enumerate(known)])
+                 x, answer = np.vstack([x, extra]), np.r_[answer, merge(p2, bank_trust)]
+                 near, weight = np.vstack([near, np.zeros_like(extra)]), np.r_[weight, np.ones(PRACTICE)]
+             now = test_rows[self.step[test_rows] == t]
+--- a/ml/evaluate.py
++++ b/ml/evaluate.py
+@@ -14,7 +14,7 @@
+ from config import BANKS, FIRST_LIVE_STEP, LAST_STEP, RESULTS, SHARED, SHIFT_STEP, WORK
+ from simulate import CONDITIONS, out_file
+ from teachers import load
+-from trees import age_weight
++from trees import age_weight, tabular_answer, train_forest
+ 
+ SEEDS = range(5)
+ SETUPS = {"1-4-8": "Aurora Bank confirms fraud first", "8-1-4": "Borealis Credit confirms fraud first",
+@@ -26,7 +26,7 @@
+ 
+ def pooled_reference(g, rows, delays, seed):
+     """Not allowed in real life: one model trained on all banks' raw data. It shows what privacy costs us."""
+-    cache = WORK / f"pooled_{seed}_{'-'.join(map(str, delays))}.npy"
++    cache = WORK / f"pooled_forest_{seed}_{'-'.join(map(str, delays))}.npy"
+     if cache.exists():
+         return np.load(cache)
+     risk = np.zeros(len(rows))
+@@ -37,8 +37,9 @@
+         model = xgb.XGBClassifier(n_estimators=200, max_depth=6, learning_rate=0.1, subsample=0.8, colsample_bytree=0.3,
+                                   tree_method="hist", n_jobs=1, random_state=seed)
+         model.fit(g["x"][known], g["y"][known], sample_weight=age_weight(g["step"][known], t))
++        forest = train_forest(g["x"][known], g["y"][known], g["step"][known], t, seed)     # as strong as the banks' teachers
+         now = g["step"][rows] == t
+-        risk[now] = model.predict_proba(g["x"][rows[now]])[:, 1]
++        risk[now] = tabular_answer(forest, model, g["x"][rows[now]])
+     np.save(cache, risk)
+     return risk
+ 
+@@ -70,6 +71,7 @@
+ 
+ 
+ PAIRS = {          # what we compare, always on the same split and the same transactions
++    "checked": ("checked", "finshield"), "checked_equal": ("checked", "equal"), "checked_alone": ("checked", "alone"),
+     "alone": ("finshield", "alone"), "temporal": ("temporal", "equal"),
+     "per_transaction": ("temporal_tx", "temporal"), "fraud_aware": ("finshield", "temporal_tx"), "practice": ("finshield", "no_practice"),
+     "published": ("finshield", "fed_et"), "audit": ("liar_audited", "liar"),
+@@ -135,7 +137,7 @@
+ 
+ 
+ def main():
+-    scores, steps, trust_history, gains, watch, alarms, workload, caught = {}, {}, {}, {}, {}, {}, {}, {}
++    scores, steps, trust_history, gains, watch, alarms, workload, caught, chose_equal = {}, {}, {}, {}, {}, {}, {}, {}, {}
+     for setup in SETUPS:
+         delays = [int(d) for d in setup.split("-")]
+         found = {}
+@@ -154,6 +156,11 @@
+                         "never_retrained": runs["equal"]["never_retrained"], "alone": full["alone"],
+                         "teachers": full["teachers"], "teachers_equal": runs["equal"]["teachers"],
+                         "pooled": pooled_reference(g, rows, delays, seed)}
++            # novelty 5: each bank checks which of the two students worked on its latest confirmed frauds
++            answers["checked"], choice = trust.self_checked(y, full["alone"], [full["risk"], runs["equal"]["risk"]],
++                                                            step, bank, delays, own_trust(full, step, bank))
++            if seed == 0:
++                chose_equal[setup] = [{"step": t, "banks": [int(choice[(step == t) & (bank == k)].max(initial=0)) for k in range(len(BANKS))]} for t in STEPS]
+             look = fraud_watch(y, full["alone"], step, bank, delays)
+             flat = [b for row in look for b in row["banks"] if b["warning"]]
+             before, after = (sum((b["of_step"] >= SHIFT_STEP) == late for b in flat) for late in (False, True))
+@@ -161,7 +168,7 @@
+                 "first": min((row["step"] for row in look if any(b["warning"] and b["of_step"] >= SHIFT_STEP for b in row["banks"])), default=None)})
+             if seed == 0:
+                 watch[setup] = look
+-            for name in ("never_retrained", "alone", "equal", "finshield"):
++            for name in ("never_retrained", "alone", "equal", "finshield", "checked"):
+                 workload.setdefault(setup, {}).setdefault(name, []).append(
+                     [int(y[top_share(answers[name], step, w) & (step >= SHIFT_STEP)].sum()) for w in WORKLOADS])
+             for name in ("liar_audited", "small_audited"):
+@@ -173,7 +180,7 @@
+                     m[f"pr_auc_bank_{k}"] = average_precision_score(y[bank == k], risk[bank == k])
+                 found.setdefault(name, []).append(m)
+             if seed == 0:
+-                steps[setup] = {m: by_step(y, answers[m], step) for m in ("never_retrained", "alone", "equal", "finshield")}
++                steps[setup] = {m: by_step(y, answers[m], step) for m in ("never_retrained", "alone", "equal", "finshield", "checked")}
+                 trust_history[setup] = json.loads(str(full["history"]))
+         scores[setup] = {name: summary(r) for name, r in found.items()}
+         gains[setup] = paired(found)
+@@ -183,13 +190,16 @@
+         for name, s in scores[setup].items():
+             print(f"  {name:16s} PR-AUC {s['pr_auc']:.3f} ±{s['pr_auc_sd']:.3f}  before {s['pr_auc_before']:.3f}  after {s['pr_auc_after']:.3f} ±{s['pr_auc_after_sd']:.3f}"
+                   f"  ROC {s['roc_auc']:.3f} F1 {s['f1']:.3f}  caught in top 5%: {s['caught']:.0f}/{s['frauds']:.0f}, after shift {s['caught_after']:.0f}/{s['frauds_after']:.0f}")
++        for extra in ("checked",):
++            scores[setup][extra]["wins_vs_equal"] = sum(a["pr_auc"] > b["pr_auc"] for a, b in zip(found[extra], found["equal"]))
++            scores[setup][extra]["wins_vs_alone"] = sum(a["pr_auc"] > b["pr_auc"] for a, b in zip(found[extra], found["alone"]))
+         print("  FinShield wins against equal / alone in", scores[setup]["finshield"]["wins_vs_equal"], "/",
+               scores[setup]["finshield"]["wins_vs_alone"], "of 5 splits")
+     RESULTS.mkdir(exist_ok=True)
+     (RESULTS / "results.json").write_text(json.dumps({
+         "banks": BANKS, "setups": SETUPS, "main_setup": MAIN, "splits": len(SEEDS), "shift_step": SHIFT_STEP,
+         "review_share": REVIEW_SHARE, "scores": scores, "steps": steps, "trust": trust_history,
+-        "gains": gains, "watch": watch, "alarms": alarms, "data_shift": data_shift(load(0)), "caught_in": caught,
++        "gains": gains, "watch": watch, "alarms": alarms, "data_shift": data_shift(load(0)), "caught_in": caught, "chose_equal": chose_equal,
+         "workload": {"shares": WORKLOADS, "found": {s: {n: np.mean(v, 0).round(1).tolist() for n, v in w.items()} for s, w in workload.items()}}}, indent=1))
+ 
+ 
+--- a/ml/second_dataset.py
++++ b/ml/second_dataset.py
+@@ -1,7 +1,7 @@
+ """Step 8. The same method on real card payments (ULB credit card dataset), with the settings we already had.
+ 
+ The plan was written before the first run: docs/second_dataset_plan.md. The data has no links between payments,
+-so the banks use only their XGBoost teachers. Everything else comes unchanged from trust.py and trees.py.
++so the banks use only their tabular teachers (random forest and XGBoost). Everything else comes unchanged from trust.py and trees.py.
+ """
+ import argparse
+ import json
+@@ -16,7 +16,7 @@
+ from config import BANKS, DATA, RESULTS, SHARED, SHARED_FRACTION, WORK
+ from evaluate import paired, summary
+ from simulate import PRACTICE
+-from trees import train_tree_student, train_tree_teacher
++from trees import tabular_answer, train_forest, train_tree_student, train_tree_teacher
+ 
+ URL = "https://storage.googleapis.com/download.tensorflow.org/data/creditcard.csv"
+ FIRST, LAST, NEW_FRAUD, REVIEW = 12, 23, 16, 0.005
+@@ -60,7 +60,9 @@
+     def teacher(k, last):
+         if (k, last) not in teachers:
+             mine = (owner == k) & (step <= last)
+-            teachers[k, last] = train_tree_teacher(x[mine], y[mine], step[mine], last, seed)
++            boost = train_tree_teacher(x[mine], y[mine], step[mine], last, seed)
++            forest = train_forest(x[mine], y[mine], step[mine], last, seed)
++            teachers[k, last] = lambda q: tabular_answer(forest, boost, q)
+         return teachers[k, last]
+ 
+     tested = np.where((owner != SHARED) & (step >= FIRST))[0]
+@@ -68,11 +70,12 @@
+     for setup, delays in SETUPS.items():
+         for name, (temporal, weighting, fraud_aware) in METHODS.items():
+             rng, risk, alone = np.random.default_rng(seed), np.zeros(len(y)), np.zeros(len(y))
++            said, weight_own = np.zeros(len(y)), np.zeros(len(y))      # the student's answer and the own-teacher share
+             for t in range(FIRST, LAST + 1):
+                 known = [t - d for d in delays]
+                 reports = np.array([np.where(np.arange(LAST + 1) <= h, frauds[k], 0) for k, h in enumerate(known)])
+                 share = trust.bank_trust(reports, t) if temporal else np.full(len(BANKS), 1 / len(BANKS))
+-                ask = lambda q: np.stack([teacher(k, h).predict_proba(q)[:, 1] for k, h in enumerate(known)])
++                ask = lambda q: np.stack([teacher(k, h)(q) for k, h in enumerate(known)])
+                 blend = lambda p: trust.blend(p, trust.fed_et_weights(p) if weighting == "fed_et" else
+                                               trust.transaction_weights(p, share) if weighting else np.repeat(share[:, None], p.shape[1], 1))
+                 rows = np.where((owner == SHARED) & (step <= t))[0]
+@@ -85,8 +88,13 @@
+                 now = np.where((owner != SHARED) & (step == t))[0]
+                 own = ask(x[now])[owner[now], np.arange(len(now))]
+                 alone[now] = own
+-                risk[now] = trust.live_score(own, student.predict(x[now]), share[owner[now]])
++                said[now], weight_own[now] = student.predict(x[now]), share[owner[now]]
++                risk[now] = trust.live_score(own, said[now], weight_own[now])
+             out[f"{setup}/{name}"], out[f"{setup}/alone"] = risk[tested], alone[tested]
++            out[f"{setup}/{name}/student"], out[f"{setup}/{name}/share"] = said[tested], weight_own[tested]
++        students = [out[f"{setup}/finshield/student"], out[f"{setup}/equal/student"]]
++        out[f"{setup}/checked"], _ = trust.self_checked(y[tested], alone[tested], students, step[tested], owner[tested],
++                                                        delays, out[f"{setup}/finshield/share"])
+     np.savez(WORK / f"cards_{test}_{seed}.npz", **out)
+ 
+ 
+@@ -107,9 +115,10 @@
+             found = {}
+             for seed in range(5):
+                 f = np.load(WORK / f"cards_{test}_{seed}.npz")
+-                for name in (*METHODS, "alone"):
++                for name in (*METHODS, "alone", "checked"):
+                     found.setdefault(name, []).append(measure(f["y"], f[f"{setup}/{name}"], f["step"]))
+             pairs = {f"against_{other}": ("finshield", other) for other in ("equal", "alone", "fed_et")}
++            pairs |= {f"checked_against_{other}": ("checked", other) for other in ("equal", "alone", "finshield")}
+             result.setdefault(test, {})[setup] = {"scores": {n: summary(r) for n, r in found.items()}, "gains": paired(found, pairs)}
+     (RESULTS / "second_dataset.json").write_text(json.dumps(result, indent=1))
+     for test, setups in result.items():
+--- a/ml/trust.py
++++ b/ml/trust.py
+@@ -1,4 +1,4 @@
+-"""Step 3. The central server decides whom to trust. This file holds the four novelties.
++"""Step 3. The central server decides whom to trust. This file holds the five novelties.
+ 
+ Inputs from each bank: its teachers' predictions on the shared transactions, and one small report:
+ how many frauds it confirmed in each time step so far. No customer data and no individual labels. Only a neutral auditor sees the few cases it opens.
+@@ -102,3 +102,41 @@
+     chance = importance / importance.sum()
+     first, second = rng.choice(len(x), (2, amount), p=chance)
+     return np.where(rng.random((amount, x.shape[1])) < mix, x[second], x[first])
++
++
++CHECK_STEPS = 8        # the newest confirmed time steps a bank checks its advice on
++CHECK_FRAUDS = 10      # fewer confirmed frauds than this prove nothing
++
++
++def self_checked(y, own, students, step, bank, delays, own_trust):
++    """Replays check_advice for every bank and step. At step t a bank knows the truth up to step t - delay only."""
++    risk, choice = np.zeros(len(y)), np.zeros(len(y), dtype=int)
++    for k, delay in enumerate(delays):
++        for t in np.unique(step):
++            past, here = (bank == k) & (step <= t - delay), (bank == k) & (step == t)
++            pick = check_advice(y[past], own[past], [s[past] for s in students], step[past], own_trust[past])
++            risk[here], choice[here] = live_score(own[here], students[pick][here], own_trust[here]), pick
++    return risk, choice
++
++
++def average_precision(y, risk):
++    """PR-AUC: how high the real frauds stand in the list."""
++    hit = np.asarray(y)[np.argsort(-np.asarray(risk), kind="stable")] == 1
++    return float((np.cumsum(hit) / np.arange(1, len(hit) + 1))[hit].mean()) if hit.any() else 0.0
++
++
++def check_advice(y, own, students, step, own_trust):
++    """NOVELTY 5, self-checked trust. Each bank asks: which advice worked on the frauds I confirmed lately?
++
++    The server offers two students: one that trusts recent experience and one that counts every bank the same.
++    All inputs are the bank's own confirmed payments, with the scores given when each payment arrived. The bank mixes
++    each student with its own teacher as usual and keeps the one with the better PR-AUC. Nothing leaves the bank.
++    Returns 0 or 1, or 0 (trust in recent experience) while there is too little proof.
++    """
++    if len(step) == 0:
++        return 0
++    use = step > step.max() - CHECK_STEPS
++    if (y[use] == 1).sum() < CHECK_FRAUDS:
++        return 0
++    worked = [average_precision(y[use], live_score(own[use], s[use], own_trust[use])) for s in students]
++    return int(np.argmax(worked))

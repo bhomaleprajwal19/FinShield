@@ -1,0 +1,5895 @@
+{
+ "banks": [
+  "Aurora Bank",
+  "Borealis Credit",
+  "Cobalt Trust"
+ ],
+ "setups": {
+  "1-4-8": "Aurora Bank confirms fraud first",
+  "8-1-4": "Borealis Credit confirms fraud first",
+  "4-8-1": "Cobalt Trust confirms fraud first",
+  "1-1-1": "All banks confirm quickly"
+ },
+ "main_setup": "1-4-8",
+ "splits": 5,
+ "shift_step": 43,
+ "review_share": 0.05,
+ "scores": {
+  "1-4-8": {
+   "equal": {
+    "pr_auc": 0.8547,
+    "pr_auc_sd": 0.0164,
+    "pr_auc_before": 0.9292,
+    "pr_auc_before_sd": 0.0059,
+    "pr_auc_after": 0.1507,
+    "pr_auc_after_sd": 0.0688,
+    "roc_auc": 0.9599,
+    "roc_auc_sd": 0.0057,
+    "f1": 0.84,
+    "f1_sd": 0.0092,
+    "precision": 0.9922,
+    "precision_sd": 0.0026,
+    "recall": 0.7284,
+    "recall_sd": 0.0126,
+    "frauds": 903.6,
+    "frauds_sd": 19.9575,
+    "frauds_after": 121.4,
+    "frauds_after_sd": 16.7571,
+    "caught": 411.8,
+    "caught_sd": 16.6943,
+    "caught_after": 42.2,
+    "caught_after_sd": 14.0606,
+    "pr_auc_bank_0": 0.864,
+    "pr_auc_bank_0_sd": 0.0073,
+    "pr_auc_bank_1": 0.7982,
+    "pr_auc_bank_1_sd": 0.0914,
+    "pr_auc_bank_2": 0.8923,
+    "pr_auc_bank_2_sd": 0.0528
+   },
+   "temporal": {
+    "pr_auc": 0.8838,
+    "pr_auc_sd": 0.016,
+    "pr_auc_before": 0.9352,
+    "pr_auc_before_sd": 0.0062,
+    "pr_auc_after": 0.3529,
+    "pr_auc_after_sd": 0.1378,
+    "roc_auc": 0.9704,
+    "roc_auc_sd": 0.0044,
+    "f1": 0.8436,
+    "f1_sd": 0.008,
+    "precision": 0.9922,
+    "precision_sd": 0.0024,
+    "recall": 0.7337,
+    "recall_sd": 0.011,
+    "frauds": 903.6,
+    "frauds_sd": 19.9575,
+    "frauds_after": 121.4,
+    "frauds_after_sd": 16.7571,
+    "caught": 430.2,
+    "caught_sd": 15.5467,
+    "caught_after": 60.6,
+    "caught_after_sd": 14.2408,
+    "pr_auc_bank_0": 0.8894,
+    "pr_auc_bank_0_sd": 0.0108,
+    "pr_auc_bank_1": 0.8476,
+    "pr_auc_bank_1_sd": 0.0624,
+    "pr_auc_bank_2": 0.9146,
+    "pr_auc_bank_2_sd": 0.0396
+   },
+   "temporal_tx": {
+    "pr_auc": 0.8852,
+    "pr_auc_sd": 0.0155,
+    "pr_auc_before": 0.9355,
+    "pr_auc_before_sd": 0.0061,
+    "pr_auc_after": 0.3585,
+    "pr_auc_after_sd": 0.133,
+    "roc_auc": 0.9706,
+    "roc_auc_sd": 0.0042,
+    "f1": 0.8432,
+    "f1_sd": 0.0081,
+    "precision": 0.9917,
+    "precision_sd": 0.0036,
+    "recall": 0.7334,
+    "recall_sd": 0.0105,
+    "frauds": 903.6,
+    "frauds_sd": 19.9575,
+    "frauds_after": 121.4,
+    "frauds_after_sd": 16.7571,
+    "caught": 432.0,
+    "caught_sd": 15.3786,
+    "caught_after": 62.4,
+    "caught_after_sd": 13.7405,
+    "pr_auc_bank_0": 0.8899,
+    "pr_auc_bank_0_sd": 0.0105,
+    "pr_auc_bank_1": 0.8498,
+    "pr_auc_bank_1_sd": 0.0635,
+    "pr_auc_bank_2": 0.9211,
+    "pr_auc_bank_2_sd": 0.0339
+   },
+   "finshield": {
+    "pr_auc": 0.8836,
+    "pr_auc_sd": 0.0153,
+    "pr_auc_before": 0.9349,
+    "pr_auc_before_sd": 0.0059,
+    "pr_auc_after": 0.3523,
+    "pr_auc_after_sd": 0.1333,
+    "roc_auc": 0.9699,
+    "roc_auc_sd": 0.0041,
+    "f1": 0.843,
+    "f1_sd": 0.0084,
+    "precision": 0.9916,
+    "precision_sd": 0.0028,
+    "recall": 0.7332,
+    "recall_sd": 0.0114,
+    "frauds": 903.6,
+    "frauds_sd": 19.9575,
+    "frauds_after": 121.4,
+    "frauds_after_sd": 16.7571,
+    "caught": 430.8,
+    "caught_sd": 14.3944,
+    "caught_after": 61.2,
+    "caught_after_sd": 13.6272,
+    "pr_auc_bank_0": 0.8891,
+    "pr_auc_bank_0_sd": 0.0106,
+    "pr_auc_bank_1": 0.8482,
+    "pr_auc_bank_1_sd": 0.0643,
+    "pr_auc_bank_2": 0.9165,
+    "pr_auc_bank_2_sd": 0.0308,
+    "wins_vs_equal": 5,
+    "wins_vs_alone": 5
+   },
+   "no_practice": {
+    "pr_auc": 0.8821,
+    "pr_auc_sd": 0.0169,
+    "pr_auc_before": 0.9345,
+    "pr_auc_before_sd": 0.0062,
+    "pr_auc_after": 0.3483,
+    "pr_auc_after_sd": 0.145,
+    "roc_auc": 0.969,
+    "roc_auc_sd": 0.005,
+    "f1": 0.8392,
+    "f1_sd": 0.0065,
+    "precision": 0.9925,
+    "precision_sd": 0.0034,
+    "recall": 0.727,
+    "recall_sd": 0.0087,
+    "frauds": 903.6,
+    "frauds_sd": 19.9575,
+    "frauds_after": 121.4,
+    "frauds_after_sd": 16.7571,
+    "caught": 430.0,
+    "caught_sd": 14.089,
+    "caught_after": 60.6,
+    "caught_after_sd": 13.2778,
+    "pr_auc_bank_0": 0.8899,
+    "pr_auc_bank_0_sd": 0.0111,
+    "pr_auc_bank_1": 0.8393,
+    "pr_auc_bank_1_sd": 0.0642,
+    "pr_auc_bank_2": 0.9066,
+    "pr_auc_bank_2_sd": 0.0422
+   },
+   "graph": {
+    "pr_auc": 0.856,
+    "pr_auc_sd": 0.026,
+    "pr_auc_before": 0.9224,
+    "pr_auc_before_sd": 0.009,
+    "pr_auc_after": 0.2527,
+    "pr_auc_after_sd": 0.125,
+    "roc_auc": 0.9559,
+    "roc_auc_sd": 0.0111,
+    "f1": 0.8294,
+    "f1_sd": 0.0056,
+    "precision": 0.9899,
+    "precision_sd": 0.003,
+    "recall": 0.7136,
+    "recall_sd": 0.0071,
+    "frauds": 903.6,
+    "frauds_sd": 19.9575,
+    "frauds_after": 121.4,
+    "frauds_after_sd": 16.7571,
+    "caught": 419.8,
+    "caught_sd": 15.0566,
+    "caught_after": 51.4,
+    "caught_after_sd": 14.8088,
+    "pr_auc_bank_0": 0.8723,
+    "pr_auc_bank_0_sd": 0.0189,
+    "pr_auc_bank_1": 0.7784,
+    "pr_auc_bank_1_sd": 0.102,
+    "pr_auc_bank_2": 0.8749,
+    "pr_auc_bank_2_sd": 0.0558
+   },
+   "fed_et": {
+    "pr_auc": 0.858,
+    "pr_auc_sd": 0.0152,
+    "pr_auc_before": 0.9303,
+    "pr_auc_before_sd": 0.0061,
+    "pr_auc_after": 0.1665,
+    "pr_auc_after_sd": 0.0771,
+    "roc_auc": 0.9613,
+    "roc_auc_sd": 0.0045,
+    "f1": 0.8387,
+    "f1_sd": 0.0093,
+    "precision": 0.994,
+    "precision_sd": 0.0021,
+    "recall": 0.7255,
+    "recall_sd": 0.0134,
+    "frauds": 903.6,
+    "frauds_sd": 19.9575,
+    "frauds_after": 121.4,
+    "frauds_after_sd": 16.7571,
+    "caught": 413.4,
+    "caught_sd": 17.4871,
+    "caught_after": 43.6,
+    "caught_after_sd": 13.4648,
+    "pr_auc_bank_0": 0.8699,
+    "pr_auc_bank_0_sd": 0.008,
+    "pr_auc_bank_1": 0.7969,
+    "pr_auc_bank_1_sd": 0.093,
+    "pr_auc_bank_2": 0.8906,
+    "pr_auc_bank_2_sd": 0.0511
+   },
+   "liar": {
+    "pr_auc": 0.8317,
+    "pr_auc_sd": 0.018,
+    "pr_auc_before": 0.923,
+    "pr_auc_before_sd": 0.0053,
+    "pr_auc_after": 0.0754,
+    "pr_auc_after_sd": 0.0225,
+    "roc_auc": 0.9438,
+    "roc_auc_sd": 0.0151,
+    "f1": 0.8345,
+    "f1_sd": 0.0129,
+    "precision": 0.9826,
+    "precision_sd": 0.004,
+    "recall": 0.7254,
+    "recall_sd": 0.0187,
+    "frauds": 903.6,
+    "frauds_sd": 19.9575,
+    "frauds_after": 121.4,
+    "frauds_after_sd": 16.7571,
+    "caught": 395.2,
+    "caught_sd": 13.9535,
+    "caught_after": 25.8,
+    "caught_after_sd": 12.0083,
+    "pr_auc_bank_0": 0.842,
+    "pr_auc_bank_0_sd": 0.0076,
+    "pr_auc_bank_1": 0.7701,
+    "pr_auc_bank_1_sd": 0.1048,
+    "pr_auc_bank_2": 0.8718,
+    "pr_auc_bank_2_sd": 0.0617
+   },
+   "liar_audited": {
+    "pr_auc": 0.8857,
+    "pr_auc_sd": 0.0145,
+    "pr_auc_before": 0.9352,
+    "pr_auc_before_sd": 0.006,
+    "pr_auc_after": 0.3699,
+    "pr_auc_after_sd": 0.1386,
+    "roc_auc": 0.9703,
+    "roc_auc_sd": 0.004,
+    "f1": 0.8441,
+    "f1_sd": 0.0073,
+    "precision": 0.9914,
+    "precision_sd": 0.0034,
+    "recall": 0.735,
+    "recall_sd": 0.0095,
+    "frauds": 903.6,
+    "frauds_sd": 19.9575,
+    "frauds_after": 121.4,
+    "frauds_after_sd": 16.7571,
+    "caught": 429.8,
+    "caught_sd": 16.1152,
+    "caught_after": 60.6,
+    "caught_after_sd": 14.188,
+    "pr_auc_bank_0": 0.8898,
+    "pr_auc_bank_0_sd": 0.0105,
+    "pr_auc_bank_1": 0.8544,
+    "pr_auc_bank_1_sd": 0.0603,
+    "pr_auc_bank_2": 0.9191,
+    "pr_auc_bank_2_sd": 0.0336
+   },
+   "small_liar": {
+    "pr_auc": 0.8778,
+    "pr_auc_sd": 0.0171,
+    "pr_auc_before": 0.9333,
+    "pr_auc_before_sd": 0.0057,
+    "pr_auc_after": 0.3172,
+    "pr_auc_after_sd": 0.1326,
+    "roc_auc": 0.9684,
+    "roc_auc_sd": 0.0043,
+    "f1": 0.8426,
+    "f1_sd": 0.0067,
+    "precision": 0.9919,
+    "precision_sd": 0.0026,
+    "recall": 0.7323,
+    "recall_sd": 0.0092,
+    "frauds": 903.6,
+    "frauds_sd": 19.9575,
+    "frauds_after": 121.4,
+    "frauds_after_sd": 16.7571,
+    "caught": 426.2,
+    "caught_sd": 15.1888,
+    "caught_after": 56.6,
+    "caught_after_sd": 13.7949,
+    "pr_auc_bank_0": 0.8856,
+    "pr_auc_bank_0_sd": 0.0102,
+    "pr_auc_bank_1": 0.8355,
+    "pr_auc_bank_1_sd": 0.0727,
+    "pr_auc_bank_2": 0.9079,
+    "pr_auc_bank_2_sd": 0.0402
+   },
+   "small_audited": {
+    "pr_auc": 0.8857,
+    "pr_auc_sd": 0.0145,
+    "pr_auc_before": 0.9352,
+    "pr_auc_before_sd": 0.006,
+    "pr_auc_after": 0.3699,
+    "pr_auc_after_sd": 0.1386,
+    "roc_auc": 0.9703,
+    "roc_auc_sd": 0.004,
+    "f1": 0.8441,
+    "f1_sd": 0.0073,
+    "precision": 0.9914,
+    "precision_sd": 0.0034,
+    "recall": 0.735,
+    "recall_sd": 0.0095,
+    "frauds": 903.6,
+    "frauds_sd": 19.9575,
+    "frauds_after": 121.4,
+    "frauds_after_sd": 16.7571,
+    "caught": 429.8,
+    "caught_sd": 16.1152,
+    "caught_after": 60.6,
+    "caught_after_sd": 14.188,
+    "pr_auc_bank_0": 0.8898,
+    "pr_auc_bank_0_sd": 0.0105,
+    "pr_auc_bank_1": 0.8544,
+    "pr_auc_bank_1_sd": 0.0603,
+    "pr_auc_bank_2": 0.9191,
+    "pr_auc_bank_2_sd": 0.0336
+   },
+   "counts_eps_1": {
+    "pr_auc": 0.8836,
+    "pr_auc_sd": 0.0153,
+    "pr_auc_before": 0.9348,
+    "pr_auc_before_sd": 0.0057,
+    "pr_auc_after": 0.3569,
+    "pr_auc_after_sd": 0.1351,
+    "roc_auc": 0.9702,
+    "roc_auc_sd": 0.0039,
+    "f1": 0.843,
+    "f1_sd": 0.0078,
+    "precision": 0.9908,
+    "precision_sd": 0.0033,
+    "recall": 0.7337,
+    "recall_sd": 0.0106,
+    "frauds": 903.6,
+    "frauds_sd": 19.9575,
+    "frauds_after": 121.4,
+    "frauds_after_sd": 16.7571,
+    "caught": 429.8,
+    "caught_sd": 14.7037,
+    "caught_after": 60.2,
+    "caught_after_sd": 13.6638,
+    "pr_auc_bank_0": 0.8891,
+    "pr_auc_bank_0_sd": 0.0108,
+    "pr_auc_bank_1": 0.8477,
+    "pr_auc_bank_1_sd": 0.0641,
+    "pr_auc_bank_2": 0.9155,
+    "pr_auc_bank_2_sd": 0.0328
+   },
+   "counts_eps_01": {
+    "pr_auc": 0.8829,
+    "pr_auc_sd": 0.0152,
+    "pr_auc_before": 0.9345,
+    "pr_auc_before_sd": 0.0059,
+    "pr_auc_after": 0.3486,
+    "pr_auc_after_sd": 0.13,
+    "roc_auc": 0.9696,
+    "roc_auc_sd": 0.0039,
+    "f1": 0.8432,
+    "f1_sd": 0.0081,
+    "precision": 0.9916,
+    "precision_sd": 0.003,
+    "recall": 0.7334,
+    "recall_sd": 0.0111,
+    "frauds": 903.6,
+    "frauds_sd": 19.9575,
+    "frauds_after": 121.4,
+    "frauds_after_sd": 16.7571,
+    "caught": 429.6,
+    "caught_sd": 14.8425,
+    "caught_after": 60.0,
+    "caught_after_sd": 13.1149,
+    "pr_auc_bank_0": 0.8885,
+    "pr_auc_bank_0_sd": 0.011,
+    "pr_auc_bank_1": 0.8455,
+    "pr_auc_bank_1_sd": 0.0665,
+    "pr_auc_bank_2": 0.9157,
+    "pr_auc_bank_2_sd": 0.0315
+   },
+   "answers_tenths": {
+    "pr_auc": 0.8827,
+    "pr_auc_sd": 0.0172,
+    "pr_auc_before": 0.9344,
+    "pr_auc_before_sd": 0.0061,
+    "pr_auc_after": 0.3615,
+    "pr_auc_after_sd": 0.1426,
+    "roc_auc": 0.9687,
+    "roc_auc_sd": 0.0043,
+    "f1": 0.8436,
+    "f1_sd": 0.009,
+    "precision": 0.9917,
+    "precision_sd": 0.0038,
+    "recall": 0.7341,
+    "recall_sd": 0.0121,
+    "frauds": 903.6,
+    "frauds_sd": 19.9575,
+    "frauds_after": 121.4,
+    "frauds_after_sd": 16.7571,
+    "caught": 429.2,
+    "caught_sd": 12.8725,
+    "caught_after": 59.8,
+    "caught_after_sd": 12.1532,
+    "pr_auc_bank_0": 0.8898,
+    "pr_auc_bank_0_sd": 0.0109,
+    "pr_auc_bank_1": 0.8423,
+    "pr_auc_bank_1_sd": 0.0662,
+    "pr_auc_bank_2": 0.9103,
+    "pr_auc_bank_2_sd": 0.0355
+   },
+   "answers_yes_no": {
+    "pr_auc": 0.8754,
+    "pr_auc_sd": 0.0185,
+    "pr_auc_before": 0.9343,
+    "pr_auc_before_sd": 0.0068,
+    "pr_auc_after": 0.2969,
+    "pr_auc_after_sd": 0.1458,
+    "roc_auc": 0.9577,
+    "roc_auc_sd": 0.0062,
+    "f1": 0.8423,
+    "f1_sd": 0.0071,
+    "precision": 0.9925,
+    "precision_sd": 0.0027,
+    "recall": 0.7317,
+    "recall_sd": 0.0098,
+    "frauds": 903.6,
+    "frauds_sd": 19.9575,
+    "frauds_after": 121.4,
+    "frauds_after_sd": 16.7571,
+    "caught": 427.2,
+    "caught_sd": 17.3695,
+    "caught_after": 57.8,
+    "caught_after_sd": 16.0219,
+    "pr_auc_bank_0": 0.8927,
+    "pr_auc_bank_0_sd": 0.0114,
+    "pr_auc_bank_1": 0.8053,
+    "pr_auc_bank_1_sd": 0.0844,
+    "pr_auc_bank_2": 0.8931,
+    "pr_auc_bank_2_sd": 0.0496
+   },
+   "half_life_1": {
+    "pr_auc": 0.8858,
+    "pr_auc_sd": 0.0164,
+    "pr_auc_before": 0.935,
+    "pr_auc_before_sd": 0.0059,
+    "pr_auc_after": 0.3754,
+    "pr_auc_after_sd": 0.1335,
+    "roc_auc": 0.9702,
+    "roc_auc_sd": 0.0041,
+    "f1": 0.8439,
+    "f1_sd": 0.0084,
+    "precision": 0.989,
+    "precision_sd": 0.0037,
+    "recall": 0.7359,
+    "recall_sd": 0.0112,
+    "frauds": 903.6,
+    "frauds_sd": 19.9575,
+    "frauds_after": 121.4,
+    "frauds_after_sd": 16.7571,
+    "caught": 431.0,
+    "caught_sd": 14.1774,
+    "caught_after": 61.8,
+    "caught_after_sd": 12.7945,
+    "pr_auc_bank_0": 0.8905,
+    "pr_auc_bank_0_sd": 0.0112,
+    "pr_auc_bank_1": 0.8526,
+    "pr_auc_bank_1_sd": 0.068,
+    "pr_auc_bank_2": 0.9183,
+    "pr_auc_bank_2_sd": 0.0334
+   },
+   "half_life_4": {
+    "pr_auc": 0.8775,
+    "pr_auc_sd": 0.0153,
+    "pr_auc_before": 0.9331,
+    "pr_auc_before_sd": 0.0064,
+    "pr_auc_after": 0.3111,
+    "pr_auc_after_sd": 0.1334,
+    "roc_auc": 0.9682,
+    "roc_auc_sd": 0.0042,
+    "f1": 0.8415,
+    "f1_sd": 0.0079,
+    "precision": 0.9934,
+    "precision_sd": 0.0027,
+    "recall": 0.7299,
+    "recall_sd": 0.0119,
+    "frauds": 903.6,
+    "frauds_sd": 19.9575,
+    "frauds_after": 121.4,
+    "frauds_after_sd": 16.7571,
+    "caught": 428.0,
+    "caught_sd": 15.8272,
+    "caught_after": 58.4,
+    "caught_after_sd": 13.3903,
+    "pr_auc_bank_0": 0.8838,
+    "pr_auc_bank_0_sd": 0.0095,
+    "pr_auc_bank_1": 0.8371,
+    "pr_auc_bank_1_sd": 0.0691,
+    "pr_auc_bank_2": 0.9108,
+    "pr_auc_bank_2_sd": 0.0404
+   },
+   "half_life_8": {
+    "pr_auc": 0.8684,
+    "pr_auc_sd": 0.0153,
+    "pr_auc_before": 0.9307,
+    "pr_auc_before_sd": 0.0069,
+    "pr_auc_after": 0.2453,
+    "pr_auc_after_sd": 0.1158,
+    "roc_auc": 0.9648,
+    "roc_auc_sd": 0.0045,
+    "f1": 0.8402,
+    "f1_sd": 0.0089,
+    "precision": 0.994,
+    "precision_sd": 0.0021,
+    "recall": 0.7277,
+    "recall_sd": 0.0137,
+    "frauds": 903.6,
+    "frauds_sd": 19.9575,
+    "frauds_after": 121.4,
+    "frauds_after_sd": 16.7571,
+    "caught": 424.0,
+    "caught_sd": 17.3205,
+    "caught_after": 54.2,
+    "caught_after_sd": 12.4579,
+    "pr_auc_bank_0": 0.8764,
+    "pr_auc_bank_0_sd": 0.0081,
+    "pr_auc_bank_1": 0.82,
+    "pr_auc_bank_1_sd": 0.0773,
+    "pr_auc_bank_2": 0.9054,
+    "pr_auc_bank_2_sd": 0.043
+   },
+   "student_only": {
+    "pr_auc": 0.8644,
+    "pr_auc_sd": 0.0105,
+    "pr_auc_before": 0.9283,
+    "pr_auc_before_sd": 0.006,
+    "pr_auc_after": 0.2225,
+    "pr_auc_after_sd": 0.0711,
+    "roc_auc": 0.9641,
+    "roc_auc_sd": 0.0031,
+    "f1": 0.8346,
+    "f1_sd": 0.0081,
+    "precision": 0.9936,
+    "precision_sd": 0.0024,
+    "recall": 0.7195,
+    "recall_sd": 0.0127,
+    "frauds": 903.6,
+    "frauds_sd": 19.9575,
+    "frauds_after": 121.4,
+    "frauds_after_sd": 16.7571,
+    "caught": 421.0,
+    "caught_sd": 12.8062,
+    "caught_after": 51.0,
+    "caught_after_sd": 11.3798,
+    "pr_auc_bank_0": 0.8628,
+    "pr_auc_bank_0_sd": 0.0042,
+    "pr_auc_bank_1": 0.8454,
+    "pr_auc_bank_1_sd": 0.0674,
+    "pr_auc_bank_2": 0.9172,
+    "pr_auc_bank_2_sd": 0.0306
+   },
+   "never_retrained": {
+    "pr_auc": 0.8161,
+    "pr_auc_sd": 0.01,
+    "pr_auc_before": 0.9246,
+    "pr_auc_before_sd": 0.0079,
+    "pr_auc_after": 0.0379,
+    "pr_auc_after_sd": 0.0057,
+    "roc_auc": 0.9356,
+    "roc_auc_sd": 0.0061,
+    "f1": 0.8378,
+    "f1_sd": 0.0066,
+    "precision": 0.9699,
+    "precision_sd": 0.0147,
+    "recall": 0.7375,
+    "recall_sd": 0.0114,
+    "frauds": 903.6,
+    "frauds_sd": 19.9575,
+    "frauds_after": 121.4,
+    "frauds_after_sd": 16.7571,
+    "caught": 374.6,
+    "caught_sd": 8.7636,
+    "caught_after": 5.8,
+    "caught_after_sd": 0.8367,
+    "pr_auc_bank_0": 0.8201,
+    "pr_auc_bank_0_sd": 0.0094,
+    "pr_auc_bank_1": 0.7637,
+    "pr_auc_bank_1_sd": 0.1056,
+    "pr_auc_bank_2": 0.88,
+    "pr_auc_bank_2_sd": 0.0637
+   },
+   "alone": {
+    "pr_auc": 0.8691,
+    "pr_auc_sd": 0.017,
+    "pr_auc_before": 0.9319,
+    "pr_auc_before_sd": 0.0073,
+    "pr_auc_after": 0.2542,
+    "pr_auc_after_sd": 0.1313,
+    "roc_auc": 0.9607,
+    "roc_auc_sd": 0.0068,
+    "f1": 0.8397,
+    "f1_sd": 0.0123,
+    "precision": 0.9792,
+    "precision_sd": 0.0092,
+    "recall": 0.735,
+    "recall_sd": 0.0144,
+    "frauds": 903.6,
+    "frauds_sd": 19.9575,
+    "frauds_after": 121.4,
+    "frauds_after_sd": 16.7571,
+    "caught": 420.4,
+    "caught_sd": 18.2975,
+    "caught_after": 52.4,
+    "caught_after_sd": 16.9056,
+    "pr_auc_bank_0": 0.8918,
+    "pr_auc_bank_0_sd": 0.0109,
+    "pr_auc_bank_1": 0.7958,
+    "pr_auc_bank_1_sd": 0.0898,
+    "pr_auc_bank_2": 0.8607,
+    "pr_auc_bank_2_sd": 0.061
+   },
+   "teachers": {
+    "pr_auc": 0.8936,
+    "pr_auc_sd": 0.0129,
+    "pr_auc_before": 0.9413,
+    "pr_auc_before_sd": 0.0057,
+    "pr_auc_after": 0.3749,
+    "pr_auc_after_sd": 0.1183,
+    "roc_auc": 0.974,
+    "roc_auc_sd": 0.003,
+    "f1": 0.845,
+    "f1_sd": 0.0063,
+    "precision": 0.9932,
+    "precision_sd": 0.0036,
+    "recall": 0.7354,
+    "recall_sd": 0.0081,
+    "frauds": 903.6,
+    "frauds_sd": 19.9575,
+    "frauds_after": 121.4,
+    "frauds_after_sd": 16.7571,
+    "caught": 430.8,
+    "caught_sd": 16.6193,
+    "caught_after": 61.6,
+    "caught_after_sd": 11.7175,
+    "pr_auc_bank_0": 0.8936,
+    "pr_auc_bank_0_sd": 0.0099,
+    "pr_auc_bank_1": 0.8752,
+    "pr_auc_bank_1_sd": 0.0568,
+    "pr_auc_bank_2": 0.9254,
+    "pr_auc_bank_2_sd": 0.031
+   },
+   "teachers_equal": {
+    "pr_auc": 0.8633,
+    "pr_auc_sd": 0.0118,
+    "pr_auc_before": 0.9324,
+    "pr_auc_before_sd": 0.0066,
+    "pr_auc_after": 0.1824,
+    "pr_auc_after_sd": 0.0593,
+    "roc_auc": 0.9643,
+    "roc_auc_sd": 0.0035,
+    "f1": 0.8412,
+    "f1_sd": 0.0061,
+    "precision": 0.9898,
+    "precision_sd": 0.0024,
+    "recall": 0.7314,
+    "recall_sd": 0.0099,
+    "frauds": 903.6,
+    "frauds_sd": 19.9575,
+    "frauds_after": 121.4,
+    "frauds_after_sd": 16.7571,
+    "caught": 419.8,
+    "caught_sd": 18.913,
+    "caught_after": 50.2,
+    "caught_after_sd": 11.9875,
+    "pr_auc_bank_0": 0.8655,
+    "pr_auc_bank_0_sd": 0.0036,
+    "pr_auc_bank_1": 0.8274,
+    "pr_auc_bank_1_sd": 0.0792,
+    "pr_auc_bank_2": 0.9123,
+    "pr_auc_bank_2_sd": 0.0324
+   },
+   "pooled": {
+    "pr_auc": 0.9017,
+    "pr_auc_sd": 0.0103,
+    "pr_auc_before": 0.9436,
+    "pr_auc_before_sd": 0.0066,
+    "pr_auc_after": 0.4555,
+    "pr_auc_after_sd": 0.0932,
+    "roc_auc": 0.9779,
+    "roc_auc_sd": 0.0019,
+    "f1": 0.8581,
+    "f1_sd": 0.0093,
+    "precision": 0.9834,
+    "precision_sd": 0.0027,
+    "recall": 0.7612,
+    "recall_sd": 0.015,
+    "frauds": 903.6,
+    "frauds_sd": 19.9575,
+    "frauds_after": 121.4,
+    "frauds_after_sd": 16.7571,
+    "caught": 436.6,
+    "caught_sd": 17.8129,
+    "caught_after": 67.2,
+    "caught_after_sd": 13.5536,
+    "pr_auc_bank_0": 0.9,
+    "pr_auc_bank_0_sd": 0.0094,
+    "pr_auc_bank_1": 0.8958,
+    "pr_auc_bank_1_sd": 0.0455,
+    "pr_auc_bank_2": 0.9276,
+    "pr_auc_bank_2_sd": 0.0296
+   }
+  },
+  "8-1-4": {
+   "equal": {
+    "pr_auc": 0.8356,
+    "pr_auc_sd": 0.0125,
+    "pr_auc_before": 0.9199,
+    "pr_auc_before_sd": 0.0056,
+    "pr_auc_after": 0.1163,
+    "pr_auc_after_sd": 0.0747,
+    "roc_auc": 0.9485,
+    "roc_auc_sd": 0.0065,
+    "f1": 0.835,
+    "f1_sd": 0.005,
+    "precision": 0.9832,
+    "precision_sd": 0.0053,
+    "recall": 0.7257,
+    "recall_sd": 0.009,
+    "frauds": 903.6,
+    "frauds_sd": 19.9575,
+    "frauds_after": 121.4,
+    "frauds_after_sd": 16.7571,
+    "caught": 398.6,
+    "caught_sd": 15.4208,
+    "caught_after": 29.4,
+    "caught_after_sd": 10.0648,
+    "pr_auc_bank_0": 0.8395,
+    "pr_auc_bank_0_sd": 0.0195,
+    "pr_auc_bank_1": 0.7916,
+    "pr_auc_bank_1_sd": 0.0913,
+    "pr_auc_bank_2": 0.8868,
+    "pr_auc_bank_2_sd": 0.0645
+   },
+   "finshield": {
+    "pr_auc": 0.848,
+    "pr_auc_sd": 0.0148,
+    "pr_auc_before": 0.9252,
+    "pr_auc_before_sd": 0.0081,
+    "pr_auc_after": 0.1203,
+    "pr_auc_after_sd": 0.0704,
+    "roc_auc": 0.9526,
+    "roc_auc_sd": 0.0075,
+    "f1": 0.8349,
+    "f1_sd": 0.0086,
+    "precision": 0.9924,
+    "precision_sd": 0.0031,
+    "recall": 0.7207,
+    "recall_sd": 0.0124,
+    "frauds": 903.6,
+    "frauds_sd": 19.9575,
+    "frauds_after": 121.4,
+    "frauds_after_sd": 16.7571,
+    "caught": 400.4,
+    "caught_sd": 16.2573,
+    "caught_after": 30.6,
+    "caught_after_sd": 10.8305,
+    "pr_auc_bank_0": 0.8522,
+    "pr_auc_bank_0_sd": 0.0222,
+    "pr_auc_bank_1": 0.8082,
+    "pr_auc_bank_1_sd": 0.0831,
+    "pr_auc_bank_2": 0.9003,
+    "pr_auc_bank_2_sd": 0.0688,
+    "wins_vs_equal": 5,
+    "wins_vs_alone": 5
+   },
+   "fed_et": {
+    "pr_auc": 0.8352,
+    "pr_auc_sd": 0.0116,
+    "pr_auc_before": 0.9203,
+    "pr_auc_before_sd": 0.0056,
+    "pr_auc_after": 0.1071,
+    "pr_auc_after_sd": 0.0616,
+    "roc_auc": 0.9485,
+    "roc_auc_sd": 0.0044,
+    "f1": 0.8373,
+    "f1_sd": 0.0031,
+    "precision": 0.9889,
+    "precision_sd": 0.005,
+    "recall": 0.7261,
+    "recall_sd": 0.0063,
+    "frauds": 903.6,
+    "frauds_sd": 19.9575,
+    "frauds_after": 121.4,
+    "frauds_after_sd": 16.7571,
+    "caught": 397.6,
+    "caught_sd": 11.5456,
+    "caught_after": 28.4,
+    "caught_after_sd": 7.4364,
+    "pr_auc_bank_0": 0.8383,
+    "pr_auc_bank_0_sd": 0.0169,
+    "pr_auc_bank_1": 0.7935,
+    "pr_auc_bank_1_sd": 0.0905,
+    "pr_auc_bank_2": 0.8857,
+    "pr_auc_bank_2_sd": 0.0639
+   },
+   "student_only": {
+    "pr_auc": 0.8446,
+    "pr_auc_sd": 0.0181,
+    "pr_auc_before": 0.9243,
+    "pr_auc_before_sd": 0.0084,
+    "pr_auc_after": 0.1124,
+    "pr_auc_after_sd": 0.0855,
+    "roc_auc": 0.951,
+    "roc_auc_sd": 0.0079,
+    "f1": 0.8317,
+    "f1_sd": 0.0067,
+    "precision": 0.9911,
+    "precision_sd": 0.0042,
+    "recall": 0.7165,
+    "recall_sd": 0.0099,
+    "frauds": 903.6,
+    "frauds_sd": 19.9575,
+    "frauds_after": 121.4,
+    "frauds_after_sd": 16.7571,
+    "caught": 396.8,
+    "caught_sd": 19.2276,
+    "caught_after": 27.2,
+    "caught_after_sd": 14.3944,
+    "pr_auc_bank_0": 0.8501,
+    "pr_auc_bank_0_sd": 0.0275,
+    "pr_auc_bank_1": 0.7935,
+    "pr_auc_bank_1_sd": 0.0877,
+    "pr_auc_bank_2": 0.9012,
+    "pr_auc_bank_2_sd": 0.0701
+   },
+   "never_retrained": {
+    "pr_auc": 0.8132,
+    "pr_auc_sd": 0.0095,
+    "pr_auc_before": 0.9229,
+    "pr_auc_before_sd": 0.006,
+    "pr_auc_after": 0.0323,
+    "pr_auc_after_sd": 0.0029,
+    "roc_auc": 0.9301,
+    "roc_auc_sd": 0.0084,
+    "f1": 0.8374,
+    "f1_sd": 0.0077,
+    "precision": 0.9773,
+    "precision_sd": 0.0047,
+    "recall": 0.7327,
+    "recall_sd": 0.0132,
+    "frauds": 903.6,
+    "frauds_sd": 19.9575,
+    "frauds_after": 121.4,
+    "frauds_after_sd": 16.7571,
+    "caught": 373.8,
+    "caught_sd": 8.7006,
+    "caught_after": 5.4,
+    "caught_after_sd": 1.1402,
+    "pr_auc_bank_0": 0.8164,
+    "pr_auc_bank_0_sd": 0.0119,
+    "pr_auc_bank_1": 0.7643,
+    "pr_auc_bank_1_sd": 0.1021,
+    "pr_auc_bank_2": 0.8773,
+    "pr_auc_bank_2_sd": 0.0625
+   },
+   "alone": {
+    "pr_auc": 0.8243,
+    "pr_auc_sd": 0.0111,
+    "pr_auc_before": 0.9078,
+    "pr_auc_before_sd": 0.0075,
+    "pr_auc_after": 0.1248,
+    "pr_auc_after_sd": 0.0713,
+    "roc_auc": 0.9388,
+    "roc_auc_sd": 0.0063,
+    "f1": 0.8089,
+    "f1_sd": 0.0078,
+    "precision": 0.9349,
+    "precision_sd": 0.0351,
+    "recall": 0.7136,
+    "recall_sd": 0.0147,
+    "frauds": 903.6,
+    "frauds_sd": 19.9575,
+    "frauds_after": 121.4,
+    "frauds_after_sd": 16.7571,
+    "caught": 398.0,
+    "caught_sd": 10.1735,
+    "caught_after": 31.6,
+    "caught_after_sd": 7.3689,
+    "pr_auc_bank_0": 0.8213,
+    "pr_auc_bank_0_sd": 0.01,
+    "pr_auc_bank_1": 0.8096,
+    "pr_auc_bank_1_sd": 0.0785,
+    "pr_auc_bank_2": 0.8737,
+    "pr_auc_bank_2_sd": 0.0629
+   },
+   "teachers": {
+    "pr_auc": 0.8624,
+    "pr_auc_sd": 0.0172,
+    "pr_auc_before": 0.9316,
+    "pr_auc_before_sd": 0.0069,
+    "pr_auc_after": 0.1597,
+    "pr_auc_after_sd": 0.0905,
+    "roc_auc": 0.961,
+    "roc_auc_sd": 0.006,
+    "f1": 0.8429,
+    "f1_sd": 0.0079,
+    "precision": 0.9928,
+    "precision_sd": 0.0034,
+    "recall": 0.7324,
+    "recall_sd": 0.0113,
+    "frauds": 903.6,
+    "frauds_sd": 19.9575,
+    "frauds_after": 121.4,
+    "frauds_after_sd": 16.7571,
+    "caught": 411.8,
+    "caught_sd": 17.8522,
+    "caught_after": 41.8,
+    "caught_after_sd": 13.1034,
+    "pr_auc_bank_0": 0.8676,
+    "pr_auc_bank_0_sd": 0.0217,
+    "pr_auc_bank_1": 0.8146,
+    "pr_auc_bank_1_sd": 0.0825,
+    "pr_auc_bank_2": 0.9071,
+    "pr_auc_bank_2_sd": 0.0645
+   },
+   "teachers_equal": {
+    "pr_auc": 0.8481,
+    "pr_auc_sd": 0.0154,
+    "pr_auc_before": 0.9247,
+    "pr_auc_before_sd": 0.0059,
+    "pr_auc_after": 0.1512,
+    "pr_auc_after_sd": 0.0928,
+    "roc_auc": 0.955,
+    "roc_auc_sd": 0.0056,
+    "f1": 0.8396,
+    "f1_sd": 0.005,
+    "precision": 0.9877,
+    "precision_sd": 0.0035,
+    "recall": 0.7301,
+    "recall_sd": 0.008,
+    "frauds": 903.6,
+    "frauds_sd": 19.9575,
+    "frauds_after": 121.4,
+    "frauds_after_sd": 16.7571,
+    "caught": 408.2,
+    "caught_sd": 16.3768,
+    "caught_after": 38.6,
+    "caught_after_sd": 11.4368,
+    "pr_auc_bank_0": 0.8521,
+    "pr_auc_bank_0_sd": 0.02,
+    "pr_auc_bank_1": 0.8019,
+    "pr_auc_bank_1_sd": 0.0885,
+    "pr_auc_bank_2": 0.8974,
+    "pr_auc_bank_2_sd": 0.0624
+   },
+   "pooled": {
+    "pr_auc": 0.8717,
+    "pr_auc_sd": 0.0155,
+    "pr_auc_before": 0.9322,
+    "pr_auc_before_sd": 0.0073,
+    "pr_auc_after": 0.2525,
+    "pr_auc_after_sd": 0.1556,
+    "roc_auc": 0.9632,
+    "roc_auc_sd": 0.005,
+    "f1": 0.8497,
+    "f1_sd": 0.0152,
+    "precision": 0.9738,
+    "precision_sd": 0.0071,
+    "recall": 0.7539,
+    "recall_sd": 0.024,
+    "frauds": 903.6,
+    "frauds_sd": 19.9575,
+    "frauds_after": 121.4,
+    "frauds_after_sd": 16.7571,
+    "caught": 425.6,
+    "caught_sd": 17.5727,
+    "caught_after": 56.0,
+    "caught_after_sd": 10.1735,
+    "pr_auc_bank_0": 0.8801,
+    "pr_auc_bank_0_sd": 0.023,
+    "pr_auc_bank_1": 0.8165,
+    "pr_auc_bank_1_sd": 0.0766,
+    "pr_auc_bank_2": 0.9135,
+    "pr_auc_bank_2_sd": 0.0707
+   }
+  },
+  "4-8-1": {
+   "equal": {
+    "pr_auc": 0.8353,
+    "pr_auc_sd": 0.0118,
+    "pr_auc_before": 0.9197,
+    "pr_auc_before_sd": 0.008,
+    "pr_auc_after": 0.0925,
+    "pr_auc_after_sd": 0.0333,
+    "roc_auc": 0.9474,
+    "roc_auc_sd": 0.0051,
+    "f1": 0.8259,
+    "f1_sd": 0.0127,
+    "precision": 0.991,
+    "precision_sd": 0.002,
+    "recall": 0.7081,
+    "recall_sd": 0.0183,
+    "frauds": 903.6,
+    "frauds_sd": 19.9575,
+    "frauds_after": 121.4,
+    "frauds_after_sd": 16.7571,
+    "caught": 400.4,
+    "caught_sd": 11.4149,
+    "caught_after": 31.0,
+    "caught_after_sd": 11.5542,
+    "pr_auc_bank_0": 0.8391,
+    "pr_auc_bank_0_sd": 0.0123,
+    "pr_auc_bank_1": 0.786,
+    "pr_auc_bank_1_sd": 0.0939,
+    "pr_auc_bank_2": 0.8911,
+    "pr_auc_bank_2_sd": 0.0588
+   },
+   "finshield": {
+    "pr_auc": 0.8336,
+    "pr_auc_sd": 0.0207,
+    "pr_auc_before": 0.9165,
+    "pr_auc_before_sd": 0.0078,
+    "pr_auc_after": 0.1114,
+    "pr_auc_after_sd": 0.0696,
+    "roc_auc": 0.943,
+    "roc_auc_sd": 0.0129,
+    "f1": 0.8263,
+    "f1_sd": 0.0109,
+    "precision": 0.9874,
+    "precision_sd": 0.0064,
+    "recall": 0.7105,
+    "recall_sd": 0.0178,
+    "frauds": 903.6,
+    "frauds_sd": 19.9575,
+    "frauds_after": 121.4,
+    "frauds_after_sd": 16.7571,
+    "caught": 408.0,
+    "caught_sd": 11.225,
+    "caught_after": 38.6,
+    "caught_after_sd": 14.5362,
+    "pr_auc_bank_0": 0.8374,
+    "pr_auc_bank_0_sd": 0.0166,
+    "pr_auc_bank_1": 0.7821,
+    "pr_auc_bank_1_sd": 0.1084,
+    "pr_auc_bank_2": 0.8947,
+    "pr_auc_bank_2_sd": 0.0556,
+    "wins_vs_equal": 2,
+    "wins_vs_alone": 3
+   },
+   "fed_et": {
+    "pr_auc": 0.836,
+    "pr_auc_sd": 0.0116,
+    "pr_auc_before": 0.9193,
+    "pr_auc_before_sd": 0.0077,
+    "pr_auc_after": 0.0978,
+    "pr_auc_after_sd": 0.0335,
+    "roc_auc": 0.9474,
+    "roc_auc_sd": 0.0049,
+    "f1": 0.8267,
+    "f1_sd": 0.012,
+    "precision": 0.9919,
+    "precision_sd": 0.0012,
+    "recall": 0.7088,
+    "recall_sd": 0.0174,
+    "frauds": 903.6,
+    "frauds_sd": 19.9575,
+    "frauds_after": 121.4,
+    "frauds_after_sd": 16.7571,
+    "caught": 401.6,
+    "caught_sd": 11.393,
+    "caught_after": 31.6,
+    "caught_after_sd": 10.5736,
+    "pr_auc_bank_0": 0.8399,
+    "pr_auc_bank_0_sd": 0.012,
+    "pr_auc_bank_1": 0.7869,
+    "pr_auc_bank_1_sd": 0.0924,
+    "pr_auc_bank_2": 0.8905,
+    "pr_auc_bank_2_sd": 0.0609
+   },
+   "student_only": {
+    "pr_auc": 0.8262,
+    "pr_auc_sd": 0.0159,
+    "pr_auc_before": 0.9166,
+    "pr_auc_before_sd": 0.0075,
+    "pr_auc_after": 0.0662,
+    "pr_auc_after_sd": 0.0212,
+    "roc_auc": 0.9406,
+    "roc_auc_sd": 0.0117,
+    "f1": 0.8238,
+    "f1_sd": 0.0145,
+    "precision": 0.9895,
+    "precision_sd": 0.0031,
+    "recall": 0.706,
+    "recall_sd": 0.0218,
+    "frauds": 903.6,
+    "frauds_sd": 19.9575,
+    "frauds_after": 121.4,
+    "frauds_after_sd": 16.7571,
+    "caught": 399.0,
+    "caught_sd": 7.0711,
+    "caught_after": 29.4,
+    "caught_after_sd": 10.3827,
+    "pr_auc_bank_0": 0.8292,
+    "pr_auc_bank_0_sd": 0.0116,
+    "pr_auc_bank_1": 0.7778,
+    "pr_auc_bank_1_sd": 0.1102,
+    "pr_auc_bank_2": 0.8931,
+    "pr_auc_bank_2_sd": 0.0565
+   },
+   "never_retrained": {
+    "pr_auc": 0.8118,
+    "pr_auc_sd": 0.0074,
+    "pr_auc_before": 0.9217,
+    "pr_auc_before_sd": 0.0068,
+    "pr_auc_after": 0.0314,
+    "pr_auc_after_sd": 0.0041,
+    "roc_auc": 0.9286,
+    "roc_auc_sd": 0.0082,
+    "f1": 0.8311,
+    "f1_sd": 0.0117,
+    "precision": 0.9846,
+    "precision_sd": 0.0061,
+    "recall": 0.7192,
+    "recall_sd": 0.0189,
+    "frauds": 903.6,
+    "frauds_sd": 19.9575,
+    "frauds_after": 121.4,
+    "frauds_after_sd": 16.7571,
+    "caught": 373.8,
+    "caught_sd": 8.7864,
+    "caught_after": 4.8,
+    "caught_after_sd": 1.3038,
+    "pr_auc_bank_0": 0.8149,
+    "pr_auc_bank_0_sd": 0.0172,
+    "pr_auc_bank_1": 0.7637,
+    "pr_auc_bank_1_sd": 0.1004,
+    "pr_auc_bank_2": 0.8749,
+    "pr_auc_bank_2_sd": 0.0657
+   },
+   "alone": {
+    "pr_auc": 0.8312,
+    "pr_auc_sd": 0.0169,
+    "pr_auc_before": 0.9097,
+    "pr_auc_before_sd": 0.01,
+    "pr_auc_after": 0.1301,
+    "pr_auc_after_sd": 0.0663,
+    "roc_auc": 0.9399,
+    "roc_auc_sd": 0.0072,
+    "f1": 0.8078,
+    "f1_sd": 0.0148,
+    "precision": 0.9533,
+    "precision_sd": 0.0259,
+    "recall": 0.7009,
+    "recall_sd": 0.0093,
+    "frauds": 903.6,
+    "frauds_sd": 19.9575,
+    "frauds_after": 121.4,
+    "frauds_after_sd": 16.7571,
+    "caught": 406.0,
+    "caught_sd": 12.7867,
+    "caught_after": 39.0,
+    "caught_after_sd": 7.6158,
+    "pr_auc_bank_0": 0.832,
+    "pr_auc_bank_0_sd": 0.0204,
+    "pr_auc_bank_1": 0.7967,
+    "pr_auc_bank_1_sd": 0.0816,
+    "pr_auc_bank_2": 0.8831,
+    "pr_auc_bank_2_sd": 0.0599
+   },
+   "teachers": {
+    "pr_auc": 0.8465,
+    "pr_auc_sd": 0.0181,
+    "pr_auc_before": 0.9233,
+    "pr_auc_before_sd": 0.0078,
+    "pr_auc_after": 0.1412,
+    "pr_auc_after_sd": 0.0684,
+    "roc_auc": 0.9513,
+    "roc_auc_sd": 0.0083,
+    "f1": 0.8316,
+    "f1_sd": 0.0108,
+    "precision": 0.986,
+    "precision_sd": 0.0019,
+    "recall": 0.7191,
+    "recall_sd": 0.0164,
+    "frauds": 903.6,
+    "frauds_sd": 19.9575,
+    "frauds_after": 121.4,
+    "frauds_after_sd": 16.7571,
+    "caught": 415.0,
+    "caught_sd": 9.9499,
+    "caught_after": 45.2,
+    "caught_after_sd": 13.5904,
+    "pr_auc_bank_0": 0.8483,
+    "pr_auc_bank_0_sd": 0.0145,
+    "pr_auc_bank_1": 0.8042,
+    "pr_auc_bank_1_sd": 0.0991,
+    "pr_auc_bank_2": 0.9011,
+    "pr_auc_bank_2_sd": 0.0461
+   },
+   "teachers_equal": {
+    "pr_auc": 0.8458,
+    "pr_auc_sd": 0.011,
+    "pr_auc_before": 0.9243,
+    "pr_auc_before_sd": 0.008,
+    "pr_auc_after": 0.1213,
+    "pr_auc_after_sd": 0.0275,
+    "roc_auc": 0.9521,
+    "roc_auc_sd": 0.0046,
+    "f1": 0.8327,
+    "f1_sd": 0.0096,
+    "precision": 0.9899,
+    "precision_sd": 0.0014,
+    "recall": 0.7186,
+    "recall_sd": 0.0142,
+    "frauds": 903.6,
+    "frauds_sd": 19.9575,
+    "frauds_after": 121.4,
+    "frauds_after_sd": 16.7571,
+    "caught": 407.0,
+    "caught_sd": 10.5594,
+    "caught_after": 36.8,
+    "caught_after_sd": 12.7945,
+    "pr_auc_bank_0": 0.8487,
+    "pr_auc_bank_0_sd": 0.0088,
+    "pr_auc_bank_1": 0.8017,
+    "pr_auc_bank_1_sd": 0.0939,
+    "pr_auc_bank_2": 0.8971,
+    "pr_auc_bank_2_sd": 0.0504
+   },
+   "pooled": {
+    "pr_auc": 0.8688,
+    "pr_auc_sd": 0.0132,
+    "pr_auc_before": 0.9304,
+    "pr_auc_before_sd": 0.0061,
+    "pr_auc_after": 0.2117,
+    "pr_auc_after_sd": 0.0511,
+    "roc_auc": 0.9626,
+    "roc_auc_sd": 0.0044,
+    "f1": 0.8404,
+    "f1_sd": 0.0116,
+    "precision": 0.9746,
+    "precision_sd": 0.0068,
+    "recall": 0.7389,
+    "recall_sd": 0.0202,
+    "frauds": 903.6,
+    "frauds_sd": 19.9575,
+    "frauds_after": 121.4,
+    "frauds_after_sd": 16.7571,
+    "caught": 424.2,
+    "caught_sd": 9.6281,
+    "caught_after": 54.4,
+    "caught_after_sd": 8.3845,
+    "pr_auc_bank_0": 0.8731,
+    "pr_auc_bank_0_sd": 0.0095,
+    "pr_auc_bank_1": 0.8255,
+    "pr_auc_bank_1_sd": 0.0851,
+    "pr_auc_bank_2": 0.9146,
+    "pr_auc_bank_2_sd": 0.0449
+   }
+  },
+  "1-1-1": {
+   "equal": {
+    "pr_auc": 0.8708,
+    "pr_auc_sd": 0.0099,
+    "pr_auc_before": 0.9316,
+    "pr_auc_before_sd": 0.0066,
+    "pr_auc_after": 0.2383,
+    "pr_auc_after_sd": 0.0798,
+    "roc_auc": 0.9652,
+    "roc_auc_sd": 0.0024,
+    "f1": 0.8389,
+    "f1_sd": 0.0073,
+    "precision": 0.9948,
+    "precision_sd": 0.0017,
+    "recall": 0.7253,
+    "recall_sd": 0.0111,
+    "frauds": 903.6,
+    "frauds_sd": 19.9575,
+    "frauds_after": 121.4,
+    "frauds_after_sd": 16.7571,
+    "caught": 424.8,
+    "caught_sd": 13.6272,
+    "caught_after": 55.2,
+    "caught_after_sd": 8.167,
+    "pr_auc_bank_0": 0.8791,
+    "pr_auc_bank_0_sd": 0.0093,
+    "pr_auc_bank_1": 0.8157,
+    "pr_auc_bank_1_sd": 0.0754,
+    "pr_auc_bank_2": 0.9057,
+    "pr_auc_bank_2_sd": 0.0508
+   },
+   "finshield": {
+    "pr_auc": 0.8842,
+    "pr_auc_sd": 0.0106,
+    "pr_auc_before": 0.9339,
+    "pr_auc_before_sd": 0.0059,
+    "pr_auc_after": 0.3639,
+    "pr_auc_after_sd": 0.1148,
+    "roc_auc": 0.9692,
+    "roc_auc_sd": 0.0035,
+    "f1": 0.8431,
+    "f1_sd": 0.0082,
+    "precision": 0.9943,
+    "precision_sd": 0.0024,
+    "recall": 0.7319,
+    "recall_sd": 0.0124,
+    "frauds": 903.6,
+    "frauds_sd": 19.9575,
+    "frauds_after": 121.4,
+    "frauds_after_sd": 16.7571,
+    "caught": 431.4,
+    "caught_sd": 12.522,
+    "caught_after": 61.4,
+    "caught_after_sd": 10.7842,
+    "pr_auc_bank_0": 0.8886,
+    "pr_auc_bank_0_sd": 0.0095,
+    "pr_auc_bank_1": 0.8491,
+    "pr_auc_bank_1_sd": 0.0583,
+    "pr_auc_bank_2": 0.9168,
+    "pr_auc_bank_2_sd": 0.0406,
+    "wins_vs_equal": 5,
+    "wins_vs_alone": 5
+   },
+   "fed_et": {
+    "pr_auc": 0.8704,
+    "pr_auc_sd": 0.0115,
+    "pr_auc_before": 0.9326,
+    "pr_auc_before_sd": 0.0067,
+    "pr_auc_after": 0.2283,
+    "pr_auc_after_sd": 0.0864,
+    "roc_auc": 0.9653,
+    "roc_auc_sd": 0.0035,
+    "f1": 0.8384,
+    "f1_sd": 0.0071,
+    "precision": 0.9951,
+    "precision_sd": 0.002,
+    "recall": 0.7244,
+    "recall_sd": 0.0109,
+    "frauds": 903.6,
+    "frauds_sd": 19.9575,
+    "frauds_after": 121.4,
+    "frauds_after_sd": 16.7571,
+    "caught": 422.8,
+    "caught_sd": 13.4796,
+    "caught_after": 53.0,
+    "caught_after_sd": 7.8422,
+    "pr_auc_bank_0": 0.8795,
+    "pr_auc_bank_0_sd": 0.0079,
+    "pr_auc_bank_1": 0.8133,
+    "pr_auc_bank_1_sd": 0.0774,
+    "pr_auc_bank_2": 0.903,
+    "pr_auc_bank_2_sd": 0.0533
+   },
+   "student_only": {
+    "pr_auc": 0.8677,
+    "pr_auc_sd": 0.0075,
+    "pr_auc_before": 0.9266,
+    "pr_auc_before_sd": 0.0061,
+    "pr_auc_after": 0.2647,
+    "pr_auc_after_sd": 0.0729,
+    "roc_auc": 0.9632,
+    "roc_auc_sd": 0.003,
+    "f1": 0.836,
+    "f1_sd": 0.0065,
+    "precision": 0.9939,
+    "precision_sd": 0.0029,
+    "recall": 0.7214,
+    "recall_sd": 0.0099,
+    "frauds": 903.6,
+    "frauds_sd": 19.9575,
+    "frauds_after": 121.4,
+    "frauds_after_sd": 16.7571,
+    "caught": 425.8,
+    "caught_sd": 10.616,
+    "caught_after": 56.0,
+    "caught_after_sd": 6.7823,
+    "pr_auc_bank_0": 0.8672,
+    "pr_auc_bank_0_sd": 0.0153,
+    "pr_auc_bank_1": 0.8448,
+    "pr_auc_bank_1_sd": 0.0642,
+    "pr_auc_bank_2": 0.9182,
+    "pr_auc_bank_2_sd": 0.0394
+   },
+   "never_retrained": {
+    "pr_auc": 0.816,
+    "pr_auc_sd": 0.0079,
+    "pr_auc_before": 0.9238,
+    "pr_auc_before_sd": 0.0063,
+    "pr_auc_after": 0.0356,
+    "pr_auc_after_sd": 0.0051,
+    "roc_auc": 0.9333,
+    "roc_auc_sd": 0.0043,
+    "f1": 0.8392,
+    "f1_sd": 0.0069,
+    "precision": 0.9857,
+    "precision_sd": 0.0024,
+    "recall": 0.7307,
+    "recall_sd": 0.0101,
+    "frauds": 903.6,
+    "frauds_sd": 19.9575,
+    "frauds_after": 121.4,
+    "frauds_after_sd": 16.7571,
+    "caught": 376.2,
+    "caught_sd": 7.7589,
+    "caught_after": 6.8,
+    "caught_after_sd": 1.3038,
+    "pr_auc_bank_0": 0.8192,
+    "pr_auc_bank_0_sd": 0.0149,
+    "pr_auc_bank_1": 0.7679,
+    "pr_auc_bank_1_sd": 0.1043,
+    "pr_auc_bank_2": 0.8796,
+    "pr_auc_bank_2_sd": 0.0632
+   },
+   "alone": {
+    "pr_auc": 0.8766,
+    "pr_auc_sd": 0.0141,
+    "pr_auc_before": 0.9345,
+    "pr_auc_before_sd": 0.0069,
+    "pr_auc_after": 0.2774,
+    "pr_auc_after_sd": 0.121,
+    "roc_auc": 0.9649,
+    "roc_auc_sd": 0.0049,
+    "f1": 0.8434,
+    "f1_sd": 0.0107,
+    "precision": 0.9842,
+    "precision_sd": 0.0076,
+    "recall": 0.7379,
+    "recall_sd": 0.0131,
+    "frauds": 903.6,
+    "frauds_sd": 19.9575,
+    "frauds_after": 121.4,
+    "frauds_after_sd": 16.7571,
+    "caught": 424.2,
+    "caught_sd": 14.481,
+    "caught_after": 55.4,
+    "caught_after_sd": 11.0136,
+    "pr_auc_bank_0": 0.8918,
+    "pr_auc_bank_0_sd": 0.0109,
+    "pr_auc_bank_1": 0.8096,
+    "pr_auc_bank_1_sd": 0.0785,
+    "pr_auc_bank_2": 0.8831,
+    "pr_auc_bank_2_sd": 0.0599
+   },
+   "teachers": {
+    "pr_auc": 0.8976,
+    "pr_auc_sd": 0.0109,
+    "pr_auc_before": 0.9421,
+    "pr_auc_before_sd": 0.0053,
+    "pr_auc_after": 0.4012,
+    "pr_auc_after_sd": 0.0995,
+    "roc_auc": 0.9749,
+    "roc_auc_sd": 0.0028,
+    "f1": 0.8471,
+    "f1_sd": 0.0074,
+    "precision": 0.9944,
+    "precision_sd": 0.0024,
+    "recall": 0.7378,
+    "recall_sd": 0.0112,
+    "frauds": 903.6,
+    "frauds_sd": 19.9575,
+    "frauds_after": 121.4,
+    "frauds_after_sd": 16.7571,
+    "caught": 432.6,
+    "caught_sd": 13.0499,
+    "caught_after": 63.0,
+    "caught_after_sd": 10.1242,
+    "pr_auc_bank_0": 0.8991,
+    "pr_auc_bank_0_sd": 0.009,
+    "pr_auc_bank_1": 0.8733,
+    "pr_auc_bank_1_sd": 0.0564,
+    "pr_auc_bank_2": 0.9289,
+    "pr_auc_bank_2_sd": 0.033
+   },
+   "teachers_equal": {
+    "pr_auc": 0.8856,
+    "pr_auc_sd": 0.0095,
+    "pr_auc_before": 0.9386,
+    "pr_auc_before_sd": 0.0058,
+    "pr_auc_after": 0.2854,
+    "pr_auc_after_sd": 0.0553,
+    "roc_auc": 0.9713,
+    "roc_auc_sd": 0.0023,
+    "f1": 0.8439,
+    "f1_sd": 0.0081,
+    "precision": 0.9931,
+    "precision_sd": 0.0008,
+    "recall": 0.7337,
+    "recall_sd": 0.012,
+    "frauds": 903.6,
+    "frauds_sd": 19.9575,
+    "frauds_after": 121.4,
+    "frauds_after_sd": 16.7571,
+    "caught": 429.6,
+    "caught_sd": 13.9032,
+    "caught_after": 59.6,
+    "caught_after_sd": 8.0808,
+    "pr_auc_bank_0": 0.8893,
+    "pr_auc_bank_0_sd": 0.0078,
+    "pr_auc_bank_1": 0.8464,
+    "pr_auc_bank_1_sd": 0.0674,
+    "pr_auc_bank_2": 0.9233,
+    "pr_auc_bank_2_sd": 0.0372
+   },
+   "pooled": {
+    "pr_auc": 0.9183,
+    "pr_auc_sd": 0.0085,
+    "pr_auc_before": 0.9458,
+    "pr_auc_before_sd": 0.0051,
+    "pr_auc_after": 0.6409,
+    "pr_auc_after_sd": 0.0786,
+    "roc_auc": 0.9817,
+    "roc_auc_sd": 0.0014,
+    "f1": 0.871,
+    "f1_sd": 0.0049,
+    "precision": 0.9841,
+    "precision_sd": 0.0032,
+    "recall": 0.7813,
+    "recall_sd": 0.0065,
+    "frauds": 903.6,
+    "frauds_sd": 19.9575,
+    "frauds_after": 121.4,
+    "frauds_after_sd": 16.7571,
+    "caught": 445.2,
+    "caught_sd": 15.9123,
+    "caught_after": 76.0,
+    "caught_after_sd": 12.3491,
+    "pr_auc_bank_0": 0.9211,
+    "pr_auc_bank_0_sd": 0.013,
+    "pr_auc_bank_1": 0.9011,
+    "pr_auc_bank_1_sd": 0.0404,
+    "pr_auc_bank_2": 0.937,
+    "pr_auc_bank_2_sd": 0.0372
+   }
+  }
+ },
+ "steps": {
+  "1-4-8": {
+   "never_retrained": [
+    {
+     "step": 35,
+     "frauds": 173,
+     "caught": 61,
+     "reviewed": 61
+    },
+    {
+     "step": 36,
+     "frauds": 30,
+     "caught": 29,
+     "reviewed": 71
+    },
+    {
+     "step": 37,
+     "frauds": 29,
+     "caught": 19,
+     "reviewed": 21
+    },
+    {
+     "step": 38,
+     "frauds": 104,
+     "caught": 36,
+     "reviewed": 36
+    },
+    {
+     "step": 39,
+     "frauds": 66,
+     "caught": 50,
+     "reviewed": 50
+    },
+    {
+     "step": 40,
+     "frauds": 81,
+     "caught": 39,
+     "reviewed": 39
+    },
+    {
+     "step": 41,
+     "frauds": 109,
+     "caught": 50,
+     "reviewed": 50
+    },
+    {
+     "step": 42,
+     "frauds": 196,
+     "caught": 80,
+     "reviewed": 80
+    },
+    {
+     "step": 43,
+     "frauds": 24,
+     "caught": 0,
+     "reviewed": 60
+    },
+    {
+     "step": 44,
+     "frauds": 18,
+     "caught": 1,
+     "reviewed": 58
+    },
+    {
+     "step": 45,
+     "frauds": 5,
+     "caught": 0,
+     "reviewed": 48
+    },
+    {
+     "step": 46,
+     "frauds": 2,
+     "caught": 1,
+     "reviewed": 30
+    },
+    {
+     "step": 47,
+     "frauds": 13,
+     "caught": 0,
+     "reviewed": 33
+    },
+    {
+     "step": 48,
+     "frauds": 34,
+     "caught": 3,
+     "reviewed": 22
+    },
+    {
+     "step": 49,
+     "frauds": 28,
+     "caught": 1,
+     "reviewed": 22
+    }
+   ],
+   "alone": [
+    {
+     "step": 35,
+     "frauds": 173,
+     "caught": 61,
+     "reviewed": 61
+    },
+    {
+     "step": 36,
+     "frauds": 30,
+     "caught": 30,
+     "reviewed": 71
+    },
+    {
+     "step": 37,
+     "frauds": 29,
+     "caught": 17,
+     "reviewed": 21
+    },
+    {
+     "step": 38,
+     "frauds": 104,
+     "caught": 36,
+     "reviewed": 36
+    },
+    {
+     "step": 39,
+     "frauds": 66,
+     "caught": 49,
+     "reviewed": 50
+    },
+    {
+     "step": 40,
+     "frauds": 81,
+     "caught": 38,
+     "reviewed": 39
+    },
+    {
+     "step": 41,
+     "frauds": 109,
+     "caught": 50,
+     "reviewed": 50
+    },
+    {
+     "step": 42,
+     "frauds": 196,
+     "caught": 80,
+     "reviewed": 80
+    },
+    {
+     "step": 43,
+     "frauds": 24,
+     "caught": 9,
+     "reviewed": 60
+    },
+    {
+     "step": 44,
+     "frauds": 18,
+     "caught": 12,
+     "reviewed": 58
+    },
+    {
+     "step": 45,
+     "frauds": 5,
+     "caught": 2,
+     "reviewed": 48
+    },
+    {
+     "step": 46,
+     "frauds": 2,
+     "caught": 1,
+     "reviewed": 30
+    },
+    {
+     "step": 47,
+     "frauds": 13,
+     "caught": 9,
+     "reviewed": 33
+    },
+    {
+     "step": 48,
+     "frauds": 34,
+     "caught": 20,
+     "reviewed": 22
+    },
+    {
+     "step": 49,
+     "frauds": 28,
+     "caught": 17,
+     "reviewed": 22
+    }
+   ],
+   "equal": [
+    {
+     "step": 35,
+     "frauds": 173,
+     "caught": 61,
+     "reviewed": 61
+    },
+    {
+     "step": 36,
+     "frauds": 30,
+     "caught": 30,
+     "reviewed": 71
+    },
+    {
+     "step": 37,
+     "frauds": 29,
+     "caught": 18,
+     "reviewed": 21
+    },
+    {
+     "step": 38,
+     "frauds": 104,
+     "caught": 36,
+     "reviewed": 36
+    },
+    {
+     "step": 39,
+     "frauds": 66,
+     "caught": 50,
+     "reviewed": 50
+    },
+    {
+     "step": 40,
+     "frauds": 81,
+     "caught": 39,
+     "reviewed": 39
+    },
+    {
+     "step": 41,
+     "frauds": 109,
+     "caught": 50,
+     "reviewed": 50
+    },
+    {
+     "step": 42,
+     "frauds": 196,
+     "caught": 80,
+     "reviewed": 80
+    },
+    {
+     "step": 43,
+     "frauds": 24,
+     "caught": 4,
+     "reviewed": 60
+    },
+    {
+     "step": 44,
+     "frauds": 18,
+     "caught": 7,
+     "reviewed": 58
+    },
+    {
+     "step": 45,
+     "frauds": 5,
+     "caught": 1,
+     "reviewed": 48
+    },
+    {
+     "step": 46,
+     "frauds": 2,
+     "caught": 1,
+     "reviewed": 30
+    },
+    {
+     "step": 47,
+     "frauds": 13,
+     "caught": 7,
+     "reviewed": 33
+    },
+    {
+     "step": 48,
+     "frauds": 34,
+     "caught": 17,
+     "reviewed": 22
+    },
+    {
+     "step": 49,
+     "frauds": 28,
+     "caught": 14,
+     "reviewed": 22
+    }
+   ],
+   "finshield": [
+    {
+     "step": 35,
+     "frauds": 173,
+     "caught": 61,
+     "reviewed": 61
+    },
+    {
+     "step": 36,
+     "frauds": 30,
+     "caught": 30,
+     "reviewed": 71
+    },
+    {
+     "step": 37,
+     "frauds": 29,
+     "caught": 19,
+     "reviewed": 21
+    },
+    {
+     "step": 38,
+     "frauds": 104,
+     "caught": 36,
+     "reviewed": 36
+    },
+    {
+     "step": 39,
+     "frauds": 66,
+     "caught": 50,
+     "reviewed": 50
+    },
+    {
+     "step": 40,
+     "frauds": 81,
+     "caught": 39,
+     "reviewed": 39
+    },
+    {
+     "step": 41,
+     "frauds": 109,
+     "caught": 50,
+     "reviewed": 50
+    },
+    {
+     "step": 42,
+     "frauds": 196,
+     "caught": 80,
+     "reviewed": 80
+    },
+    {
+     "step": 43,
+     "frauds": 24,
+     "caught": 11,
+     "reviewed": 60
+    },
+    {
+     "step": 44,
+     "frauds": 18,
+     "caught": 13,
+     "reviewed": 58
+    },
+    {
+     "step": 45,
+     "frauds": 5,
+     "caught": 3,
+     "reviewed": 48
+    },
+    {
+     "step": 46,
+     "frauds": 2,
+     "caught": 2,
+     "reviewed": 30
+    },
+    {
+     "step": 47,
+     "frauds": 13,
+     "caught": 8,
+     "reviewed": 33
+    },
+    {
+     "step": 48,
+     "frauds": 34,
+     "caught": 20,
+     "reviewed": 22
+    },
+    {
+     "step": 49,
+     "frauds": 28,
+     "caught": 20,
+     "reviewed": 22
+    }
+   ]
+  },
+  "8-1-4": {
+   "never_retrained": [
+    {
+     "step": 35,
+     "frauds": 173,
+     "caught": 61,
+     "reviewed": 61
+    },
+    {
+     "step": 36,
+     "frauds": 30,
+     "caught": 29,
+     "reviewed": 71
+    },
+    {
+     "step": 37,
+     "frauds": 29,
+     "caught": 18,
+     "reviewed": 21
+    },
+    {
+     "step": 38,
+     "frauds": 104,
+     "caught": 36,
+     "reviewed": 36
+    },
+    {
+     "step": 39,
+     "frauds": 66,
+     "caught": 50,
+     "reviewed": 50
+    },
+    {
+     "step": 40,
+     "frauds": 81,
+     "caught": 39,
+     "reviewed": 39
+    },
+    {
+     "step": 41,
+     "frauds": 109,
+     "caught": 50,
+     "reviewed": 50
+    },
+    {
+     "step": 42,
+     "frauds": 196,
+     "caught": 80,
+     "reviewed": 80
+    },
+    {
+     "step": 43,
+     "frauds": 24,
+     "caught": 0,
+     "reviewed": 60
+    },
+    {
+     "step": 44,
+     "frauds": 18,
+     "caught": 2,
+     "reviewed": 58
+    },
+    {
+     "step": 45,
+     "frauds": 5,
+     "caught": 0,
+     "reviewed": 48
+    },
+    {
+     "step": 46,
+     "frauds": 2,
+     "caught": 1,
+     "reviewed": 30
+    },
+    {
+     "step": 47,
+     "frauds": 13,
+     "caught": 0,
+     "reviewed": 33
+    },
+    {
+     "step": 48,
+     "frauds": 34,
+     "caught": 2,
+     "reviewed": 22
+    },
+    {
+     "step": 49,
+     "frauds": 28,
+     "caught": 0,
+     "reviewed": 22
+    }
+   ],
+   "alone": [
+    {
+     "step": 35,
+     "frauds": 173,
+     "caught": 61,
+     "reviewed": 61
+    },
+    {
+     "step": 36,
+     "frauds": 30,
+     "caught": 29,
+     "reviewed": 71
+    },
+    {
+     "step": 37,
+     "frauds": 29,
+     "caught": 17,
+     "reviewed": 21
+    },
+    {
+     "step": 38,
+     "frauds": 104,
+     "caught": 36,
+     "reviewed": 36
+    },
+    {
+     "step": 39,
+     "frauds": 66,
+     "caught": 49,
+     "reviewed": 50
+    },
+    {
+     "step": 40,
+     "frauds": 81,
+     "caught": 39,
+     "reviewed": 39
+    },
+    {
+     "step": 41,
+     "frauds": 109,
+     "caught": 50,
+     "reviewed": 50
+    },
+    {
+     "step": 42,
+     "frauds": 196,
+     "caught": 80,
+     "reviewed": 80
+    },
+    {
+     "step": 43,
+     "frauds": 24,
+     "caught": 3,
+     "reviewed": 60
+    },
+    {
+     "step": 44,
+     "frauds": 18,
+     "caught": 4,
+     "reviewed": 58
+    },
+    {
+     "step": 45,
+     "frauds": 5,
+     "caught": 2,
+     "reviewed": 48
+    },
+    {
+     "step": 46,
+     "frauds": 2,
+     "caught": 2,
+     "reviewed": 30
+    },
+    {
+     "step": 47,
+     "frauds": 13,
+     "caught": 4,
+     "reviewed": 33
+    },
+    {
+     "step": 48,
+     "frauds": 34,
+     "caught": 19,
+     "reviewed": 22
+    },
+    {
+     "step": 49,
+     "frauds": 28,
+     "caught": 9,
+     "reviewed": 22
+    }
+   ],
+   "equal": [
+    {
+     "step": 35,
+     "frauds": 173,
+     "caught": 61,
+     "reviewed": 61
+    },
+    {
+     "step": 36,
+     "frauds": 30,
+     "caught": 29,
+     "reviewed": 71
+    },
+    {
+     "step": 37,
+     "frauds": 29,
+     "caught": 18,
+     "reviewed": 21
+    },
+    {
+     "step": 38,
+     "frauds": 104,
+     "caught": 36,
+     "reviewed": 36
+    },
+    {
+     "step": 39,
+     "frauds": 66,
+     "caught": 50,
+     "reviewed": 50
+    },
+    {
+     "step": 40,
+     "frauds": 81,
+     "caught": 39,
+     "reviewed": 39
+    },
+    {
+     "step": 41,
+     "frauds": 109,
+     "caught": 50,
+     "reviewed": 50
+    },
+    {
+     "step": 42,
+     "frauds": 196,
+     "caught": 80,
+     "reviewed": 80
+    },
+    {
+     "step": 43,
+     "frauds": 24,
+     "caught": 4,
+     "reviewed": 60
+    },
+    {
+     "step": 44,
+     "frauds": 18,
+     "caught": 3,
+     "reviewed": 58
+    },
+    {
+     "step": 45,
+     "frauds": 5,
+     "caught": 2,
+     "reviewed": 48
+    },
+    {
+     "step": 46,
+     "frauds": 2,
+     "caught": 2,
+     "reviewed": 30
+    },
+    {
+     "step": 47,
+     "frauds": 13,
+     "caught": 3,
+     "reviewed": 33
+    },
+    {
+     "step": 48,
+     "frauds": 34,
+     "caught": 19,
+     "reviewed": 22
+    },
+    {
+     "step": 49,
+     "frauds": 28,
+     "caught": 8,
+     "reviewed": 22
+    }
+   ],
+   "finshield": [
+    {
+     "step": 35,
+     "frauds": 173,
+     "caught": 61,
+     "reviewed": 61
+    },
+    {
+     "step": 36,
+     "frauds": 30,
+     "caught": 30,
+     "reviewed": 71
+    },
+    {
+     "step": 37,
+     "frauds": 29,
+     "caught": 19,
+     "reviewed": 21
+    },
+    {
+     "step": 38,
+     "frauds": 104,
+     "caught": 36,
+     "reviewed": 36
+    },
+    {
+     "step": 39,
+     "frauds": 66,
+     "caught": 50,
+     "reviewed": 50
+    },
+    {
+     "step": 40,
+     "frauds": 81,
+     "caught": 39,
+     "reviewed": 39
+    },
+    {
+     "step": 41,
+     "frauds": 109,
+     "caught": 50,
+     "reviewed": 50
+    },
+    {
+     "step": 42,
+     "frauds": 196,
+     "caught": 80,
+     "reviewed": 80
+    },
+    {
+     "step": 43,
+     "frauds": 24,
+     "caught": 5,
+     "reviewed": 60
+    },
+    {
+     "step": 44,
+     "frauds": 18,
+     "caught": 2,
+     "reviewed": 58
+    },
+    {
+     "step": 45,
+     "frauds": 5,
+     "caught": 2,
+     "reviewed": 48
+    },
+    {
+     "step": 46,
+     "frauds": 2,
+     "caught": 2,
+     "reviewed": 30
+    },
+    {
+     "step": 47,
+     "frauds": 13,
+     "caught": 2,
+     "reviewed": 33
+    },
+    {
+     "step": 48,
+     "frauds": 34,
+     "caught": 18,
+     "reviewed": 22
+    },
+    {
+     "step": 49,
+     "frauds": 28,
+     "caught": 8,
+     "reviewed": 22
+    }
+   ]
+  },
+  "4-8-1": {
+   "never_retrained": [
+    {
+     "step": 35,
+     "frauds": 173,
+     "caught": 61,
+     "reviewed": 61
+    },
+    {
+     "step": 36,
+     "frauds": 30,
+     "caught": 29,
+     "reviewed": 71
+    },
+    {
+     "step": 37,
+     "frauds": 29,
+     "caught": 19,
+     "reviewed": 21
+    },
+    {
+     "step": 38,
+     "frauds": 104,
+     "caught": 36,
+     "reviewed": 36
+    },
+    {
+     "step": 39,
+     "frauds": 66,
+     "caught": 50,
+     "reviewed": 50
+    },
+    {
+     "step": 40,
+     "frauds": 81,
+     "caught": 39,
+     "reviewed": 39
+    },
+    {
+     "step": 41,
+     "frauds": 109,
+     "caught": 50,
+     "reviewed": 50
+    },
+    {
+     "step": 42,
+     "frauds": 196,
+     "caught": 80,
+     "reviewed": 80
+    },
+    {
+     "step": 43,
+     "frauds": 24,
+     "caught": 0,
+     "reviewed": 60
+    },
+    {
+     "step": 44,
+     "frauds": 18,
+     "caught": 1,
+     "reviewed": 58
+    },
+    {
+     "step": 45,
+     "frauds": 5,
+     "caught": 0,
+     "reviewed": 48
+    },
+    {
+     "step": 46,
+     "frauds": 2,
+     "caught": 1,
+     "reviewed": 30
+    },
+    {
+     "step": 47,
+     "frauds": 13,
+     "caught": 0,
+     "reviewed": 33
+    },
+    {
+     "step": 48,
+     "frauds": 34,
+     "caught": 3,
+     "reviewed": 22
+    },
+    {
+     "step": 49,
+     "frauds": 28,
+     "caught": 1,
+     "reviewed": 22
+    }
+   ],
+   "alone": [
+    {
+     "step": 35,
+     "frauds": 173,
+     "caught": 61,
+     "reviewed": 61
+    },
+    {
+     "step": 36,
+     "frauds": 30,
+     "caught": 30,
+     "reviewed": 71
+    },
+    {
+     "step": 37,
+     "frauds": 29,
+     "caught": 18,
+     "reviewed": 21
+    },
+    {
+     "step": 38,
+     "frauds": 104,
+     "caught": 36,
+     "reviewed": 36
+    },
+    {
+     "step": 39,
+     "frauds": 66,
+     "caught": 50,
+     "reviewed": 50
+    },
+    {
+     "step": 40,
+     "frauds": 81,
+     "caught": 39,
+     "reviewed": 39
+    },
+    {
+     "step": 41,
+     "frauds": 109,
+     "caught": 50,
+     "reviewed": 50
+    },
+    {
+     "step": 42,
+     "frauds": 196,
+     "caught": 80,
+     "reviewed": 80
+    },
+    {
+     "step": 43,
+     "frauds": 24,
+     "caught": 7,
+     "reviewed": 60
+    },
+    {
+     "step": 44,
+     "frauds": 18,
+     "caught": 6,
+     "reviewed": 58
+    },
+    {
+     "step": 45,
+     "frauds": 5,
+     "caught": 2,
+     "reviewed": 48
+    },
+    {
+     "step": 46,
+     "frauds": 2,
+     "caught": 2,
+     "reviewed": 30
+    },
+    {
+     "step": 47,
+     "frauds": 13,
+     "caught": 1,
+     "reviewed": 33
+    },
+    {
+     "step": 48,
+     "frauds": 34,
+     "caught": 19,
+     "reviewed": 22
+    },
+    {
+     "step": 49,
+     "frauds": 28,
+     "caught": 7,
+     "reviewed": 22
+    }
+   ],
+   "equal": [
+    {
+     "step": 35,
+     "frauds": 173,
+     "caught": 61,
+     "reviewed": 61
+    },
+    {
+     "step": 36,
+     "frauds": 30,
+     "caught": 30,
+     "reviewed": 71
+    },
+    {
+     "step": 37,
+     "frauds": 29,
+     "caught": 19,
+     "reviewed": 21
+    },
+    {
+     "step": 38,
+     "frauds": 104,
+     "caught": 36,
+     "reviewed": 36
+    },
+    {
+     "step": 39,
+     "frauds": 66,
+     "caught": 50,
+     "reviewed": 50
+    },
+    {
+     "step": 40,
+     "frauds": 81,
+     "caught": 39,
+     "reviewed": 39
+    },
+    {
+     "step": 41,
+     "frauds": 109,
+     "caught": 50,
+     "reviewed": 50
+    },
+    {
+     "step": 42,
+     "frauds": 196,
+     "caught": 80,
+     "reviewed": 80
+    },
+    {
+     "step": 43,
+     "frauds": 24,
+     "caught": 7,
+     "reviewed": 60
+    },
+    {
+     "step": 44,
+     "frauds": 18,
+     "caught": 8,
+     "reviewed": 58
+    },
+    {
+     "step": 45,
+     "frauds": 5,
+     "caught": 1,
+     "reviewed": 48
+    },
+    {
+     "step": 46,
+     "frauds": 2,
+     "caught": 1,
+     "reviewed": 30
+    },
+    {
+     "step": 47,
+     "frauds": 13,
+     "caught": 1,
+     "reviewed": 33
+    },
+    {
+     "step": 48,
+     "frauds": 34,
+     "caught": 18,
+     "reviewed": 22
+    },
+    {
+     "step": 49,
+     "frauds": 28,
+     "caught": 7,
+     "reviewed": 22
+    }
+   ],
+   "finshield": [
+    {
+     "step": 35,
+     "frauds": 173,
+     "caught": 61,
+     "reviewed": 61
+    },
+    {
+     "step": 36,
+     "frauds": 30,
+     "caught": 29,
+     "reviewed": 71
+    },
+    {
+     "step": 37,
+     "frauds": 29,
+     "caught": 19,
+     "reviewed": 21
+    },
+    {
+     "step": 38,
+     "frauds": 104,
+     "caught": 36,
+     "reviewed": 36
+    },
+    {
+     "step": 39,
+     "frauds": 66,
+     "caught": 50,
+     "reviewed": 50
+    },
+    {
+     "step": 40,
+     "frauds": 81,
+     "caught": 39,
+     "reviewed": 39
+    },
+    {
+     "step": 41,
+     "frauds": 109,
+     "caught": 50,
+     "reviewed": 50
+    },
+    {
+     "step": 42,
+     "frauds": 196,
+     "caught": 80,
+     "reviewed": 80
+    },
+    {
+     "step": 43,
+     "frauds": 24,
+     "caught": 7,
+     "reviewed": 60
+    },
+    {
+     "step": 44,
+     "frauds": 18,
+     "caught": 8,
+     "reviewed": 58
+    },
+    {
+     "step": 45,
+     "frauds": 5,
+     "caught": 1,
+     "reviewed": 48
+    },
+    {
+     "step": 46,
+     "frauds": 2,
+     "caught": 1,
+     "reviewed": 30
+    },
+    {
+     "step": 47,
+     "frauds": 13,
+     "caught": 6,
+     "reviewed": 33
+    },
+    {
+     "step": 48,
+     "frauds": 34,
+     "caught": 19,
+     "reviewed": 22
+    },
+    {
+     "step": 49,
+     "frauds": 28,
+     "caught": 11,
+     "reviewed": 22
+    }
+   ]
+  },
+  "1-1-1": {
+   "never_retrained": [
+    {
+     "step": 35,
+     "frauds": 173,
+     "caught": 61,
+     "reviewed": 61
+    },
+    {
+     "step": 36,
+     "frauds": 30,
+     "caught": 30,
+     "reviewed": 71
+    },
+    {
+     "step": 37,
+     "frauds": 29,
+     "caught": 19,
+     "reviewed": 21
+    },
+    {
+     "step": 38,
+     "frauds": 104,
+     "caught": 36,
+     "reviewed": 36
+    },
+    {
+     "step": 39,
+     "frauds": 66,
+     "caught": 50,
+     "reviewed": 50
+    },
+    {
+     "step": 40,
+     "frauds": 81,
+     "caught": 39,
+     "reviewed": 39
+    },
+    {
+     "step": 41,
+     "frauds": 109,
+     "caught": 50,
+     "reviewed": 50
+    },
+    {
+     "step": 42,
+     "frauds": 196,
+     "caught": 80,
+     "reviewed": 80
+    },
+    {
+     "step": 43,
+     "frauds": 24,
+     "caught": 0,
+     "reviewed": 60
+    },
+    {
+     "step": 44,
+     "frauds": 18,
+     "caught": 2,
+     "reviewed": 58
+    },
+    {
+     "step": 45,
+     "frauds": 5,
+     "caught": 1,
+     "reviewed": 48
+    },
+    {
+     "step": 46,
+     "frauds": 2,
+     "caught": 1,
+     "reviewed": 30
+    },
+    {
+     "step": 47,
+     "frauds": 13,
+     "caught": 0,
+     "reviewed": 33
+    },
+    {
+     "step": 48,
+     "frauds": 34,
+     "caught": 3,
+     "reviewed": 22
+    },
+    {
+     "step": 49,
+     "frauds": 28,
+     "caught": 1,
+     "reviewed": 22
+    }
+   ],
+   "alone": [
+    {
+     "step": 35,
+     "frauds": 173,
+     "caught": 61,
+     "reviewed": 61
+    },
+    {
+     "step": 36,
+     "frauds": 30,
+     "caught": 30,
+     "reviewed": 71
+    },
+    {
+     "step": 37,
+     "frauds": 29,
+     "caught": 18,
+     "reviewed": 21
+    },
+    {
+     "step": 38,
+     "frauds": 104,
+     "caught": 36,
+     "reviewed": 36
+    },
+    {
+     "step": 39,
+     "frauds": 66,
+     "caught": 50,
+     "reviewed": 50
+    },
+    {
+     "step": 40,
+     "frauds": 81,
+     "caught": 38,
+     "reviewed": 39
+    },
+    {
+     "step": 41,
+     "frauds": 109,
+     "caught": 50,
+     "reviewed": 50
+    },
+    {
+     "step": 42,
+     "frauds": 196,
+     "caught": 80,
+     "reviewed": 80
+    },
+    {
+     "step": 43,
+     "frauds": 24,
+     "caught": 8,
+     "reviewed": 60
+    },
+    {
+     "step": 44,
+     "frauds": 18,
+     "caught": 10,
+     "reviewed": 58
+    },
+    {
+     "step": 45,
+     "frauds": 5,
+     "caught": 2,
+     "reviewed": 48
+    },
+    {
+     "step": 46,
+     "frauds": 2,
+     "caught": 2,
+     "reviewed": 30
+    },
+    {
+     "step": 47,
+     "frauds": 13,
+     "caught": 7,
+     "reviewed": 33
+    },
+    {
+     "step": 48,
+     "frauds": 34,
+     "caught": 18,
+     "reviewed": 22
+    },
+    {
+     "step": 49,
+     "frauds": 28,
+     "caught": 14,
+     "reviewed": 22
+    }
+   ],
+   "equal": [
+    {
+     "step": 35,
+     "frauds": 173,
+     "caught": 61,
+     "reviewed": 61
+    },
+    {
+     "step": 36,
+     "frauds": 30,
+     "caught": 30,
+     "reviewed": 71
+    },
+    {
+     "step": 37,
+     "frauds": 29,
+     "caught": 18,
+     "reviewed": 21
+    },
+    {
+     "step": 38,
+     "frauds": 104,
+     "caught": 36,
+     "reviewed": 36
+    },
+    {
+     "step": 39,
+     "frauds": 66,
+     "caught": 50,
+     "reviewed": 50
+    },
+    {
+     "step": 40,
+     "frauds": 81,
+     "caught": 39,
+     "reviewed": 39
+    },
+    {
+     "step": 41,
+     "frauds": 109,
+     "caught": 50,
+     "reviewed": 50
+    },
+    {
+     "step": 42,
+     "frauds": 196,
+     "caught": 80,
+     "reviewed": 80
+    },
+    {
+     "step": 43,
+     "frauds": 24,
+     "caught": 6,
+     "reviewed": 60
+    },
+    {
+     "step": 44,
+     "frauds": 18,
+     "caught": 8,
+     "reviewed": 58
+    },
+    {
+     "step": 45,
+     "frauds": 5,
+     "caught": 3,
+     "reviewed": 48
+    },
+    {
+     "step": 46,
+     "frauds": 2,
+     "caught": 1,
+     "reviewed": 30
+    },
+    {
+     "step": 47,
+     "frauds": 13,
+     "caught": 7,
+     "reviewed": 33
+    },
+    {
+     "step": 48,
+     "frauds": 34,
+     "caught": 20,
+     "reviewed": 22
+    },
+    {
+     "step": 49,
+     "frauds": 28,
+     "caught": 17,
+     "reviewed": 22
+    }
+   ],
+   "finshield": [
+    {
+     "step": 35,
+     "frauds": 173,
+     "caught": 61,
+     "reviewed": 61
+    },
+    {
+     "step": 36,
+     "frauds": 30,
+     "caught": 30,
+     "reviewed": 71
+    },
+    {
+     "step": 37,
+     "frauds": 29,
+     "caught": 19,
+     "reviewed": 21
+    },
+    {
+     "step": 38,
+     "frauds": 104,
+     "caught": 36,
+     "reviewed": 36
+    },
+    {
+     "step": 39,
+     "frauds": 66,
+     "caught": 50,
+     "reviewed": 50
+    },
+    {
+     "step": 40,
+     "frauds": 81,
+     "caught": 39,
+     "reviewed": 39
+    },
+    {
+     "step": 41,
+     "frauds": 109,
+     "caught": 50,
+     "reviewed": 50
+    },
+    {
+     "step": 42,
+     "frauds": 196,
+     "caught": 80,
+     "reviewed": 80
+    },
+    {
+     "step": 43,
+     "frauds": 24,
+     "caught": 10,
+     "reviewed": 60
+    },
+    {
+     "step": 44,
+     "frauds": 18,
+     "caught": 13,
+     "reviewed": 58
+    },
+    {
+     "step": 45,
+     "frauds": 5,
+     "caught": 2,
+     "reviewed": 48
+    },
+    {
+     "step": 46,
+     "frauds": 2,
+     "caught": 1,
+     "reviewed": 30
+    },
+    {
+     "step": 47,
+     "frauds": 13,
+     "caught": 9,
+     "reviewed": 33
+    },
+    {
+     "step": 48,
+     "frauds": 34,
+     "caught": 18,
+     "reviewed": 22
+    },
+    {
+     "step": 49,
+     "frauds": 28,
+     "caught": 20,
+     "reviewed": 22
+    }
+   ]
+  }
+ },
+ "trust": {
+  "1-4-8": [
+   {
+    "step": 35,
+    "trust": [
+     0.3298,
+     0.6382,
+     0.0321
+    ],
+    "confirmed_to": [
+     34,
+     31,
+     27
+    ]
+   },
+   {
+    "step": 36,
+    "trust": [
+     0.595,
+     0.3844,
+     0.0206
+    ],
+    "confirmed_to": [
+     35,
+     32,
+     28
+    ]
+   },
+   {
+    "step": 37,
+    "trust": [
+     0.6405,
+     0.3332,
+     0.0263
+    ],
+    "confirmed_to": [
+     36,
+     33,
+     29
+    ]
+   },
+   {
+    "step": 38,
+    "trust": [
+     0.6836,
+     0.2856,
+     0.0308
+    ],
+    "confirmed_to": [
+     37,
+     34,
+     30
+    ]
+   },
+   {
+    "step": 39,
+    "trust": [
+     0.6783,
+     0.2939,
+     0.0278
+    ],
+    "confirmed_to": [
+     38,
+     35,
+     31
+    ]
+   },
+   {
+    "step": 40,
+    "trust": [
+     0.7148,
+     0.1894,
+     0.0957
+    ],
+    "confirmed_to": [
+     39,
+     36,
+     32
+    ]
+   },
+   {
+    "step": 41,
+    "trust": [
+     0.8152,
+     0.1205,
+     0.0642
+    ],
+    "confirmed_to": [
+     40,
+     37,
+     33
+    ]
+   },
+   {
+    "step": 42,
+    "trust": [
+     0.8443,
+     0.1179,
+     0.0379
+    ],
+    "confirmed_to": [
+     41,
+     38,
+     34
+    ]
+   },
+   {
+    "step": 43,
+    "trust": [
+     0.8973,
+     0.0751,
+     0.0276
+    ],
+    "confirmed_to": [
+     42,
+     39,
+     35
+    ]
+   },
+   {
+    "step": 44,
+    "trust": [
+     0.8983,
+     0.0748,
+     0.0269
+    ],
+    "confirmed_to": [
+     43,
+     40,
+     36
+    ]
+   },
+   {
+    "step": 45,
+    "trust": [
+     0.9029,
+     0.072,
+     0.0251
+    ],
+    "confirmed_to": [
+     44,
+     41,
+     37
+    ]
+   },
+   {
+    "step": 46,
+    "trust": [
+     0.7942,
+     0.1692,
+     0.0366
+    ],
+    "confirmed_to": [
+     45,
+     42,
+     38
+    ]
+   },
+   {
+    "step": 47,
+    "trust": [
+     0.7947,
+     0.1676,
+     0.0377
+    ],
+    "confirmed_to": [
+     46,
+     43,
+     39
+    ]
+   },
+   {
+    "step": 48,
+    "trust": [
+     0.7881,
+     0.1745,
+     0.0374
+    ],
+    "confirmed_to": [
+     47,
+     44,
+     40
+    ]
+   },
+   {
+    "step": 49,
+    "trust": [
+     0.8584,
+     0.1119,
+     0.0297
+    ],
+    "confirmed_to": [
+     48,
+     45,
+     41
+    ]
+   }
+  ],
+  "8-1-4": [
+   {
+    "step": 35,
+    "trust": [
+     0.0204,
+     0.8552,
+     0.1244
+    ],
+    "confirmed_to": [
+     27,
+     34,
+     31
+    ]
+   },
+   {
+    "step": 36,
+    "trust": [
+     0.0113,
+     0.6525,
+     0.3362
+    ],
+    "confirmed_to": [
+     28,
+     35,
+     32
+    ]
+   },
+   {
+    "step": 37,
+    "trust": [
+     0.0115,
+     0.6449,
+     0.3436
+    ],
+    "confirmed_to": [
+     29,
+     36,
+     33
+    ]
+   },
+   {
+    "step": 38,
+    "trust": [
+     0.0129,
+     0.6359,
+     0.3511
+    ],
+    "confirmed_to": [
+     30,
+     37,
+     34
+    ]
+   },
+   {
+    "step": 39,
+    "trust": [
+     0.0089,
+     0.6973,
+     0.2937
+    ],
+    "confirmed_to": [
+     31,
+     38,
+     35
+    ]
+   },
+   {
+    "step": 40,
+    "trust": [
+     0.0361,
+     0.6945,
+     0.2695
+    ],
+    "confirmed_to": [
+     32,
+     39,
+     36
+    ]
+   },
+   {
+    "step": 41,
+    "trust": [
+     0.0471,
+     0.6975,
+     0.2553
+    ],
+    "confirmed_to": [
+     33,
+     40,
+     37
+    ]
+   },
+   {
+    "step": 42,
+    "trust": [
+     0.0619,
+     0.5862,
+     0.352
+    ],
+    "confirmed_to": [
+     34,
+     41,
+     38
+    ]
+   },
+   {
+    "step": 43,
+    "trust": [
+     0.1069,
+     0.7289,
+     0.1642
+    ],
+    "confirmed_to": [
+     35,
+     42,
+     39
+    ]
+   },
+   {
+    "step": 44,
+    "trust": [
+     0.1308,
+     0.7095,
+     0.1598
+    ],
+    "confirmed_to": [
+     36,
+     43,
+     40
+    ]
+   },
+   {
+    "step": 45,
+    "trust": [
+     0.1565,
+     0.6668,
+     0.1768
+    ],
+    "confirmed_to": [
+     37,
+     44,
+     41
+    ]
+   },
+   {
+    "step": 46,
+    "trust": [
+     0.2142,
+     0.6153,
+     0.1705
+    ],
+    "confirmed_to": [
+     38,
+     45,
+     42
+    ]
+   },
+   {
+    "step": 47,
+    "trust": [
+     0.2963,
+     0.5105,
+     0.1932
+    ],
+    "confirmed_to": [
+     39,
+     46,
+     43
+    ]
+   },
+   {
+    "step": 48,
+    "trust": [
+     0.3155,
+     0.5697,
+     0.1148
+    ],
+    "confirmed_to": [
+     40,
+     47,
+     44
+    ]
+   },
+   {
+    "step": 49,
+    "trust": [
+     0.4459,
+     0.4649,
+     0.0891
+    ],
+    "confirmed_to": [
+     41,
+     48,
+     45
+    ]
+   }
+  ],
+  "4-8-1": [
+   {
+    "step": 35,
+    "trust": [
+     0.0347,
+     0.0943,
+     0.8709
+    ],
+    "confirmed_to": [
+     31,
+     27,
+     34
+    ]
+   },
+   {
+    "step": 36,
+    "trust": [
+     0.1143,
+     0.0758,
+     0.81
+    ],
+    "confirmed_to": [
+     32,
+     28,
+     35
+    ]
+   },
+   {
+    "step": 37,
+    "trust": [
+     0.1217,
+     0.2303,
+     0.6479
+    ],
+    "confirmed_to": [
+     33,
+     29,
+     36
+    ]
+   },
+   {
+    "step": 38,
+    "trust": [
+     0.1782,
+     0.2345,
+     0.5874
+    ],
+    "confirmed_to": [
+     34,
+     30,
+     37
+    ]
+   },
+   {
+    "step": 39,
+    "trust": [
+     0.336,
+     0.1686,
+     0.4954
+    ],
+    "confirmed_to": [
+     35,
+     31,
+     38
+    ]
+   },
+   {
+    "step": 40,
+    "trust": [
+     0.3655,
+     0.1879,
+     0.4466
+    ],
+    "confirmed_to": [
+     36,
+     32,
+     39
+    ]
+   },
+   {
+    "step": 41,
+    "trust": [
+     0.4342,
+     0.169,
+     0.3968
+    ],
+    "confirmed_to": [
+     37,
+     33,
+     40
+    ]
+   },
+   {
+    "step": 42,
+    "trust": [
+     0.4894,
+     0.1378,
+     0.3727
+    ],
+    "confirmed_to": [
+     38,
+     34,
+     41
+    ]
+   },
+   {
+    "step": 43,
+    "trust": [
+     0.5756,
+     0.1496,
+     0.2748
+    ],
+    "confirmed_to": [
+     39,
+     35,
+     42
+    ]
+   },
+   {
+    "step": 44,
+    "trust": [
+     0.6615,
+     0.0978,
+     0.2407
+    ],
+    "confirmed_to": [
+     40,
+     36,
+     43
+    ]
+   },
+   {
+    "step": 45,
+    "trust": [
+     0.7806,
+     0.0634,
+     0.156
+    ],
+    "confirmed_to": [
+     41,
+     37,
+     44
+    ]
+   },
+   {
+    "step": 46,
+    "trust": [
+     0.849,
+     0.0621,
+     0.0889
+    ],
+    "confirmed_to": [
+     42,
+     38,
+     45
+    ]
+   },
+   {
+    "step": 47,
+    "trust": [
+     0.8432,
+     0.0651,
+     0.0917
+    ],
+    "confirmed_to": [
+     43,
+     39,
+     46
+    ]
+   },
+   {
+    "step": 48,
+    "trust": [
+     0.8511,
+     0.0646,
+     0.0844
+    ],
+    "confirmed_to": [
+     44,
+     40,
+     47
+    ]
+   },
+   {
+    "step": 49,
+    "trust": [
+     0.8531,
+     0.0655,
+     0.0814
+    ],
+    "confirmed_to": [
+     45,
+     41,
+     48
+    ]
+   }
+  ],
+  "1-1-1": [
+   {
+    "step": 35,
+    "trust": [
+     0.1653,
+     0.4473,
+     0.3875
+    ],
+    "confirmed_to": [
+     34,
+     34,
+     34
+    ]
+   },
+   {
+    "step": 36,
+    "trust": [
+     0.3476,
+     0.3753,
+     0.277
+    ],
+    "confirmed_to": [
+     35,
+     35,
+     35
+    ]
+   },
+   {
+    "step": 37,
+    "trust": [
+     0.393,
+     0.3444,
+     0.2626
+    ],
+    "confirmed_to": [
+     36,
+     36,
+     36
+    ]
+   },
+   {
+    "step": 38,
+    "trust": [
+     0.462,
+     0.3029,
+     0.2351
+    ],
+    "confirmed_to": [
+     37,
+     37,
+     37
+    ]
+   },
+   {
+    "step": 39,
+    "trust": [
+     0.4254,
+     0.3229,
+     0.2517
+    ],
+    "confirmed_to": [
+     38,
+     38,
+     38
+    ]
+   },
+   {
+    "step": 40,
+    "trust": [
+     0.529,
+     0.2755,
+     0.1955
+    ],
+    "confirmed_to": [
+     39,
+     39,
+     39
+    ]
+   },
+   {
+    "step": 41,
+    "trust": [
+     0.658,
+     0.2063,
+     0.1356
+    ],
+    "confirmed_to": [
+     40,
+     40,
+     40
+    ]
+   },
+   {
+    "step": 42,
+    "trust": [
+     0.7569,
+     0.1371,
+     0.106
+    ],
+    "confirmed_to": [
+     41,
+     41,
+     41
+    ]
+   },
+   {
+    "step": 43,
+    "trust": [
+     0.7461,
+     0.1966,
+     0.0572
+    ],
+    "confirmed_to": [
+     42,
+     42,
+     42
+    ]
+   },
+   {
+    "step": 44,
+    "trust": [
+     0.7464,
+     0.1814,
+     0.0721
+    ],
+    "confirmed_to": [
+     43,
+     43,
+     43
+    ]
+   },
+   {
+    "step": 45,
+    "trust": [
+     0.7572,
+     0.1761,
+     0.0666
+    ],
+    "confirmed_to": [
+     44,
+     44,
+     44
+    ]
+   },
+   {
+    "step": 46,
+    "trust": [
+     0.7642,
+     0.171,
+     0.0647
+    ],
+    "confirmed_to": [
+     45,
+     45,
+     45
+    ]
+   },
+   {
+    "step": 47,
+    "trust": [
+     0.76,
+     0.1683,
+     0.0717
+    ],
+    "confirmed_to": [
+     46,
+     46,
+     46
+    ]
+   },
+   {
+    "step": 48,
+    "trust": [
+     0.6621,
+     0.2754,
+     0.0625
+    ],
+    "confirmed_to": [
+     47,
+     47,
+     47
+    ]
+   },
+   {
+    "step": 49,
+    "trust": [
+     0.7616,
+     0.196,
+     0.0423
+    ],
+    "confirmed_to": [
+     48,
+     48,
+     48
+    ]
+   }
+  ]
+ },
+ "gains": {
+  "1-4-8": {
+   "alone": {
+    "gains": [
+     0.0104,
+     0.0277,
+     0.0112,
+     0.0166,
+     0.0067
+    ],
+    "mean": 0.0145,
+    "low": 0.0044,
+    "high": 0.0247
+   },
+   "temporal": {
+    "gains": [
+     0.0363,
+     0.0332,
+     0.0251,
+     0.0197,
+     0.0312
+    ],
+    "mean": 0.0291,
+    "low": 0.0208,
+    "high": 0.0373
+   },
+   "per_transaction": {
+    "gains": [
+     -0.0003,
+     0.0007,
+     0.0023,
+     0.0025,
+     0.0019
+    ],
+    "mean": 0.0014,
+    "low": -0.0001,
+    "high": 0.0029
+   },
+   "fraud_aware": {
+    "gains": [
+     -0.0018,
+     -0.0004,
+     -0.0028,
+     -0.0011,
+     -0.0021
+    ],
+    "mean": -0.0017,
+    "low": -0.0028,
+    "high": -0.0005
+   },
+   "practice": {
+    "gains": [
+     -0.0006,
+     -0.0002,
+     0.0006,
+     0.0044,
+     0.0033
+    ],
+    "mean": 0.0015,
+    "low": -0.0012,
+    "high": 0.0042
+   },
+   "published": {
+    "gains": [
+     0.0289,
+     0.0301,
+     0.0236,
+     0.0198,
+     0.0254
+    ],
+    "mean": 0.0256,
+    "low": 0.0204,
+    "high": 0.0307
+   },
+   "audit": {
+    "gains": [
+     0.0624,
+     0.0538,
+     0.0526,
+     0.0366,
+     0.0647
+    ],
+    "mean": 0.054,
+    "low": 0.0403,
+    "high": 0.0678
+   },
+   "liar": {
+    "gains": [
+     -0.0597,
+     -0.0511,
+     -0.0515,
+     -0.0369,
+     -0.0602
+    ],
+    "mean": -0.0519,
+    "low": -0.0636,
+    "high": -0.0402
+   },
+   "liar_audited": {
+    "gains": [
+     0.0027,
+     0.0027,
+     0.001,
+     -0.0003,
+     0.0045
+    ],
+    "mean": 0.0021,
+    "low": -0.0001,
+    "high": 0.0044
+   },
+   "small_liar": {
+    "gains": [
+     -0.0059,
+     -0.0053,
+     -0.0034,
+     -0.0046,
+     -0.0095
+    ],
+    "mean": -0.0057,
+    "low": -0.0086,
+    "high": -0.0029
+   },
+   "small_audited": {
+    "gains": [
+     0.0027,
+     0.0027,
+     0.001,
+     -0.0003,
+     0.0045
+    ],
+    "mean": 0.0021,
+    "low": -0.0001,
+    "high": 0.0044
+   },
+   "counts_eps_1": {
+    "gains": [
+     0.0006,
+     0.0004,
+     0.0002,
+     -0.0017,
+     0.0009
+    ],
+    "mean": 0.0001,
+    "low": -0.0012,
+    "high": 0.0013
+   },
+   "counts_eps_01": {
+    "gains": [
+     -0.0002,
+     -0.0017,
+     -0.0006,
+     -0.0009,
+     0.0
+    ],
+    "mean": -0.0007,
+    "low": -0.0015,
+    "high": 0.0002
+   },
+   "answers_tenths": {
+    "gains": [
+     0.0002,
+     0.0015,
+     0.0,
+     -0.0011,
+     -0.0048
+    ],
+    "mean": -0.0009,
+    "low": -0.0038,
+    "high": 0.0021
+   },
+   "answers_yes_no": {
+    "gains": [
+     -0.0061,
+     -0.0166,
+     -0.0003,
+     -0.0114,
+     -0.0063
+    ],
+    "mean": -0.0081,
+    "low": -0.0158,
+    "high": -0.0005
+   },
+   "half_life_1": {
+    "gains": [
+     0.0056,
+     0.0023,
+     0.0005,
+     0.0018,
+     0.0007
+    ],
+    "mean": 0.0022,
+    "low": -0.0004,
+    "high": 0.0047
+   },
+   "half_life_4": {
+    "gains": [
+     -0.0083,
+     -0.0074,
+     -0.0034,
+     -0.0062,
+     -0.0051
+    ],
+    "mean": -0.0061,
+    "low": -0.0085,
+    "high": -0.0037
+   },
+   "half_life_8": {
+    "gains": [
+     -0.021,
+     -0.0179,
+     -0.0093,
+     -0.0146,
+     -0.0132
+    ],
+    "mean": -0.0152,
+    "low": -0.0208,
+    "high": -0.0096
+   }
+  },
+  "8-1-4": {
+   "alone": {
+    "gains": [
+     0.0251,
+     0.0146,
+     0.0126,
+     0.0144,
+     0.0517
+    ],
+    "mean": 0.0237,
+    "low": 0.0033,
+    "high": 0.0441
+   },
+   "published": {
+    "gains": [
+     0.0111,
+     0.0098,
+     0.0118,
+     0.0004,
+     0.0307
+    ],
+    "mean": 0.0128,
+    "low": -0.0009,
+    "high": 0.0265
+   }
+  },
+  "4-8-1": {
+   "alone": {
+    "gains": [
+     0.0064,
+     -0.0039,
+     0.0045,
+     0.013,
+     -0.008
+    ],
+    "mean": 0.0024,
+    "low": -0.008,
+    "high": 0.0128
+   },
+   "published": {
+    "gains": [
+     0.0073,
+     -0.002,
+     0.0016,
+     -0.0004,
+     -0.0186
+    ],
+    "mean": -0.0024,
+    "low": -0.0145,
+    "high": 0.0096
+   }
+  },
+  "1-1-1": {
+   "alone": {
+    "gains": [
+     0.0036,
+     0.0164,
+     0.0029,
+     0.008,
+     0.0071
+    ],
+    "mean": 0.0076,
+    "low": 0.0009,
+    "high": 0.0142
+   },
+   "published": {
+    "gains": [
+     0.0119,
+     0.0189,
+     0.0127,
+     0.0127,
+     0.0129
+    ],
+    "mean": 0.0138,
+    "low": 0.0102,
+    "high": 0.0174
+   }
+  }
+ },
+ "watch": {
+  "1-4-8": [
+   {
+    "step": 35,
+    "banks": [
+     {
+      "of_step": 34,
+      "frauds": 0,
+      "seen": 0,
+      "warning": false
+     },
+     {
+      "of_step": 31,
+      "frauds": 0,
+      "seen": 0,
+      "warning": false
+     },
+     {
+      "of_step": 27,
+      "frauds": 0,
+      "seen": 0,
+      "warning": false
+     }
+    ]
+   },
+   {
+    "step": 36,
+    "banks": [
+     {
+      "of_step": 35,
+      "frauds": 98,
+      "seen": 88,
+      "warning": false
+     },
+     {
+      "of_step": 32,
+      "frauds": 0,
+      "seen": 0,
+      "warning": false
+     },
+     {
+      "of_step": 28,
+      "frauds": 0,
+      "seen": 0,
+      "warning": false
+     }
+    ]
+   },
+   {
+    "step": 37,
+    "banks": [
+     {
+      "of_step": 36,
+      "frauds": 24,
+      "seen": 23,
+      "warning": false
+     },
+     {
+      "of_step": 33,
+      "frauds": 0,
+      "seen": 0,
+      "warning": false
+     },
+     {
+      "of_step": 29,
+      "frauds": 0,
+      "seen": 0,
+      "warning": false
+     }
+    ]
+   },
+   {
+    "step": 38,
+    "banks": [
+     {
+      "of_step": 37,
+      "frauds": 28,
+      "seen": 14,
+      "warning": false
+     },
+     {
+      "of_step": 34,
+      "frauds": 0,
+      "seen": 0,
+      "warning": false
+     },
+     {
+      "of_step": 30,
+      "frauds": 0,
+      "seen": 0,
+      "warning": false
+     }
+    ]
+   },
+   {
+    "step": 39,
+    "banks": [
+     {
+      "of_step": 38,
+      "frauds": 38,
+      "seen": 29,
+      "warning": false
+     },
+     {
+      "of_step": 35,
+      "frauds": 50,
+      "seen": 48,
+      "warning": false
+     },
+     {
+      "of_step": 31,
+      "frauds": 0,
+      "seen": 0,
+      "warning": false
+     }
+    ]
+   },
+   {
+    "step": 40,
+    "banks": [
+     {
+      "of_step": 39,
+      "frauds": 55,
+      "seen": 44,
+      "warning": false
+     },
+     {
+      "of_step": 36,
+      "frauds": 2,
+      "seen": 2,
+      "warning": false
+     },
+     {
+      "of_step": 32,
+      "frauds": 0,
+      "seen": 0,
+      "warning": false
+     }
+    ]
+   },
+   {
+    "step": 41,
+    "banks": [
+     {
+      "of_step": 40,
+      "frauds": 77,
+      "seen": 56,
+      "warning": false
+     },
+     {
+      "of_step": 37,
+      "frauds": 0,
+      "seen": 0,
+      "warning": false
+     },
+     {
+      "of_step": 33,
+      "frauds": 0,
+      "seen": 0,
+      "warning": false
+     }
+    ]
+   },
+   {
+    "step": 42,
+    "banks": [
+     {
+      "of_step": 41,
+      "frauds": 101,
+      "seen": 93,
+      "warning": false
+     },
+     {
+      "of_step": 38,
+      "frauds": 37,
+      "seen": 35,
+      "warning": false
+     },
+     {
+      "of_step": 34,
+      "frauds": 0,
+      "seen": 0,
+      "warning": false
+     }
+    ]
+   },
+   {
+    "step": 43,
+    "banks": [
+     {
+      "of_step": 42,
+      "frauds": 144,
+      "seen": 132,
+      "warning": false
+     },
+     {
+      "of_step": 39,
+      "frauds": 9,
+      "seen": 5,
+      "warning": false
+     },
+     {
+      "of_step": 35,
+      "frauds": 25,
+      "seen": 23,
+      "warning": false
+     }
+    ]
+   },
+   {
+    "step": 44,
+    "banks": [
+     {
+      "of_step": 43,
+      "frauds": 18,
+      "seen": 0,
+      "warning": true
+     },
+     {
+      "of_step": 40,
+      "frauds": 4,
+      "seen": 4,
+      "warning": false
+     },
+     {
+      "of_step": 36,
+      "frauds": 4,
+      "seen": 3,
+      "warning": false
+     }
+    ]
+   },
+   {
+    "step": 45,
+    "banks": [
+     {
+      "of_step": 44,
+      "frauds": 16,
+      "seen": 1,
+      "warning": true
+     },
+     {
+      "of_step": 41,
+      "frauds": 2,
+      "seen": 2,
+      "warning": false
+     },
+     {
+      "of_step": 37,
+      "frauds": 1,
+      "seen": 1,
+      "warning": false
+     }
+    ]
+   },
+   {
+    "step": 46,
+    "banks": [
+     {
+      "of_step": 45,
+      "frauds": 5,
+      "seen": 0,
+      "warning": true
+     },
+     {
+      "of_step": 42,
+      "frauds": 51,
+      "seen": 26,
+      "warning": false
+     },
+     {
+      "of_step": 38,
+      "frauds": 29,
+      "seen": 29,
+      "warning": false
+     }
+    ]
+   },
+   {
+    "step": 47,
+    "banks": [
+     {
+      "of_step": 46,
+      "frauds": 1,
+      "seen": 1,
+      "warning": false
+     },
+     {
+      "of_step": 43,
+      "frauds": 0,
+      "seen": 0,
+      "warning": false
+     },
+     {
+      "of_step": 39,
+      "frauds": 2,
+      "seen": 2,
+      "warning": false
+     }
+    ]
+   },
+   {
+    "step": 48,
+    "banks": [
+     {
+      "of_step": 47,
+      "frauds": 0,
+      "seen": 0,
+      "warning": false
+     },
+     {
+      "of_step": 44,
+      "frauds": 2,
+      "seen": 0,
+      "warning": false
+     },
+     {
+      "of_step": 40,
+      "frauds": 0,
+      "seen": 0,
+      "warning": false
+     }
+    ]
+   },
+   {
+    "step": 49,
+    "banks": [
+     {
+      "of_step": 48,
+      "frauds": 33,
+      "seen": 2,
+      "warning": true
+     },
+     {
+      "of_step": 45,
+      "frauds": 0,
+      "seen": 0,
+      "warning": false
+     },
+     {
+      "of_step": 41,
+      "frauds": 6,
+      "seen": 3,
+      "warning": false
+     }
+    ]
+   }
+  ],
+  "8-1-4": [
+   {
+    "step": 35,
+    "banks": [
+     {
+      "of_step": 27,
+      "frauds": 0,
+      "seen": 0,
+      "warning": false
+     },
+     {
+      "of_step": 34,
+      "frauds": 0,
+      "seen": 0,
+      "warning": false
+     },
+     {
+      "of_step": 31,
+      "frauds": 0,
+      "seen": 0,
+      "warning": false
+     }
+    ]
+   },
+   {
+    "step": 36,
+    "banks": [
+     {
+      "of_step": 28,
+      "frauds": 0,
+      "seen": 0,
+      "warning": false
+     },
+     {
+      "of_step": 35,
+      "frauds": 50,
+      "seen": 48,
+      "warning": false
+     },
+     {
+      "of_step": 32,
+      "frauds": 0,
+      "seen": 0,
+      "warning": false
+     }
+    ]
+   },
+   {
+    "step": 37,
+    "banks": [
+     {
+      "of_step": 29,
+      "frauds": 0,
+      "seen": 0,
+      "warning": false
+     },
+     {
+      "of_step": 36,
+      "frauds": 2,
+      "seen": 2,
+      "warning": false
+     },
+     {
+      "of_step": 33,
+      "frauds": 0,
+      "seen": 0,
+      "warning": false
+     }
+    ]
+   },
+   {
+    "step": 38,
+    "banks": [
+     {
+      "of_step": 30,
+      "frauds": 0,
+      "seen": 0,
+      "warning": false
+     },
+     {
+      "of_step": 37,
+      "frauds": 0,
+      "seen": 0,
+      "warning": false
+     },
+     {
+      "of_step": 34,
+      "frauds": 0,
+      "seen": 0,
+      "warning": false
+     }
+    ]
+   },
+   {
+    "step": 39,
+    "banks": [
+     {
+      "of_step": 31,
+      "frauds": 0,
+      "seen": 0,
+      "warning": false
+     },
+     {
+      "of_step": 38,
+      "frauds": 37,
+      "seen": 36,
+      "warning": false
+     },
+     {
+      "of_step": 35,
+      "frauds": 25,
+      "seen": 23,
+      "warning": false
+     }
+    ]
+   },
+   {
+    "step": 40,
+    "banks": [
+     {
+      "of_step": 32,
+      "frauds": 0,
+      "seen": 0,
+      "warning": false
+     },
+     {
+      "of_step": 39,
+      "frauds": 9,
+      "seen": 9,
+      "warning": false
+     },
+     {
+      "of_step": 36,
+      "frauds": 4,
+      "seen": 3,
+      "warning": false
+     }
+    ]
+   },
+   {
+    "step": 41,
+    "banks": [
+     {
+      "of_step": 33,
+      "frauds": 0,
+      "seen": 0,
+      "warning": false
+     },
+     {
+      "of_step": 40,
+      "frauds": 4,
+      "seen": 4,
+      "warning": false
+     },
+     {
+      "of_step": 37,
+      "frauds": 1,
+      "seen": 1,
+      "warning": false
+     }
+    ]
+   },
+   {
+    "step": 42,
+    "banks": [
+     {
+      "of_step": 34,
+      "frauds": 0,
+      "seen": 0,
+      "warning": false
+     },
+     {
+      "of_step": 41,
+      "frauds": 2,
+      "seen": 2,
+      "warning": false
+     },
+     {
+      "of_step": 38,
+      "frauds": 29,
+      "seen": 29,
+      "warning": false
+     }
+    ]
+   },
+   {
+    "step": 43,
+    "banks": [
+     {
+      "of_step": 35,
+      "frauds": 98,
+      "seen": 88,
+      "warning": false
+     },
+     {
+      "of_step": 42,
+      "frauds": 51,
+      "seen": 26,
+      "warning": false
+     },
+     {
+      "of_step": 39,
+      "frauds": 2,
+      "seen": 2,
+      "warning": false
+     }
+    ]
+   },
+   {
+    "step": 44,
+    "banks": [
+     {
+      "of_step": 36,
+      "frauds": 24,
+      "seen": 20,
+      "warning": false
+     },
+     {
+      "of_step": 43,
+      "frauds": 0,
+      "seen": 0,
+      "warning": false
+     },
+     {
+      "of_step": 40,
+      "frauds": 0,
+      "seen": 0,
+      "warning": false
+     }
+    ]
+   },
+   {
+    "step": 45,
+    "banks": [
+     {
+      "of_step": 37,
+      "frauds": 28,
+      "seen": 16,
+      "warning": false
+     },
+     {
+      "of_step": 44,
+      "frauds": 2,
+      "seen": 0,
+      "warning": false
+     },
+     {
+      "of_step": 41,
+      "frauds": 6,
+      "seen": 3,
+      "warning": false
+     }
+    ]
+   },
+   {
+    "step": 46,
+    "banks": [
+     {
+      "of_step": 38,
+      "frauds": 38,
+      "seen": 21,
+      "warning": false
+     },
+     {
+      "of_step": 45,
+      "frauds": 0,
+      "seen": 0,
+      "warning": false
+     },
+     {
+      "of_step": 42,
+      "frauds": 1,
+      "seen": 1,
+      "warning": false
+     }
+    ]
+   },
+   {
+    "step": 47,
+    "banks": [
+     {
+      "of_step": 39,
+      "frauds": 55,
+      "seen": 43,
+      "warning": false
+     },
+     {
+      "of_step": 46,
+      "frauds": 0,
+      "seen": 0,
+      "warning": false
+     },
+     {
+      "of_step": 43,
+      "frauds": 6,
+      "seen": 0,
+      "warning": true
+     }
+    ]
+   },
+   {
+    "step": 48,
+    "banks": [
+     {
+      "of_step": 40,
+      "frauds": 77,
+      "seen": 49,
+      "warning": false
+     },
+     {
+      "of_step": 47,
+      "frauds": 13,
+      "seen": 0,
+      "warning": true
+     },
+     {
+      "of_step": 44,
+      "frauds": 0,
+      "seen": 0,
+      "warning": false
+     }
+    ]
+   },
+   {
+    "step": 49,
+    "banks": [
+     {
+      "of_step": 41,
+      "frauds": 101,
+      "seen": 76,
+      "warning": false
+     },
+     {
+      "of_step": 48,
+      "frauds": 1,
+      "seen": 1,
+      "warning": false
+     },
+     {
+      "of_step": 45,
+      "frauds": 0,
+      "seen": 0,
+      "warning": false
+     }
+    ]
+   }
+  ],
+  "4-8-1": [
+   {
+    "step": 35,
+    "banks": [
+     {
+      "of_step": 31,
+      "frauds": 0,
+      "seen": 0,
+      "warning": false
+     },
+     {
+      "of_step": 27,
+      "frauds": 0,
+      "seen": 0,
+      "warning": false
+     },
+     {
+      "of_step": 34,
+      "frauds": 0,
+      "seen": 0,
+      "warning": false
+     }
+    ]
+   },
+   {
+    "step": 36,
+    "banks": [
+     {
+      "of_step": 32,
+      "frauds": 0,
+      "seen": 0,
+      "warning": false
+     },
+     {
+      "of_step": 28,
+      "frauds": 0,
+      "seen": 0,
+      "warning": false
+     },
+     {
+      "of_step": 35,
+      "frauds": 25,
+      "seen": 23,
+      "warning": false
+     }
+    ]
+   },
+   {
+    "step": 37,
+    "banks": [
+     {
+      "of_step": 33,
+      "frauds": 0,
+      "seen": 0,
+      "warning": false
+     },
+     {
+      "of_step": 29,
+      "frauds": 0,
+      "seen": 0,
+      "warning": false
+     },
+     {
+      "of_step": 36,
+      "frauds": 4,
+      "seen": 3,
+      "warning": false
+     }
+    ]
+   },
+   {
+    "step": 38,
+    "banks": [
+     {
+      "of_step": 34,
+      "frauds": 0,
+      "seen": 0,
+      "warning": false
+     },
+     {
+      "of_step": 30,
+      "frauds": 0,
+      "seen": 0,
+      "warning": false
+     },
+     {
+      "of_step": 37,
+      "frauds": 1,
+      "seen": 1,
+      "warning": false
+     }
+    ]
+   },
+   {
+    "step": 39,
+    "banks": [
+     {
+      "of_step": 35,
+      "frauds": 98,
+      "seen": 82,
+      "warning": false
+     },
+     {
+      "of_step": 31,
+      "frauds": 0,
+      "seen": 0,
+      "warning": false
+     },
+     {
+      "of_step": 38,
+      "frauds": 29,
+      "seen": 28,
+      "warning": false
+     }
+    ]
+   },
+   {
+    "step": 40,
+    "banks": [
+     {
+      "of_step": 36,
+      "frauds": 24,
+      "seen": 21,
+      "warning": false
+     },
+     {
+      "of_step": 32,
+      "frauds": 0,
+      "seen": 0,
+      "warning": false
+     },
+     {
+      "of_step": 39,
+      "frauds": 2,
+      "seen": 2,
+      "warning": false
+     }
+    ]
+   },
+   {
+    "step": 41,
+    "banks": [
+     {
+      "of_step": 37,
+      "frauds": 28,
+      "seen": 15,
+      "warning": false
+     },
+     {
+      "of_step": 33,
+      "frauds": 0,
+      "seen": 0,
+      "warning": false
+     },
+     {
+      "of_step": 40,
+      "frauds": 0,
+      "seen": 0,
+      "warning": false
+     }
+    ]
+   },
+   {
+    "step": 42,
+    "banks": [
+     {
+      "of_step": 38,
+      "frauds": 38,
+      "seen": 27,
+      "warning": false
+     },
+     {
+      "of_step": 34,
+      "frauds": 0,
+      "seen": 0,
+      "warning": false
+     },
+     {
+      "of_step": 41,
+      "frauds": 6,
+      "seen": 5,
+      "warning": false
+     }
+    ]
+   },
+   {
+    "step": 43,
+    "banks": [
+     {
+      "of_step": 39,
+      "frauds": 55,
+      "seen": 47,
+      "warning": false
+     },
+     {
+      "of_step": 35,
+      "frauds": 50,
+      "seen": 48,
+      "warning": false
+     },
+     {
+      "of_step": 42,
+      "frauds": 1,
+      "seen": 1,
+      "warning": false
+     }
+    ]
+   },
+   {
+    "step": 44,
+    "banks": [
+     {
+      "of_step": 40,
+      "frauds": 77,
+      "seen": 51,
+      "warning": false
+     },
+     {
+      "of_step": 36,
+      "frauds": 2,
+      "seen": 2,
+      "warning": false
+     },
+     {
+      "of_step": 43,
+      "frauds": 6,
+      "seen": 0,
+      "warning": true
+     }
+    ]
+   },
+   {
+    "step": 45,
+    "banks": [
+     {
+      "of_step": 41,
+      "frauds": 101,
+      "seen": 88,
+      "warning": false
+     },
+     {
+      "of_step": 37,
+      "frauds": 0,
+      "seen": 0,
+      "warning": false
+     },
+     {
+      "of_step": 44,
+      "frauds": 0,
+      "seen": 0,
+      "warning": false
+     }
+    ]
+   },
+   {
+    "step": 46,
+    "banks": [
+     {
+      "of_step": 42,
+      "frauds": 144,
+      "seen": 125,
+      "warning": false
+     },
+     {
+      "of_step": 38,
+      "frauds": 37,
+      "seen": 36,
+      "warning": false
+     },
+     {
+      "of_step": 45,
+      "frauds": 0,
+      "seen": 0,
+      "warning": false
+     }
+    ]
+   },
+   {
+    "step": 47,
+    "banks": [
+     {
+      "of_step": 43,
+      "frauds": 18,
+      "seen": 0,
+      "warning": true
+     },
+     {
+      "of_step": 39,
+      "frauds": 9,
+      "seen": 6,
+      "warning": false
+     },
+     {
+      "of_step": 46,
+      "frauds": 1,
+      "seen": 0,
+      "warning": false
+     }
+    ]
+   },
+   {
+    "step": 48,
+    "banks": [
+     {
+      "of_step": 44,
+      "frauds": 16,
+      "seen": 1,
+      "warning": true
+     },
+     {
+      "of_step": 40,
+      "frauds": 4,
+      "seen": 4,
+      "warning": false
+     },
+     {
+      "of_step": 47,
+      "frauds": 0,
+      "seen": 0,
+      "warning": false
+     }
+    ]
+   },
+   {
+    "step": 49,
+    "banks": [
+     {
+      "of_step": 45,
+      "frauds": 5,
+      "seen": 0,
+      "warning": true
+     },
+     {
+      "of_step": 41,
+      "frauds": 2,
+      "seen": 1,
+      "warning": false
+     },
+     {
+      "of_step": 48,
+      "frauds": 0,
+      "seen": 0,
+      "warning": false
+     }
+    ]
+   }
+  ],
+  "1-1-1": [
+   {
+    "step": 35,
+    "banks": [
+     {
+      "of_step": 34,
+      "frauds": 0,
+      "seen": 0,
+      "warning": false
+     },
+     {
+      "of_step": 34,
+      "frauds": 0,
+      "seen": 0,
+      "warning": false
+     },
+     {
+      "of_step": 34,
+      "frauds": 0,
+      "seen": 0,
+      "warning": false
+     }
+    ]
+   },
+   {
+    "step": 36,
+    "banks": [
+     {
+      "of_step": 35,
+      "frauds": 98,
+      "seen": 88,
+      "warning": false
+     },
+     {
+      "of_step": 35,
+      "frauds": 50,
+      "seen": 48,
+      "warning": false
+     },
+     {
+      "of_step": 35,
+      "frauds": 25,
+      "seen": 23,
+      "warning": false
+     }
+    ]
+   },
+   {
+    "step": 37,
+    "banks": [
+     {
+      "of_step": 36,
+      "frauds": 24,
+      "seen": 23,
+      "warning": false
+     },
+     {
+      "of_step": 36,
+      "frauds": 2,
+      "seen": 2,
+      "warning": false
+     },
+     {
+      "of_step": 36,
+      "frauds": 4,
+      "seen": 3,
+      "warning": false
+     }
+    ]
+   },
+   {
+    "step": 38,
+    "banks": [
+     {
+      "of_step": 37,
+      "frauds": 28,
+      "seen": 14,
+      "warning": false
+     },
+     {
+      "of_step": 37,
+      "frauds": 0,
+      "seen": 0,
+      "warning": false
+     },
+     {
+      "of_step": 37,
+      "frauds": 1,
+      "seen": 1,
+      "warning": false
+     }
+    ]
+   },
+   {
+    "step": 39,
+    "banks": [
+     {
+      "of_step": 38,
+      "frauds": 38,
+      "seen": 29,
+      "warning": false
+     },
+     {
+      "of_step": 38,
+      "frauds": 37,
+      "seen": 36,
+      "warning": false
+     },
+     {
+      "of_step": 38,
+      "frauds": 29,
+      "seen": 28,
+      "warning": false
+     }
+    ]
+   },
+   {
+    "step": 40,
+    "banks": [
+     {
+      "of_step": 39,
+      "frauds": 55,
+      "seen": 44,
+      "warning": false
+     },
+     {
+      "of_step": 39,
+      "frauds": 9,
+      "seen": 9,
+      "warning": false
+     },
+     {
+      "of_step": 39,
+      "frauds": 2,
+      "seen": 2,
+      "warning": false
+     }
+    ]
+   },
+   {
+    "step": 41,
+    "banks": [
+     {
+      "of_step": 40,
+      "frauds": 77,
+      "seen": 56,
+      "warning": false
+     },
+     {
+      "of_step": 40,
+      "frauds": 4,
+      "seen": 4,
+      "warning": false
+     },
+     {
+      "of_step": 40,
+      "frauds": 0,
+      "seen": 0,
+      "warning": false
+     }
+    ]
+   },
+   {
+    "step": 42,
+    "banks": [
+     {
+      "of_step": 41,
+      "frauds": 101,
+      "seen": 93,
+      "warning": false
+     },
+     {
+      "of_step": 41,
+      "frauds": 2,
+      "seen": 2,
+      "warning": false
+     },
+     {
+      "of_step": 41,
+      "frauds": 6,
+      "seen": 5,
+      "warning": false
+     }
+    ]
+   },
+   {
+    "step": 43,
+    "banks": [
+     {
+      "of_step": 42,
+      "frauds": 144,
+      "seen": 132,
+      "warning": false
+     },
+     {
+      "of_step": 42,
+      "frauds": 51,
+      "seen": 26,
+      "warning": false
+     },
+     {
+      "of_step": 42,
+      "frauds": 1,
+      "seen": 1,
+      "warning": false
+     }
+    ]
+   },
+   {
+    "step": 44,
+    "banks": [
+     {
+      "of_step": 43,
+      "frauds": 18,
+      "seen": 0,
+      "warning": true
+     },
+     {
+      "of_step": 43,
+      "frauds": 0,
+      "seen": 0,
+      "warning": false
+     },
+     {
+      "of_step": 43,
+      "frauds": 6,
+      "seen": 0,
+      "warning": true
+     }
+    ]
+   },
+   {
+    "step": 45,
+    "banks": [
+     {
+      "of_step": 44,
+      "frauds": 16,
+      "seen": 1,
+      "warning": true
+     },
+     {
+      "of_step": 44,
+      "frauds": 2,
+      "seen": 0,
+      "warning": false
+     },
+     {
+      "of_step": 44,
+      "frauds": 0,
+      "seen": 0,
+      "warning": false
+     }
+    ]
+   },
+   {
+    "step": 46,
+    "banks": [
+     {
+      "of_step": 45,
+      "frauds": 5,
+      "seen": 0,
+      "warning": true
+     },
+     {
+      "of_step": 45,
+      "frauds": 0,
+      "seen": 0,
+      "warning": false
+     },
+     {
+      "of_step": 45,
+      "frauds": 0,
+      "seen": 0,
+      "warning": false
+     }
+    ]
+   },
+   {
+    "step": 47,
+    "banks": [
+     {
+      "of_step": 46,
+      "frauds": 1,
+      "seen": 1,
+      "warning": false
+     },
+     {
+      "of_step": 46,
+      "frauds": 0,
+      "seen": 0,
+      "warning": false
+     },
+     {
+      "of_step": 46,
+      "frauds": 1,
+      "seen": 0,
+      "warning": false
+     }
+    ]
+   },
+   {
+    "step": 48,
+    "banks": [
+     {
+      "of_step": 47,
+      "frauds": 0,
+      "seen": 0,
+      "warning": false
+     },
+     {
+      "of_step": 47,
+      "frauds": 13,
+      "seen": 0,
+      "warning": true
+     },
+     {
+      "of_step": 47,
+      "frauds": 0,
+      "seen": 0,
+      "warning": false
+     }
+    ]
+   },
+   {
+    "step": 49,
+    "banks": [
+     {
+      "of_step": 48,
+      "frauds": 33,
+      "seen": 2,
+      "warning": true
+     },
+     {
+      "of_step": 48,
+      "frauds": 1,
+      "seen": 1,
+      "warning": false
+     },
+     {
+      "of_step": 48,
+      "frauds": 0,
+      "seen": 0,
+      "warning": false
+     }
+    ]
+   }
+  ]
+ },
+ "alarms": {
+  "1-4-8": [
+   {
+    "before": 0,
+    "after": 4,
+    "first": 44
+   },
+   {
+    "before": 1,
+    "after": 3,
+    "first": 45
+   },
+   {
+    "before": 1,
+    "after": 5,
+    "first": 44
+   },
+   {
+    "before": 1,
+    "after": 2,
+    "first": 45
+   },
+   {
+    "before": 1,
+    "after": 5,
+    "first": 46
+   }
+  ],
+  "8-1-4": [
+   {
+    "before": 0,
+    "after": 2,
+    "first": 47
+   },
+   {
+    "before": 1,
+    "after": 0,
+    "first": null
+   },
+   {
+    "before": 1,
+    "after": 1,
+    "first": 44
+   },
+   {
+    "before": 1,
+    "after": 0,
+    "first": null
+   },
+   {
+    "before": 1,
+    "after": 4,
+    "first": 44
+   }
+  ],
+  "4-8-1": [
+   {
+    "before": 0,
+    "after": 4,
+    "first": 44
+   },
+   {
+    "before": 1,
+    "after": 2,
+    "first": 48
+   },
+   {
+    "before": 0,
+    "after": 3,
+    "first": 47
+   },
+   {
+    "before": 1,
+    "after": 2,
+    "first": 48
+   },
+   {
+    "before": 1,
+    "after": 2,
+    "first": 45
+   }
+  ],
+  "1-1-1": [
+   {
+    "before": 0,
+    "after": 6,
+    "first": 44
+   },
+   {
+    "before": 1,
+    "after": 3,
+    "first": 45
+   },
+   {
+    "before": 1,
+    "after": 6,
+    "first": 44
+   },
+   {
+    "before": 1,
+    "after": 3,
+    "first": 45
+   },
+   {
+    "before": 1,
+    "after": 7,
+    "first": 44
+   }
+  ]
+ },
+ "data_shift": [
+  {
+   "step": 35,
+   "psi": 0.032
+  },
+  {
+   "step": 36,
+   "psi": 0.036
+  },
+  {
+   "step": 37,
+   "psi": 0.05
+  },
+  {
+   "step": 38,
+   "psi": 0.017
+  },
+  {
+   "step": 39,
+   "psi": 0.036
+  },
+  {
+   "step": 40,
+   "psi": 0.039
+  },
+  {
+   "step": 41,
+   "psi": 0.014
+  },
+  {
+   "step": 42,
+   "psi": 0.011
+  },
+  {
+   "step": 43,
+   "psi": 0.044
+  },
+  {
+   "step": 44,
+   "psi": 0.014
+  },
+  {
+   "step": 45,
+   "psi": 0.022
+  },
+  {
+   "step": 46,
+   "psi": 0.032
+  },
+  {
+   "step": 47,
+   "psi": 0.009
+  },
+  {
+   "step": 48,
+   "psi": 0.012
+  },
+  {
+   "step": 49,
+   "psi": 0.03
+  }
+ ],
+ "caught_in": {
+  "liar_audited": [
+   35,
+   35,
+   35,
+   35,
+   35
+  ],
+  "small_audited": [
+   35,
+   35,
+   35,
+   35,
+   35
+  ]
+ },
+ "workload": {
+  "shares": [
+   0.01,
+   0.02,
+   0.03,
+   0.05,
+   0.07,
+   0.1,
+   0.15,
+   0.2
+  ],
+  "found": {
+   "1-4-8": {
+    "never_retrained": [
+     2.6,
+     3.0,
+     4.2,
+     5.8,
+     9.0,
+     17.6,
+     34.6,
+     53.4
+    ],
+    "alone": [
+     15.6,
+     27.8,
+     37.4,
+     52.4,
+     64.4,
+     75.0,
+     87.8,
+     96.8
+    ],
+    "equal": [
+     10.8,
+     20.6,
+     28.8,
+     42.2,
+     53.2,
+     68.0,
+     87.4,
+     99.6
+    ],
+    "finshield": [
+     15.6,
+     28.6,
+     40.2,
+     61.2,
+     75.0,
+     90.0,
+     104.0,
+     109.8
+    ]
+   },
+   "8-1-4": {
+    "never_retrained": [
+     2.0,
+     2.6,
+     3.0,
+     5.4,
+     9.0,
+     15.2,
+     27.4,
+     44.6
+    ],
+    "alone": [
+     6.8,
+     15.2,
+     20.6,
+     31.6,
+     40.8,
+     53.0,
+     67.0,
+     77.4
+    ],
+    "equal": [
+     5.6,
+     10.4,
+     16.2,
+     29.4,
+     39.6,
+     54.0,
+     74.0,
+     91.4
+    ],
+    "finshield": [
+     6.2,
+     12.2,
+     18.2,
+     30.6,
+     43.4,
+     57.6,
+     79.0,
+     94.2
+    ]
+   },
+   "4-8-1": {
+    "never_retrained": [
+     1.8,
+     2.6,
+     2.8,
+     4.8,
+     8.4,
+     14.4,
+     25.2,
+     44.2
+    ],
+    "alone": [
+     9.0,
+     18.6,
+     26.0,
+     39.0,
+     50.2,
+     61.8,
+     77.6,
+     87.6
+    ],
+    "equal": [
+     7.2,
+     14.6,
+     21.0,
+     31.0,
+     40.4,
+     54.4,
+     73.0,
+     89.4
+    ],
+    "finshield": [
+     9.6,
+     18.2,
+     25.0,
+     38.6,
+     49.2,
+     62.6,
+     79.0,
+     92.2
+    ]
+   },
+   "1-1-1": {
+    "never_retrained": [
+     2.4,
+     2.8,
+     3.6,
+     6.8,
+     9.2,
+     15.8,
+     32.8,
+     51.0
+    ],
+    "alone": [
+     13.8,
+     27.2,
+     37.2,
+     55.4,
+     67.4,
+     80.8,
+     95.4,
+     104.8
+    ],
+    "equal": [
+     12.6,
+     24.8,
+     36.2,
+     55.2,
+     68.4,
+     82.6,
+     98.2,
+     105.2
+    ],
+    "finshield": [
+     15.4,
+     30.2,
+     41.0,
+     61.4,
+     77.0,
+     92.2,
+     105.8,
+     110.6
+    ]
+   }
+  }
+ }
+}

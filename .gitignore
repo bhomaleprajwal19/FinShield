@@ -1,0 +1,16 @@
+work/
+venv/
+data/
+old_version/
+node_modules/
+__pycache__/
+*.db
+.DS_Store
+
+# secrets and local settings
+.env
+.env.*
+!.env.example
+.claude/
+*.log
+*.pid

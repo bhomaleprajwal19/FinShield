@@ -1,0 +1,498 @@
+{
+ "as_it_is": {
+  "1-4-8": {
+   "scores": {
+    "equal": {
+     "pr_auc": 0.8101,
+     "pr_auc_sd": 0.0096,
+     "pr_auc_after": 0.779,
+     "pr_auc_after_sd": 0.0135,
+     "found": 128.2,
+     "found_sd": 2.3875,
+     "frauds": 177.6,
+     "frauds_sd": 2.0736
+    },
+    "fed_et": {
+     "pr_auc": 0.8136,
+     "pr_auc_sd": 0.0075,
+     "pr_auc_after": 0.7826,
+     "pr_auc_after_sd": 0.0147,
+     "found": 128.2,
+     "found_sd": 2.3875,
+     "frauds": 177.6,
+     "frauds_sd": 2.0736
+    },
+    "finshield": {
+     "pr_auc": 0.7853,
+     "pr_auc_sd": 0.0228,
+     "pr_auc_after": 0.7513,
+     "pr_auc_after_sd": 0.0233,
+     "found": 126.6,
+     "found_sd": 1.6733,
+     "frauds": 177.6,
+     "frauds_sd": 2.0736
+    },
+    "alone": {
+     "pr_auc": 0.7907,
+     "pr_auc_sd": 0.0185,
+     "pr_auc_after": 0.7607,
+     "pr_auc_after_sd": 0.0192,
+     "found": 127.8,
+     "found_sd": 2.5884,
+     "frauds": 177.6,
+     "frauds_sd": 2.0736
+    }
+   },
+   "gains": {
+    "against_equal": {
+     "gains": [
+      -0.0023,
+      -0.0392,
+      -0.0438,
+      -0.0192,
+      -0.0194
+     ],
+     "mean": -0.0248,
+     "low": -0.0457,
+     "high": -0.0039
+    },
+    "against_alone": {
+     "gains": [
+      0.0003,
+      -0.0333,
+      -0.0095,
+      0.0169,
+      -0.0015
+     ],
+     "mean": -0.0054,
+     "low": -0.0281,
+     "high": 0.0173
+    },
+    "against_fed_et": {
+     "gains": [
+      -0.0073,
+      -0.0428,
+      -0.0495,
+      -0.0178,
+      -0.0239
+     ],
+     "mean": -0.0283,
+     "low": -0.05,
+     "high": -0.0065
+    }
+   }
+  },
+  "8-1-4": {
+   "scores": {
+    "equal": {
+     "pr_auc": 0.8146,
+     "pr_auc_sd": 0.0108,
+     "pr_auc_after": 0.786,
+     "pr_auc_after_sd": 0.0094,
+     "found": 129.0,
+     "found_sd": 3.3166,
+     "frauds": 177.6,
+     "frauds_sd": 2.0736
+    },
+    "fed_et": {
+     "pr_auc": 0.817,
+     "pr_auc_sd": 0.0114,
+     "pr_auc_after": 0.7871,
+     "pr_auc_after_sd": 0.0093,
+     "found": 128.0,
+     "found_sd": 1.8708,
+     "frauds": 177.6,
+     "frauds_sd": 2.0736
+    },
+    "finshield": {
+     "pr_auc": 0.7918,
+     "pr_auc_sd": 0.0175,
+     "pr_auc_after": 0.7625,
+     "pr_auc_after_sd": 0.0227,
+     "found": 127.0,
+     "found_sd": 2.1213,
+     "frauds": 177.6,
+     "frauds_sd": 2.0736
+    },
+    "alone": {
+     "pr_auc": 0.8027,
+     "pr_auc_sd": 0.0091,
+     "pr_auc_after": 0.775,
+     "pr_auc_after_sd": 0.0088,
+     "found": 127.4,
+     "found_sd": 2.3022,
+     "frauds": 177.6,
+     "frauds_sd": 2.0736
+    }
+   },
+   "gains": {
+    "against_equal": {
+     "gains": [
+      -0.0276,
+      -0.0312,
+      -0.0279,
+      -0.0094,
+      -0.0179
+     ],
+     "mean": -0.0228,
+     "low": -0.034,
+     "high": -0.0117
+    },
+    "against_alone": {
+     "gains": [
+      -0.0165,
+      -0.024,
+      -0.0197,
+      0.0069,
+      -0.0011
+     ],
+     "mean": -0.0109,
+     "low": -0.0272,
+     "high": 0.0054
+    },
+    "against_fed_et": {
+     "gains": [
+      -0.0259,
+      -0.0341,
+      -0.0316,
+      -0.0168,
+      -0.0177
+     ],
+     "mean": -0.0252,
+     "low": -0.0349,
+     "high": -0.0154
+    }
+   }
+  },
+  "4-8-1": {
+   "scores": {
+    "equal": {
+     "pr_auc": 0.8116,
+     "pr_auc_sd": 0.0135,
+     "pr_auc_after": 0.7827,
+     "pr_auc_after_sd": 0.0166,
+     "found": 129.2,
+     "found_sd": 3.1145,
+     "frauds": 177.6,
+     "frauds_sd": 2.0736
+    },
+    "fed_et": {
+     "pr_auc": 0.8126,
+     "pr_auc_sd": 0.0112,
+     "pr_auc_after": 0.785,
+     "pr_auc_after_sd": 0.0155,
+     "found": 129.0,
+     "found_sd": 2.5495,
+     "frauds": 177.6,
+     "frauds_sd": 2.0736
+    },
+    "finshield": {
+     "pr_auc": 0.7813,
+     "pr_auc_sd": 0.0226,
+     "pr_auc_after": 0.7478,
+     "pr_auc_after_sd": 0.044,
+     "found": 128.0,
+     "found_sd": 1.2247,
+     "frauds": 177.6,
+     "frauds_sd": 2.0736
+    },
+    "alone": {
+     "pr_auc": 0.7866,
+     "pr_auc_sd": 0.012,
+     "pr_auc_after": 0.7688,
+     "pr_auc_after_sd": 0.0174,
+     "found": 127.6,
+     "found_sd": 1.5166,
+     "frauds": 177.6,
+     "frauds_sd": 2.0736
+    }
+   },
+   "gains": {
+    "against_equal": {
+     "gains": [
+      -0.0183,
+      -0.0155,
+      -0.0404,
+      -0.0318,
+      -0.0453
+     ],
+     "mean": -0.0303,
+     "low": -0.0466,
+     "high": -0.014
+    },
+    "against_alone": {
+     "gains": [
+      0.006,
+      0.0076,
+      -0.0102,
+      -0.0023,
+      -0.0275
+     ],
+     "mean": -0.0053,
+     "low": -0.023,
+     "high": 0.0125
+    },
+    "against_fed_et": {
+     "gains": [
+      -0.0216,
+      -0.0173,
+      -0.0432,
+      -0.025,
+      -0.0494
+     ],
+     "mean": -0.0313,
+     "low": -0.0488,
+     "high": -0.0138
+    }
+   }
+  }
+ },
+ "new_fraud": {
+  "1-4-8": {
+   "scores": {
+    "equal": {
+     "pr_auc": 0.7262,
+     "pr_auc_sd": 0.0221,
+     "pr_auc_after": 0.7714,
+     "pr_auc_after_sd": 0.016,
+     "found": 110.0,
+     "found_sd": 5.6125,
+     "frauds": 139.8,
+     "frauds_sd": 4.5497
+    },
+    "fed_et": {
+     "pr_auc": 0.7264,
+     "pr_auc_sd": 0.0191,
+     "pr_auc_after": 0.773,
+     "pr_auc_after_sd": 0.0145,
+     "found": 109.6,
+     "found_sd": 5.1769,
+     "frauds": 139.8,
+     "frauds_sd": 4.5497
+    },
+    "finshield": {
+     "pr_auc": 0.6699,
+     "pr_auc_sd": 0.0297,
+     "pr_auc_after": 0.7228,
+     "pr_auc_after_sd": 0.0197,
+     "found": 108.4,
+     "found_sd": 4.3932,
+     "frauds": 139.8,
+     "frauds_sd": 4.5497
+    },
+    "alone": {
+     "pr_auc": 0.6776,
+     "pr_auc_sd": 0.0359,
+     "pr_auc_after": 0.7556,
+     "pr_auc_after_sd": 0.0118,
+     "found": 108.2,
+     "found_sd": 5.1186,
+     "frauds": 139.8,
+     "frauds_sd": 4.5497
+    }
+   },
+   "gains": {
+    "against_equal": {
+     "gains": [
+      -0.0318,
+      -0.023,
+      -0.0426,
+      -0.0803,
+      -0.1034
+     ],
+     "mean": -0.0562,
+     "low": -0.0988,
+     "high": -0.0137
+    },
+    "against_alone": {
+     "gains": [
+      -0.02,
+      0.0453,
+      -0.0015,
+      -0.0396,
+      -0.0227
+     ],
+     "mean": -0.0077,
+     "low": -0.0481,
+     "high": 0.0327
+    },
+    "against_fed_et": {
+     "gains": [
+      -0.0341,
+      -0.0279,
+      -0.043,
+      -0.0803,
+      -0.0972
+     ],
+     "mean": -0.0565,
+     "low": -0.0944,
+     "high": -0.0186
+    }
+   }
+  },
+  "8-1-4": {
+   "scores": {
+    "equal": {
+     "pr_auc": 0.7313,
+     "pr_auc_sd": 0.0191,
+     "pr_auc_after": 0.7648,
+     "pr_auc_after_sd": 0.0124,
+     "found": 110.0,
+     "found_sd": 4.6368,
+     "frauds": 139.8,
+     "frauds_sd": 4.5497
+    },
+    "fed_et": {
+     "pr_auc": 0.7324,
+     "pr_auc_sd": 0.0251,
+     "pr_auc_after": 0.7675,
+     "pr_auc_after_sd": 0.0188,
+     "found": 110.0,
+     "found_sd": 4.4159,
+     "frauds": 139.8,
+     "frauds_sd": 4.5497
+    },
+    "finshield": {
+     "pr_auc": 0.6786,
+     "pr_auc_sd": 0.029,
+     "pr_auc_after": 0.7217,
+     "pr_auc_after_sd": 0.0088,
+     "found": 110.2,
+     "found_sd": 4.9699,
+     "frauds": 139.8,
+     "frauds_sd": 4.5497
+    },
+    "alone": {
+     "pr_auc": 0.6961,
+     "pr_auc_sd": 0.0207,
+     "pr_auc_after": 0.7309,
+     "pr_auc_after_sd": 0.0137,
+     "found": 108.2,
+     "found_sd": 3.9623,
+     "frauds": 139.8,
+     "frauds_sd": 4.5497
+    }
+   },
+   "gains": {
+    "against_equal": {
+     "gains": [
+      -0.0432,
+      -0.0248,
+      -0.0462,
+      -0.0993,
+      -0.0499
+     ],
+     "mean": -0.0527,
+     "low": -0.0872,
+     "high": -0.0182
+    },
+    "against_alone": {
+     "gains": [
+      -0.0318,
+      0.0096,
+      -0.0014,
+      -0.0588,
+      -0.0051
+     ],
+     "mean": -0.0175,
+     "low": -0.0518,
+     "high": 0.0168
+    },
+    "against_fed_et": {
+     "gains": [
+      -0.0458,
+      -0.0137,
+      -0.054,
+      -0.1054,
+      -0.0501
+     ],
+     "mean": -0.0538,
+     "low": -0.0947,
+     "high": -0.0129
+    }
+   }
+  },
+  "4-8-1": {
+   "scores": {
+    "equal": {
+     "pr_auc": 0.7215,
+     "pr_auc_sd": 0.0304,
+     "pr_auc_after": 0.7686,
+     "pr_auc_after_sd": 0.0234,
+     "found": 110.4,
+     "found_sd": 5.4129,
+     "frauds": 139.8,
+     "frauds_sd": 4.5497
+    },
+    "fed_et": {
+     "pr_auc": 0.72,
+     "pr_auc_sd": 0.0321,
+     "pr_auc_after": 0.7694,
+     "pr_auc_after_sd": 0.0206,
+     "found": 110.0,
+     "found_sd": 5.3852,
+     "frauds": 139.8,
+     "frauds_sd": 4.5497
+    },
+    "finshield": {
+     "pr_auc": 0.6988,
+     "pr_auc_sd": 0.0256,
+     "pr_auc_after": 0.7398,
+     "pr_auc_after_sd": 0.0212,
+     "found": 108.2,
+     "found_sd": 5.4955,
+     "frauds": 139.8,
+     "frauds_sd": 4.5497
+    },
+    "alone": {
+     "pr_auc": 0.673,
+     "pr_auc_sd": 0.0431,
+     "pr_auc_after": 0.7431,
+     "pr_auc_after_sd": 0.021,
+     "found": 108.2,
+     "found_sd": 5.4955,
+     "frauds": 139.8,
+     "frauds_sd": 4.5497
+    }
+   },
+   "gains": {
+    "against_equal": {
+     "gains": [
+      -0.0115,
+      0.0043,
+      -0.0219,
+      -0.045,
+      -0.0395
+     ],
+     "mean": -0.0227,
+     "low": -0.0478,
+     "high": 0.0024
+    },
+    "against_alone": {
+     "gains": [
+      0.0245,
+      0.0757,
+      0.015,
+      -0.0015,
+      0.0154
+     ],
+     "mean": 0.0258,
+     "low": -0.0107,
+     "high": 0.0623
+    },
+    "against_fed_et": {
+     "gains": [
+      -0.0129,
+      0.0054,
+      -0.0234,
+      -0.035,
+      -0.0401
+     ],
+     "mean": -0.0212,
+     "low": -0.0438,
+     "high": 0.0015
+    }
+   }
+  }
+ }
+}

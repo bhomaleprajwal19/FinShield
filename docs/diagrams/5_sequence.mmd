@@ -1,0 +1,25 @@
+sequenceDiagram
+  actor B as Bank staff
+  participant R as Bank room
+  participant S as Central server
+  participant U as Auditor
+  participant T as Student
+  actor N as Fraud analyst
+  loop for each of the three banks
+    B->>R: add data file
+    R->>R: train teacher (200 trees)
+    R->>S: answers on shared payments, sealed fraud counts
+  end
+  U->>R: open 5 reported cases per bank
+  R-->>U: case files
+  U->>S: a bank with an invented case gets no trust
+  S->>S: trust, weights, blended answers
+  S->>R: practice payments
+  R-->>S: teachers' answers
+  S->>T: train on blended answers
+  T-->>R: student for every bank
+  B->>R: new payment
+  R->>T: score
+  T-->>R: risk and top five reasons
+  R->>N: alert, if the payment is risky
+  N->>R: fraud or normal

@@ -1,0 +1,19 @@
+flowchart TB
+  S((" ")) --> A["Payment arrives at a bank"]
+  A --> B{"All 165 details<br/>present?"}
+  B -- no --> X["Refuse with a clear message"] --> Z
+  B -- yes --> C["Student gives a risk"]
+  C --> D{"Has the bank's own<br/>teacher answered?"}
+  D -- yes --> E["Mix both, by the bank's trust"]
+  D -- no --> F["Use the student alone"]
+  E --> G{"How high is the risk?"}
+  F --> G
+  G -- "low" --> H["Approve"] --> Z((" "))
+  G -- "20% or more, or riskiest 10%" --> I["Ask for an extra check"]
+  G -- "50% or more, or riskiest 5%" --> J["Hold the payment"]
+  I --> K["Save an alert with reasons"]
+  J --> K
+  K --> L["Analyst decides: fraud or normal"]
+  L --> M["The bank may learn from the decision"] --> Z
+  style S fill:#1b1f24
+  style Z fill:#1b1f24

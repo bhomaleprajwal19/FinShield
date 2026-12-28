@@ -1,0 +1,26 @@
+erDiagram
+  direction LR
+  TRANSACTION ||--o| ALERTS : "raises"
+  TRANSACTION }o--o{ TRANSACTION : "is linked to"
+  STUDENT_MODEL ||--o{ TRANSACTION : "scores its step"
+  ALERTS {
+    int id PK
+    bigint transaction_id UK
+    string bank
+    int step
+    float risk
+    string decision "check or hold"
+    json details "reasons, linked payments"
+    string verdict "fraud, normal or empty"
+    datetime created_at
+  }
+  TRANSACTION {
+    bigint transaction_id PK
+    int step "1 to 49"
+    int owner "bank 0 to 2, 3 = shared"
+    float features "165 values"
+  }
+  STUDENT_MODEL {
+    int step PK "35 to 49"
+    file model "150 trees"
+  }

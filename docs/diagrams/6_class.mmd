@@ -1,0 +1,69 @@
+classDiagram
+  direction LR
+  class Workflow {
+    +int step
+    +list banks
+    +dict server
+    -list secret
+    +start(step)
+    +upload(bank, name, file)
+    +train(bank, extra)
+    +send(bank)
+    +blend()
+  }
+  class Scorer {
+    +dict models
+    +dict limits
+    +score(tx_id, features, step)
+    +payments(bank, step)
+    +check(names, x)
+    +decision(risk, step)
+  }
+  class Audit {
+    +Log log
+    +dict round
+    +run(step, liar, lie, checks)
+    +tamper(number)
+    +noise(step, epsilon)
+  }
+  class Log {
+    +list entries
+    +add(who, what, content)
+    +first_broken()
+  }
+  class trust {
+    <<module>>
+    +bank_trust(confirmed_frauds, now)
+    +transaction_weights(predictions, trust)
+    +blend(predictions, weights)
+    +lesson_importance(...)
+    +practice_questions(...)
+    +live_score(own, student, trust)
+    +catch_chance(claimed, real, now, checks)
+  }
+  class trees {
+    <<module>>
+    +train_tree_teacher(x, y, step, now)
+    +train_tree_student(x, answers, weight)
+  }
+  class Alert {
+    +int id
+    +int transaction_id
+    +str bank
+    +int step
+    +float risk
+    +str decision
+    +str verdict
+  }
+  class app {
+    <<module>>
+    FastAPI service
+  }
+  app --> Workflow
+  app --> Scorer
+  app --> Audit
+  Audit --> Log
+  Audit ..> trust
+  app --> Alert : saves
+  Workflow ..> trust
+  Workflow ..> trees

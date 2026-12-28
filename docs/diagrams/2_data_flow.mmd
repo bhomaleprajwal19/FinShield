@@ -1,0 +1,19 @@
+flowchart TB
+  E1["Bank"] -- "payments, confirmed labels" --> P1(["1.0 Train<br/>teachers"])
+  D1[("D1 Bank data")] <--> P1
+  D2[("D2 Shared payments")] -- "no labels" --> P1
+  P1 -- "answers, sealed fraud counts" --> P2(["2.0 Work out<br/>trust and blend"])
+  P1 -- "opened cases" --> P6(["6.0 Audit"])
+  P6 -- "invented cases" --> P2
+  P6 --> D5[("D5 Audit log")]
+  P2 -- "blended answers,<br/>importance" --> P3(["3.0 Train<br/>student"])
+  D2 --> P3
+  P3 --> D3[("D3 Student model")]
+  E2["Customer payment"] -- "165 details" --> P4(["4.0 Score and<br/>explain"])
+  D3 --> P4
+  P1 -- "own teacher's answer" --> P4
+  P4 -- "risky payment" --> P5(["5.0 Handle<br/>alerts"])
+  P5 <--> D4[("D4 Alerts")]
+  E3["Fraud analyst"] -- "decision" --> P5
+  P5 -- "reasons, linked payments" --> E3
+  D4 -- "confirmed frauds" --> P1
