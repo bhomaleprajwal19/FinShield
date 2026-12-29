@@ -248,3 +248,7 @@ th { font-size: 14px; color: var(--quiet); border-color: var(--line); }
 @media print { .side { display: none !important; } main { margin: 0; padding: 0; } body { background: #fff; } section { border: 0; box-shadow: none; padding: 0; } }
 .dash .barcell { grid-template-columns: minmax(40px, 1fr) 78px; white-space: nowrap; }
 .dash td { padding-block: 7px; vertical-align: middle; }
+.why { margin: 0 0 16px; padding: 12px 14px; border-left: 4px solid #079455; border-radius: 6px; background: #f4f6f9; }
+.why.hold { border-left-color: #d92d20; background: #fef3f2; }
+.why.check { border-left-color: #dc8a0b; background: #fffaeb; }
+.why ul { margin: 6px 0 0; padding-left: 18px; }

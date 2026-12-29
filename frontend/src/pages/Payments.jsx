@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { api, BANK_COLOR, count, DECISION, pct, riskText, sendFile, useApi } from '../api'
-import { Links, Loading, Reasons } from '../parts'
+import { Links, Loading, Reasons, Why } from '../parts'
 
 const SHORT = { hold: 'Hold', check: 'Check', approve: 'Approve' }
 const BANKS = Object.keys(BANK_COLOR)
@@ -76,7 +76,8 @@ function Case({ payment: p, trail, setTrail }) {
         <Links center={p} linked={p.linked} total={p.links_total} />
         <p className="follow">Follow the trail: {p.linked.map((l) => <button className="link" key={l.transaction_id} onClick={() => follow(l.transaction_id)}>{l.transaction_id}</button>)}</p>
       </> : <p className="quiet">This payment is not linked to any other payment of the bank.</p>}
-      <h3>Why the student gave its score</h3>
+      <Why answer={p} />
+      <h3>What moved the score</h3>
       <Reasons items={p.reasons} />
       {p.decision !== 'approve' && <button onClick={send} disabled={sent === p.transaction_id}>{sent === p.transaction_id ? 'Sent to Alerts' : 'Send to an analyst'}</button>}
       {sent instanceof Error && <p className="problem">{sent.message}</p>}

@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { api, DECISION, riskText } from '../api'
-import { Links, Loading, Reasons } from '../parts'
+import { Links, Loading, Reasons, Why } from '../parts'
 
 const VERDICT = { fraud: 'Fraud', normal: 'False alarm' }
 
@@ -40,6 +40,7 @@ export default function Alerts() {
               <p className="print-only"><b>FinShield case report</b>, alert {open.id}, printed {new Date().toLocaleDateString()}</p>
               <h2>Transaction {open.transaction_id}</h2>
               <p>{open.bank}, step {open.step}. Risk {riskText(open.risk)}. Decision: {DECISION[open.decision].toLowerCase()}.</p>
+              <Why answer={open.details} />
               <Links center={open} linked={open.details.linked} total={open.details.links_total} />
               <Reasons items={open.details.reasons} />
               <div className="decide">

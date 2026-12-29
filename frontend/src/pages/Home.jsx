@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { api, BANK_COLOR, count, DECISION, pct, riskText, useApi } from '../api'
-import { Bar, Reasons } from '../parts'
+import { Bar, Reasons, Why } from '../parts'
 
 const BANKS = Object.keys(BANK_COLOR)
 const STEPS = Array.from({ length: 15 }, (_, i) => 35 + i)
@@ -121,6 +121,7 @@ export default function Home() {
             <h2>Selected transaction</h2>
             {!shown ? <p className="quiet">Nothing scored yet.</p> : <>
               <p><b>{shown.transaction_id}</b>, {shown.bank}. Risk {riskText(shown.risk)}: {DECISION[shown.decision].toLowerCase()}.</p>
+              <Why answer={shown} />
               <Reasons items={shown.reasons} />
             </>}
           </section>

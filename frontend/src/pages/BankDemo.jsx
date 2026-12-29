@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { api, DECISION, pct, riskText, useApi } from '../api'
-import { Links, Loading, Reasons } from '../parts'
+import { Links, Loading, Reasons, Why } from '../parts'
 
 const MESSAGE = {
   approve: ['Payment sent', 'Your payment went through.'],
@@ -62,7 +62,7 @@ export default function BankDemo() {
       </div>
       {answer && (
         <div className="two">
-          <section><h2>Why the student gave its score</h2><Reasons items={answer.reasons} /><p className="quiet">0 is average for this dataset. A value of +3 is far above average.</p></section>
+          <section><Why answer={answer} /><h2>What moved the score</h2><Reasons items={answer.reasons} /><p className="quiet">0 is average for this dataset. A value of +3 is far above average.</p></section>
           <section><h2>Who it is linked to</h2><Links center={answer} linked={answer.linked} total={answer.links_total} /></section>
         </div>
       )}

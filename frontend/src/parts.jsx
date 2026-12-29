@@ -1,4 +1,4 @@
-import { riskText } from './api'
+import { pct, riskText } from './api'
 
 export function Loading({ error }) {
   return <p className="quiet">{error ? <>Cannot reach the FinShield service. Start it first, then reload this page. ({error.message})</> : 'Loading…'}</p>
@@ -64,5 +64,33 @@ export function Links({ center, linked, total, onPick }) {
         it, each with its own risk. Red would be held, orange checked, grey approved.
       </figcaption>
     </figure>
+  )
+}
+
+const HEADING = { hold: 'Why this payment is held', check: 'Why this payment needs an extra check', approve: 'Why this payment is approved' }
+
+const unusual = (v) => {
+  const size = Math.abs(v), side = v > 0 ? 'above' : 'below'
+  return size >= 3 ? `far ${side} average` : size >= 1 ? `${side} average` : 'close to average'
+}
+
+/** The decision in plain sentences. Every sentence comes from the service's answer; nothing is guessed. */
+export function Why({ answer: a }) {
+  const { limits, decision } = a
+  const held = decision === 'hold', flagged = decision !== 'approve'
+  const linked = a.linked ?? [], risky = linked.filter((l) => l.decision !== 'approve').length
+  const pushed = a.reasons.filter((r) => (flagged ? r.effect > 0 : r.effect < 0)).slice(0, 3)
+  return (
+    <div className={`why ${decision}`}>
+      <h3>{HEADING[decision]}</h3>
+      <ul>
+        <li>Its risk is <b>{riskText(a.risk)}</b>, {held ? `at or above the hold limit of ${pct(limits.hold, 1)}` : flagged ? `at or above the check limit of ${pct(limits.check, 1)}` : `below the check limit of ${pct(limits.check, 1)}`}.</li>
+        {a.own_teacher !== null && <li>The shared model says {riskText(a.student)} and the bank's own model says {riskText(a.own_teacher)}.</li>}
+        {a.links_total > 0 && <li>{risky
+          ? `${a.links_total > linked.length ? 'At least ' : ''}${risky} of its ${a.links_total} linked payments ${risky === 1 ? 'is' : 'are'} also risky.`
+          : `None of its ${a.links_total} linked payments is risky.`}</li>}
+        {pushed.length > 0 && <li>The values that {flagged ? 'raised' : 'lowered'} the score most: {pushed.map((r) => `${r.name} (${unusual(r.value)})`).join(', ')}.</li>}
+      </ul>
+    </div>
   )
 }
