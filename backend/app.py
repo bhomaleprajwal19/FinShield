@@ -3,6 +3,7 @@
 Run from the project folder:  venv/bin/uvicorn app:app --app-dir backend --port 8000
 Interactive API page:         http://localhost:8000/docs
 """
+import os
 from pathlib import Path
 from typing import Literal
 
@@ -15,6 +16,7 @@ from pydantic import BaseModel, Field, conlist, model_validator
 from sqlalchemy import select
 
 from audit import Audit
+from bank import load, short_name
 from database import Alert, Session
 from scoring import BANKS, FEATURES, RESULTS, Scorer, read_json
 from workflow import DELAYS, Problem, Workflow, features_of, play, read_csv
@@ -22,8 +24,10 @@ from workflow import DELAYS, Problem, Workflow, features_of, play, read_csv
 app = FastAPI(title="FinShield")
 scorer = Scorer()
 menu = scorer.samples()
-workflow = Workflow()
-audit = Audit(workflow.data)
+# three addresses, in the order of BANKS, when each bank runs as its own program (see start_federated.sh)
+workflow = Workflow([u for u in os.environ.get("BANK_URLS", "").split(",") if u])
+# the audit page is a separate demonstration on the saved data
+audit = Audit(workflow.data if workflow.data is not None else load(RESULTS / "bank_files.npz"))
 MAX_UPLOAD = 80 * 1024 * 1024
 
 
@@ -195,13 +199,13 @@ def workflow_start(body: Round):
 
 @app.get("/api/workflow/banks/{bank}/sample.csv")
 def bank_sample(bank: int):
-    name = BANKS[bank_number(bank)].split()[0].lower()
+    name = short_name(bank_number(bank))
     return csv_file(workflow.sample_csv(bank), f"{name}_confirmed_cases.csv")
 
 
 @app.get("/api/workflow/banks/{bank}/teacher.json")
 def bank_teacher(bank: int):
-    name = BANKS[bank_number(bank)].split()[0].lower()
+    name = short_name(bank_number(bank))
     return Response(workflow.model_file(bank), media_type="application/json", headers={"Content-Disposition": f'attachment; filename="{name}_teacher.json"'})
 
 

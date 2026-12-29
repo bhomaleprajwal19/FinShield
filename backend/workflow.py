@@ -3,68 +3,28 @@
 This is the method of ml/ with one difference: here each bank trains only its XGBoost teacher, which takes seconds.
 The second teacher (GraphSAGE + Transformer) needs minutes and is part of the saved results on the Results page.
 The formulas are not copied: this file calls the same functions in ml/trust.py and ml/trees.py.
+
+This file is the central server's side. The banks' side is bank.py. Normally both run in one program. When
+BANK_URLS names three addresses, each bank runs as its own program (banknode.py) and this file only reaches it
+over the network.
 """
-import io
-import sys
 import threading
 import time
-from pathlib import Path
 
 import numpy as np
-import pandas as pd
-import xgboost as xgb
 
-from scoring import BANKS, FEATURES, RESULTS
+from bank import (DELAYS, SHARED, SPLIT, Bank, Problem, background, features_of, load, read_csv, riskiest,  # noqa: F401
+                  rows_of, trees, trust)
+from remote import RemoteBank
+from scoring import BANKS, RESULTS
 
-sys.path.append(str(Path(__file__).resolve().parent.parent / "ml"))
-import trees  # noqa: E402
-import trust  # noqa: E402
-
-DELAYS = [1, 4, 8]           # Aurora confirms fraud after 1 time step, Borealis after 4, Cobalt after 8
-SHARED, PRACTICE, REVIEW_SHARE, JOBS = 3, 40000, 0.05, 4
-COLUMNS = ["transaction_id", "step", "fraud", *FEATURES]
-
-
-class Problem(Exception):
-    """Something the person at the screen can fix. The text is shown to them."""
-
-
-class Progress(xgb.callback.TrainingCallback):
-    def __init__(self, bank):
-        self.bank = bank
-
-    def after_iteration(self, model, epoch, evals_log):
-        self.bank["trees"] = epoch + 1
-        return False
+PRACTICE = 40000
 
 
 def average_precision(y, risk):
     """PR-AUC, without needing scikit-learn in the service."""
     hit = y[np.argsort(-risk, kind="stable")] == 1
     return float((np.cumsum(hit) / np.arange(1, len(hit) + 1))[hit].mean()) if hit.any() else None
-
-
-def riskiest(risk, share=REVIEW_SHARE):
-    flag = np.zeros(len(risk), dtype=bool)
-    flag[np.argsort(-risk, kind="stable")[:max(1, round(len(risk) * share))]] = True
-    return flag
-
-
-def read_csv(raw):
-    try:
-        return pd.read_csv(io.BytesIO(raw))
-    except (ValueError, pd.errors.ParserError):
-        raise Problem("This is not a CSV file we can read.") from None
-
-
-def features_of(table):
-    missing = [c for c in FEATURES if c not in table]
-    if missing:
-        raise Problem(f"{len(missing)} columns are missing, for example {missing[0]}. Download the sample file to see the format.")
-    x = table[FEATURES].apply(pd.to_numeric, errors="coerce").to_numpy(np.float32)
-    if not np.isfinite(x).all():
-        raise Problem("Some values are empty or are not numbers.")
-    return x.clip(-10, 10)
 
 
 def play(frauds, delays, answers, age):
@@ -85,154 +45,114 @@ def play(frauds, delays, answers, age):
 
 
 class Workflow:
-    def __init__(self):
-        with np.load(RESULTS / "bank_files.npz") as f:
-            self.data = {k: f[k] for k in f.files}
-        # three decimals, exactly like the sample CSV, so uploading that file gives the same model as the button
-        self.exact = np.round(self.data["x"].astype(float), 3)
-        self.data["x"] = self.exact.astype(np.float32)
-        self.data["step"] = self.data["step"].astype(int)
+    def __init__(self, urls=None):
+        """`urls`: the addresses of the three bank programs, or nothing to keep the banks inside this program."""
         self.lock = threading.RLock()
+        self.traffic = [] if urls else None
+        if urls:
+            if len(urls) != len(BANKS):
+                raise ValueError("BANK_URLS needs one address per bank, in the order " + ", ".join(BANKS))
+            # this program never opens a bank's file
+            self.data, self.shared = None, load(SPLIT / "shared.npz")
+            self.banks = [RemoteBank(k, url, self.log) for k, url in enumerate(urls)]
+        else:
+            self.data = load(RESULTS / "bank_files.npz")
+            self.shared = rows_of(self.data, SHARED)
+            self.banks = [Bank(k, rows_of(self.data, k), self.shared) for k in range(len(BANKS))]
         self.start(44)
+
+    def log(self, sender, receiver, what, size):
+        with self.lock:
+            self.traffic.append({"from": sender, "to": receiver, "what": what, "kb": round(size / 1024, 1)})
 
     # ---- a new round ----
     def start(self, step):
         with self.lock:
             self.step = step
-            self.banks = [{"status": "empty", "trees": 0} for _ in BANKS]
-            self.secret = [{} for _ in BANKS]       # stays inside each bank: its rows and its model
+            self.inbox = {}                       # what the banks have sent: answers and fraud counts
             self.server = {"status": "waiting", "stage": None, "result": None}
+            if self.traffic is not None:
+                self.traffic.clear()
+        for bank in self.banks:
+            bank.reset(step)
+
+    @staticmethod
+    def ready(banks):
+        online = [b for b in banks if b["status"] != "offline"]
+        return len(online) >= 2 and all(b["status"] == "sent" for b in online)
 
     def state(self):
+        banks = [b.state() for b in self.banks]
         with self.lock:
+            server = dict(self.server)
+            if server["status"] in ("waiting", "ready"):
+                server["status"] = "ready" if self.ready(banks) else "waiting"
             return {"step": self.step, "banks": [{"name": n, "delay": d, "confirmed_to": self.step - d, **b}
-                                                 for n, d, b in zip(BANKS, DELAYS, self.banks)], "server": dict(self.server)}
+                                                 for n, d, b in zip(BANKS, DELAYS, banks)],
+                    "server": server, "traffic": None if self.traffic is None else self.traffic[-60:]}
 
-    # ---- inside a bank ----
-    def sample(self, k):
-        d = self.data
-        return np.where((d["owner"] == k) & (d["step"] <= self.step - DELAYS[k]))[0]
-
-    def sample_csv(self, k):
-        d, rows = self.data, self.sample(k)
-        table = pd.DataFrame(self.exact[rows], columns=FEATURES)
-        for i, (name, values) in enumerate((("transaction_id", d["tx_id"]), ("step", d["step"]), ("fraud", d["y"]))):
-            table.insert(i, name, values[rows])
-        return table.to_csv(index=False, float_format="%.6g")
-
-    def use_sample(self, k):
-        d, rows = self.data, self.sample(k)
-        self.put_file(k, "Sample file", d["x"][rows], d["y"][rows].astype(int), d["step"][rows])
-
-    def upload(self, k, name, raw):
-        table = read_csv(raw)
-        if missing := [c for c in ("step", "fraud") if c not in table]:
-            raise Problem(f"The column “{missing[0]}” is missing.")
-        x = features_of(table)
-        y, step = (pd.to_numeric(table[c], errors="coerce").to_numpy(float) for c in ("fraud", "step"))
-        if not np.isin(y, (0, 1)).all():
-            raise Problem("The column “fraud” may only hold 1 (fraud) and 0 (normal).")
-        if not ((step >= 1) & (step == np.floor(step))).all():
-            raise Problem("The column “step” must hold whole numbers from 1.")
-        if step.max() >= self.step:
-            raise Problem(f"We are living in step {self.step}, so the file cannot hold confirmed cases from step {int(step.max())}.")
-        self.put_file(k, name, x, y.astype(int), step.astype(int))
-
-    def put_file(self, k, name, x, y, step):
-        if y.sum() < 10 or (y == 0).sum() < 10:
-            raise Problem("The file needs at least 10 frauds and 10 normal transactions.")
-        with self.lock:
-            self.idle(k)
-            self.secret[k] = {"x": x, "y": y, "step": step}
-            self.banks[k] = {"status": "file", "trees": 0, "file": {
-                "name": name[:80], "rows": len(y), "frauds": int(y.sum()), "normal": int((y == 0).sum()),
-                "first_step": int(step.min()), "last_step": int(step.max())}}
-            self.server = {"status": "waiting", "stage": None, "result": None}
-
+    # ---- asking a bank to do something ----
     def idle(self, k=None):
-        if self.server["status"] == "working" or any(b["status"] == "training" for i, b in enumerate(self.banks) if k in (None, i)):
+        chosen = self.banks if k is None else [self.banks[k]]
+        if self.server["status"] == "working" or any(b.state()["status"] == "training" for b in chosen):
             raise Problem("Training is still running. Please wait a moment.")
 
-    def train(self, k, extra=None):
-        """`extra`: payments an analyst has already decided on (x, y, step), before the bank's normal confirmation."""
+    def new_file(self, k):
         with self.lock:
-            self.idle(k)
-            if self.banks[k]["status"] == "empty":
-                raise Problem("Add a data file first.")
-            if self.banks[k]["status"] == "sent":
-                raise Problem("This bank has already sent its answers. Add a file again to retrain.")
-            bank, secret, now = self.banks[k], self.secret[k], self.step
-            bank |= {"status": "training", "trees": 0, "error": None}
-        self.background(self._train, bank, secret, now, extra)
+            self.inbox.pop(k, None)
+            self.server = {"status": "waiting", "stage": None, "result": None}
 
-    def background(self, work, holder, *args):
-        def run():
-            try:
-                work(holder, *args)
-            except Exception as error:       # never leave the page waiting for ever
-                holder.update(status="file" if "file" in holder else "waiting", stage=None, error=f"Training stopped: {error}")
-        threading.Thread(target=run, daemon=True).start()
+    def sample_csv(self, k):
+        return self.banks[k].sample_csv()
 
-    def _train(self, bank, secret, now, extra=None):
-        begin = time.perf_counter()
-        x, y, step = secret["x"], secret["y"], secret["step"]
-        newest = int(step.max())
-        # a small exam: learn without the newest two steps, then try to find the frauds in them
-        old, exam = step < newest - 1, None
-        if y[old].sum() >= 10 and (y[old] == 0).any() and y[~old].any():
-            trial = trees.train_tree_teacher(x[old], y[old], step[old], newest - 2, jobs=JOBS)
-            risk = trial.predict_proba(x[~old])[:, 1]
-            exam = {"steps": [newest - 1, newest], "payments": int((~old).sum()), "frauds": int(y[~old].sum()),
-                    "reviewed": int(riskiest(risk).sum()), "caught": int(y[~old][riskiest(risk)].sum())}
-        if extra is not None:
-            x, y, step = (np.concatenate([a, b]) for a, b in zip((x, y, step), extra))
-            newest = int(step.max())
-        model = trees.train_tree_teacher(x, y, step, newest, jobs=JOBS, callbacks=[Progress(bank)])
-        model.set_params(callbacks=None)
-        d = self.data
-        rows = np.where((d["owner"] == SHARED) & (d["step"] <= now))[0]
-        answers = model.predict_proba(d["x"][rows])[:, 1]
-        report = np.bincount(step[y == 1], minlength=now)[:now]
-        show = rows[-5:]
-        secret |= {"model": model, "answers": answers, "report": report}
-        bank |= {"status": "trained", "exam": exam, "learned_decisions": 0 if extra is None else len(extra[1]), "seconds": round(time.perf_counter() - begin, 1),
-                 "model_kb": round(len(model.get_booster().save_raw("ubj")) / 1024), "answers": len(rows),
-                 "letter": {"answers": [{"transaction_id": int(d["tx_id"][i]), "risk": round(float(a), 4)} for i, a in zip(show, answers[-5:])],
-                            "frauds": [{"step": s, "count": int(report[s])} for s in range(max(1, now - 10), now)]}}
+    def use_sample(self, k):
+        self.idle(k)
+        self.banks[k].use_sample()
+        self.new_file(k)
+
+    def upload(self, k, name, raw):
+        self.idle(k)
+        self.banks[k].upload(name, raw)
+        self.new_file(k)
+
+    def train(self, k, extra=None):
+        self.idle(k)
+        self.banks[k].train(extra)
 
     def model_file(self, k):
-        model = self.secret[k].get("model")
-        if model is None:
-            raise Problem("Train the teacher first.")
-        return bytes(model.get_booster().save_raw("json"))
+        return self.banks[k].model_file()
 
     def send(self, k):
+        sent = self.banks[k].send()
         with self.lock:
-            if self.banks[k]["status"] != "trained":
-                raise Problem("Train the teacher first.")
-            self.banks[k]["status"] = "sent"
-            self.server = {"status": "ready" if all(b["status"] == "sent" for b in self.banks) else "waiting", "stage": None, "result": None}
+            self.inbox[k] = sent
+            self.server = {"status": "waiting", "stage": None, "result": None}
 
     # ---- on the central server ----
     def blend(self):
+        states = [b.state()["status"] for b in self.banks]
         with self.lock:
-            self.idle()
-            if any(b["status"] != "sent" for b in self.banks):
-                raise Problem("The server needs the answers of all three banks first.")
+            if self.server["status"] == "working":
+                raise Problem("Training is still running. Please wait a moment.")
+            present = [k for k, s in enumerate(states) if s == "sent" and k in self.inbox]
+            if len(present) < 2 or any(s != "offline" and k not in present for k, s in enumerate(states)):
+                raise Problem("The server needs the answers of all three banks first." if "offline" not in states
+                              else "The server needs the answers of every bank that is online, and at least two banks.")
             self.server = {"status": "working", "stage": "Working out whom to trust", "result": None, "error": None}
-            server, secret, now = self.server, [dict(s) for s in self.secret], self.step
-        self.background(self._blend, server, secret, now)
+            server, inbox, now = self.server, dict(self.inbox), self.step
+        background(self._blend, server, present, inbox, now)
 
-    def _blend(self, server, secret, now):
-        begin, d = time.perf_counter(), self.data
-        rows = np.where((d["owner"] == SHARED) & (d["step"] <= now))[0]
-        p, reports = np.stack([s["answers"] for s in secret]), np.stack([s["report"] for s in secret])
+    def _blend(self, server, present, inbox, now):
+        begin, d = time.perf_counter(), self.shared
+        rows = np.where(d["step"] <= now)[0]
+        p, reports = (np.stack([inbox[k][i] for k in present]) for i in (0, 1))
         shares = trust.bank_trust(reports, now)
         weights = trust.transaction_weights(p, shares)
         answer = trust.blend(p, weights)
         importance = trust.lesson_importance(p, answer, d["step"][rows], now)
-        result = {"trust": self.explain_trust(reports, shares, now), "examples": self.explain_rows(rows, p, weights, answer, importance, now),
-                  "shared": len(rows), "practice": PRACTICE}
+        result = {"trust": self.explain_trust(reports, shares, now, present),
+                  "examples": self.explain_rows(rows, p, weights, answer, importance, now, present),
+                  "shared": len(rows), "practice": PRACTICE, "offline": [n for k, n in enumerate(BANKS) if k not in present]}
 
         def student(bank_trust):
             w = trust.transaction_weights(p, bank_trust)
@@ -241,41 +161,50 @@ class Workflow:
             x = d["x"][rows]
             extra = trust.practice_questions(x, lesson, PRACTICE, np.random.default_rng(0))
             server["stage"] = "The banks' teachers answer the practice questions"
-            q = np.stack([s["model"].predict_proba(extra)[:, 1] for s in secret])
+            q = np.stack([self.banks[k].answer(extra) for k in present])
             server["stage"] = "Training the student"
-            return trees.train_tree_student(np.vstack([x, extra]), np.r_[a, trust.blend(q, trust.transaction_weights(q, bank_trust))],
-                                            np.r_[lesson, np.ones(PRACTICE)], jobs=JOBS)
+            model = trees.train_tree_student(np.vstack([x, extra]), np.r_[a, trust.blend(q, trust.transaction_weights(q, bank_trust))],
+                                             np.r_[lesson, np.ones(PRACTICE)], jobs=4)
+            return bytes(model.get_booster().save_raw("ubj"))
 
         ours = student(shares)
-        result["student_kb"] = round(len(ours.get_booster().save_raw("ubj")) / 1024)
+        result["student_kb"] = round(len(ours) / 1024)
         server["stage"] = "Training a second student with equal trust, to compare"
-        equal = np.full(len(BANKS), 1 / len(BANKS))
-        plain = student(equal)
+        equal = 1 / len(present)
+        plain = student(np.full(len(present), equal))
 
-        # the exam: this step's payments of the banks. Only here do we look at their true labels.
-        test = np.where((d["owner"] != SHARED) & (d["step"] == now))[0]
-        x, y, bank = d["x"][test], d["y"][test], d["owner"][test].astype(int)
-        own = np.stack([s["model"].predict_proba(x)[:, 1] for s in secret])[bank, np.arange(len(test))]
-        risks = {"alone": own, "equal": trust.live_score(own, plain.predict(x), equal[bank]),
-                 "finshield": trust.live_score(own, ours.predict(x), shares[bank])}
-        result["exam"] = {"payments": len(test), "frauds": int(y.sum()), "reviewed": int(riskiest(own).sum()), "methods": {
+        # the exam: every bank scores this step's payments itself. Only here do we look at true labels.
+        server["stage"] = "The banks try the students on this step's payments"
+        marks = [self.banks[k].exam([ours, plain], [float(shares[i]), equal]) for i, k in enumerate(present)]
+        y = np.concatenate([m["y"] for m in marks])
+        risks = {name: np.concatenate([m[name] for m in marks]) for name in ("alone", "equal", "finshield")}
+        result["exam"] = {"payments": len(y), "frauds": int(y.sum()), "reviewed": int(riskiest(risks["alone"]).sum()), "methods": {
             name: {"caught": int(y[riskiest(r)].sum()), "pr_auc": average_precision(y, r)} for name, r in risks.items()}}
         result["seconds"] = round(time.perf_counter() - begin, 1)
         server |= {"status": "done", "stage": None, "result": result}
 
     @staticmethod
-    def explain_trust(reports, shares, now):
-        """The numbers behind trust.bank_trust, one row per bank."""
+    def explain_trust(reports, shares, now, present):
+        """The numbers behind trust.bank_trust, one row per bank. An offline bank has trust 0."""
         steps = list(range(max(1, now - 8), now))
         half = [0.5 ** ((now - s) / trust.EXPERIENCE_HALF_LIFE) for s in steps]
         age = now - np.arange(reports.shape[1])
         points = (reports * 0.5 ** (age / trust.EXPERIENCE_HALF_LIFE)).sum(1)
-        return {"steps": steps, "factors": [round(h, 3) for h in half], "banks": [
-            {"frauds": reports[k, steps].tolist(), "points": round(float(points[k]), 1), "trust": round(float(shares[k]), 4)} for k in range(len(BANKS))]}
+        banks = [{"offline": True, "frauds": [0] * len(steps), "points": 0.0, "trust": 0.0} for _ in BANKS]
+        for i, k in enumerate(present):
+            banks[k] = {"offline": False, "frauds": reports[i, steps].tolist(), "points": round(float(points[i]), 1),
+                        "trust": round(float(shares[i]), 4)}
+        return {"steps": steps, "factors": [round(h, 3) for h in half], "banks": banks}
 
-    def explain_rows(self, rows, p, weights, answer, importance, now):
+    def explain_rows(self, rows, p, weights, answer, importance, now, present):
         """A few real shared transactions with every factor of formulas 2 and 3."""
-        step = self.data["step"][rows]
+        def per_bank(values):
+            out = [None] * len(BANKS)
+            for k, v in zip(present, values.tolist()):
+                out[k] = v
+            return out
+
+        step = self.shared["step"][rows]
         spread = p.std(0)
         recent = step >= now - 1
         old = (step >= now - 12) & (step <= now - 8)
@@ -285,9 +214,9 @@ class Workflow:
         for name, wish in picks:
             i = int(np.argmax(wish))
             base = base or float(importance[i])
-            out.append({"kind": name, "transaction_id": int(self.data["tx_id"][rows[i]]), "step": int(step[i]),
-                        "answers": p[:, i].round(4).tolist(), "confidence": np.abs(2 * p[:, i] - 1).round(3).tolist(),
-                        "weights": weights[:, i].round(4).tolist(), "blend": round(float(answer[i]), 4), "equal": round(float(p[:, i].mean()), 4),
+            out.append({"kind": name, "transaction_id": int(self.shared["tx_id"][rows[i]]), "step": int(step[i]),
+                        "answers": per_bank(p[:, i].round(4)), "confidence": per_bank(np.abs(2 * p[:, i] - 1).round(3)),
+                        "weights": per_bank(weights[:, i].round(4)), "blend": round(float(answer[i]), 4), "equal": round(float(p[:, i].mean()), 4),
                         "spread": round(float(spread[i]), 3), "fraud_factor": round(float(1 + 4 * answer[i]), 2),
                         "dispute_factor": round(float(1 + 8 * spread[i]), 2),
                         "recent_factor": round(float(0.5 ** ((now - step[i]) / trust.LESSON_HALF_LIFE)), 2),

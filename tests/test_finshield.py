@@ -220,3 +220,87 @@ def test_changed_log_is_noticed(client):
     assert client.post("/api/audit", json={}).json()["broken"] is None
     assert client.post("/api/audit/change/2").json()["broken"] == 2
     assert client.post("/api/audit/change/99").status_code == 404
+
+
+@pytest.fixture(scope="module")
+def bank_programs():
+    """The three banks as three real programs on free ports."""
+    import socket
+    import subprocess
+    import time
+
+    import split_banks
+    split_banks.main()
+    ports, programs = [], []
+    for name in ("aurora", "borealis", "cobalt"):
+        with socket.socket() as s:
+            s.bind(("127.0.0.1", 0))
+            ports.append(s.getsockname()[1])
+        programs.append(subprocess.Popen([sys.executable, str(ROOT / "backend" / "banknode.py"), name, "--port", str(ports[-1])]))
+    for port in ports:
+        for _ in range(100):
+            try:
+                socket.create_connection(("127.0.0.1", port), timeout=1).close()
+                break
+            except OSError:
+                time.sleep(0.2)
+    yield [f"http://127.0.0.1:{p}" for p in ports], programs
+    for p in programs:
+        p.kill()
+        p.wait()
+
+
+def run_round(workflow, banks=(0, 1, 2)):
+    import time
+
+    def wait_while(busy):
+        for _ in range(600):
+            state = workflow.state()
+            if not busy(state):
+                return state
+            time.sleep(0.2)
+        raise AssertionError("training took too long")
+
+    workflow.start(44)
+    for k in banks:
+        workflow.use_sample(k)
+        workflow.train(k)
+        wait_while(lambda s: s["banks"][k]["status"] == "training")
+        workflow.send(k)
+    workflow.blend()
+    state = wait_while(lambda s: s["server"]["status"] == "working")
+    assert state["server"]["status"] == "done", state["server"]
+    result = dict(state["server"]["result"])
+    result.pop("seconds")
+    return result, state
+
+
+@pytest.mark.case("TC16", "Banks as separate programs",
+                  "One round with three bank programs, and one inside a single program", "The same result; no bank label reaches the server before the exam")
+def test_separate_bank_programs_give_the_same_result(bank_programs):
+    from workflow import Workflow
+    urls, _ = bank_programs
+    together, apart = Workflow(), Workflow(urls)
+    assert apart.data is None and "y" not in apart.shared                # the server has no bank file and no label
+    expected, _ = run_round(together)
+    got, state = run_round(apart)
+    assert got == expected
+    sent = [m for m in state["traffic"] if m["to"] == "Central server"]
+    assert [m["from"] for m in sent[:3]] == ["Aurora Bank", "Borealis Credit", "Cobalt Trust"]
+
+
+@pytest.mark.case("TC17", "A bank is switched off",
+                  "Cobalt's program is stopped", "The server continues with two banks; Cobalt has trust 0")
+def test_round_without_a_bank(bank_programs):
+    from workflow import Problem, Workflow
+    urls, programs = bank_programs
+    programs[2].kill()
+    programs[2].wait()
+    workflow = Workflow(urls)
+    result, state = run_round(workflow, banks=(0, 1))
+    assert state["banks"][2]["status"] == "offline" and result["offline"] == ["Cobalt Trust"]
+    assert result["trust"]["banks"][2]["trust"] == 0
+    assert sum(b["trust"] for b in result["trust"]["banks"]) == pytest.approx(1, abs=1e-3)
+    assert all(e["answers"][2] is None for e in result["examples"])
+    with pytest.raises(Problem, match="not reachable"):
+        workflow.use_sample(2)

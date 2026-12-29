@@ -4,7 +4,7 @@ import { api, BANK_COLOR, count, pct, riskText, sendFile } from '../api'
 import { Bar, Loading } from '../parts'
 
 const SLUGS = ['aurora', 'borealis', 'cobalt']
-const BANK_STATE = { empty: 'needs data', file: 'ready to train', training: 'training', trained: 'ready to send', sent: 'answers sent' }
+const BANK_STATE = { empty: 'needs data', file: 'ready to train', training: 'training', trained: 'ready to send', sent: 'answers sent', offline: 'offline' }
 const SERVER_STATE = { waiting: 'waiting for banks', ready: 'ready', working: 'working', done: 'student ready' }
 
 /** The state of the round lives in the service, so all four pages show the same thing. */
@@ -14,10 +14,12 @@ function useRound() {
   const busy = round && (round.server.status === 'working' || round.banks.some((b) => b.status === 'training'))
   useEffect(() => { api('/workflow').then(setRound, setError) }, [])
   useEffect(() => {
-    if (!busy) return
-    const timer = setInterval(() => api('/workflow').then(setRound, setError), 400)
+    // separate bank programs can stop or come back at any time, so we keep looking
+    const every = busy ? 400 : round?.traffic ? 2000 : 0
+    if (!every) return
+    const timer = setInterval(() => api('/workflow').then(setRound, () => {}), every)
     return () => clearInterval(timer)
-  }, [busy])
+  }, [busy, !round?.traffic])
   const act = async (work) => {
     setError(null)
     try { setRound(await work()) } catch (e) { setError(e) }
@@ -42,6 +44,21 @@ function Rooms({ round, act, busy }) {
   )
 }
 
+/** Only shown when each bank is its own program: every message that carried data between them and the server. */
+function Traffic({ messages }) {
+  if (!messages) return null
+  return (
+    <section>
+      <h2>What travelled between the programs</h2>
+      <p>Each bank runs as its own program here. This is the list of messages that carried data in this round. Status checks and button presses are not listed.</p>
+      {messages.length ? <div className="scroll"><table>
+        <thead><tr><th>From</th><th>To</th><th>What</th><th className="num">Size</th></tr></thead>
+        <tbody>{messages.map((m, i) => <tr key={i}><td>{m.from}</td><td>{m.to}</td><td>{m.what}</td><td className="num">{m.kb >= 1024 ? `${(m.kb / 1024).toFixed(1)} MB` : `${m.kb} KB`}</td></tr>)}</tbody>
+      </table></div> : <p className="quiet">Nothing yet.</p>}
+    </section>
+  )
+}
+
 export function BankRoom() {
   const k = SLUGS.indexOf(useParams().bank)
   const { round, error, act, busy } = useRound()
@@ -49,13 +66,21 @@ export function BankRoom() {
   const [learn, setLearn] = useState(false)
   if (!round || k < 0) return <Loading error={k < 0 ? new Error('there is no such bank') : error} />
   const b = round.banks[k], base = `/workflow/banks/${k}`
+  if (b.status === 'offline') return (
+    <>
+      <Rooms {...{ round, act, busy }} />
+      <h1>{b.name} is offline</h1>
+      <p className="lead">Its program is not running, so it can neither train nor send. The central server can continue with the other banks.</p>
+      <p><Link to="/train/server">Go to the central server</Link></p>
+    </>
+  )
   const has = b.status !== 'empty', trained = b.status === 'trained' || b.status === 'sent'
   const choose = (e) => {
     const file = e.target.files[0]
     e.target.value = ''
     if (file) act(() => sendFile(`${base}/file?name=${encodeURIComponent(file.name)}`, file))
   }
-  const next = round.banks.findIndex((x) => x.status !== 'sent')
+  const next = round.banks.findIndex((x) => x.status !== 'sent' && x.status !== 'offline')
   return (
     <>
       <Rooms {...{ round, act, busy }} />
@@ -111,9 +136,10 @@ export function BankRoom() {
           )}
           <p><b>Never sent:</b> customer payments, fraud labels, the teacher model.</p>
           <button className="primary" disabled={b.status !== 'trained'} onClick={() => act(() => api(`${base}/send`, {}))}>{b.status === 'sent' ? 'Sent' : 'Send'}</button>
-          {b.status === 'sent' && <p className="next">{next < 0 ? <Link to="/train/server">All three banks are done. Go to the central server</Link> : <Link to={`/train/${SLUGS[next]}`}>Next: {round.banks[next].name}</Link>}</p>}
+          {b.status === 'sent' && <p className="next">{next < 0 ? <Link to="/train/server">{round.banks.some((x) => x.status === 'offline') ? 'The banks that are online are done' : 'All three banks are done'}. Go to the central server</Link> : <Link to={`/train/${SLUGS[next]}`}>Next: {round.banks[next].name}</Link>}</p>}
         </li>
       </ol>
+      <Traffic messages={round.traffic} />
       <p className="quiet">The full system also trains a second, slower teacher in each bank (GraphSAGE and Transformer). It needs several minutes, so this live page leaves it out. The Results page includes it.</p>
     </>
   )
@@ -128,6 +154,8 @@ export function ServerRoom() {
   if (!round) return <Loading error={error} />
   const { server, banks } = round, r = server.result
   const sent = banks.filter((b) => b.status === 'sent').length
+  const online = banks.filter((b) => b.status !== 'offline').length
+  const canBlend = online >= 2 && sent === online
   const e = r?.examples[pick]
   return (
     <>
@@ -137,12 +165,13 @@ export function ServerRoom() {
       {(error || server.error) && <p className="problem" role="alert">{error?.message ?? server.error}</p>}
       <table className="inbox">
         <thead><tr><th>Bank</th><th>Answers</th><th className="num">Knows its frauds up to</th></tr></thead>
-        <tbody>{banks.map((b, k) => <tr key={b.name}><td>{b.name}</td><td>{b.status === 'sent' ? `${count(b.answers)} received` : <Link to={`/train/${SLUGS[k]}`}>Not sent yet</Link>}</td><td className="num">step {b.confirmed_to}</td></tr>)}</tbody>
+        <tbody>{banks.map((b, k) => <tr key={b.name}><td>{b.name}</td><td>{b.status === 'offline' ? 'Offline' : b.status === 'sent' ? `${count(b.answers)} received` : <Link to={`/train/${SLUGS[k]}`}>Not sent yet</Link>}</td><td className="num">step {b.confirmed_to}</td></tr>)}</tbody>
       </table>
-      <button className="primary" disabled={sent < 3 || busy} onClick={() => act(() => api('/workflow/server', {}))}>{server.status === 'working' ? 'Working…' : r ? 'Run again' : 'Blend the answers and train the student'}</button>
-      <p className="stage" aria-live="polite">{server.stage ? `${server.stage}…` : sent < 3 ? `${sent} of 3 banks have sent their answers.` : ''}</p>
+      <button className="primary" disabled={!canBlend || busy} onClick={() => act(() => api('/workflow/server', {}))}>{server.status === 'working' ? 'Working…' : r ? 'Run again' : 'Blend the answers and train the student'}</button>
+      <p className="stage" aria-live="polite">{server.stage ? `${server.stage}…` : online < 2 ? 'At least two banks must be online.' : !canBlend ? `${sent} of ${online} banks have sent their answers.` : online < 3 ? 'A bank is offline. The server continues without it.' : ''}</p>
 
       {r && <>
+        {r.offline.length > 0 && <p className="problem">This result was made without {r.offline.join(' and ')}: offline, so trust 0, and its payments are not in the exam.</p>}
         <section>
           <h2>1. Which bank do we trust now?</h2>
           <p className="formula">points = frauds confirmed × ½<sup>age ÷ 2</sup>, added up over all steps<br />trust = the bank's points ÷ the points of all banks</p>
@@ -151,7 +180,7 @@ export function ServerRoom() {
             <tbody>
               <tr className="quiet"><td>One fraud counts</td>{r.trust.factors.map((f, i) => <td className="num" key={i}>{n2(f)}</td>)}<td /><td /></tr>
               {r.trust.banks.map((t, k) => (
-                <tr key={k}><td>{banks[k].name}</td>{t.frauds.map((f, i) => <td className="num" key={i}>{r.trust.steps[i] > banks[k].confirmed_to && !f ? '–' : f}</td>)}<td className="num">{t.points.toFixed(1)}</td>
+                <tr key={k}><td>{banks[k].name}{t.offline && ' (offline)'}</td>{t.frauds.map((f, i) => <td className="num" key={i}>{t.offline || (r.trust.steps[i] > banks[k].confirmed_to && !f) ? '–' : f}</td>)}<td className="num">{t.points.toFixed(1)}</td>
                   <td><div className="barcell"><Bar value={t.trust} color={BANK_COLOR[banks[k].name]} /><b>{pct(t.trust)}</b></div></td></tr>))}
             </tbody>
           </table></div>
@@ -166,7 +195,7 @@ export function ServerRoom() {
           <div className="scroll"><table className="work">
             <thead><tr><th>Bank</th><th className="num">Its answer</th><th className="num">Confidence</th><th className="num">Trust</th><th className="num">Weight</th><th className="num">Answer × weight</th></tr></thead>
             <tbody>
-              {banks.map((b, k) => <tr key={b.name}><td>{b.name}</td><td className="num">{pct(e.answers[k], 1)}</td><td className="num">{n2(e.confidence[k])}</td><td className="num">{pct(r.trust.banks[k].trust, 1)}</td><td className="num">{pct(e.weights[k], 1)}</td><td className="num">{pct(e.answers[k] * e.weights[k], 1)}</td></tr>)}
+              {banks.map((b, k) => e.answers[k] === null ? <tr key={b.name} className="quiet"><td>{b.name}</td><td colSpan="5">offline</td></tr> : <tr key={b.name}><td>{b.name}</td><td className="num">{pct(e.answers[k], 1)}</td><td className="num">{n2(e.confidence[k])}</td><td className="num">{pct(r.trust.banks[k].trust, 1)}</td><td className="num">{pct(e.weights[k], 1)}</td><td className="num">{pct(e.answers[k] * e.weights[k], 1)}</td></tr>)}
               <tr className="ours"><td colSpan="5">The server's answer (a plain average would say {riskText(e.equal)})</td><td className="num">{pct(e.blend, 1)}</td></tr>
             </tbody>
           </table></div>
@@ -197,9 +226,10 @@ export function ServerRoom() {
             <tbody>{METHODS.map(([m, name]) => { const s = r.exam.methods[m], best = Math.min(r.exam.frauds, r.exam.reviewed); return (
               <tr key={m} className={m === 'finshield' ? 'ours' : ''}><td>{name}</td><td><div className="barcell wide"><Bar value={s.caught / best} color={m === 'finshield' ? '#1b1f24' : '#a7afb6'} /><b>{s.caught} of {r.exam.frauds}</b></div></td><td className="num">{s.pr_auc === null ? '–' : s.pr_auc.toFixed(3)}</td></tr>) })}</tbody>
           </table></div>
-          <p className="quiet">This is one step with few frauds, so luck plays a part, and FinShield does not win in every step. The <Link to="/results">Results page</Link> has the average over all steps and five data splits. There, formula 1 brings nearly all of the gain. Formulas 2 and 3 change the score very little.</p>
+          <p className="quiet">This is one step. The <Link to="/results">Results page</Link> has the average over all steps and five data splits.</p>
         </section>
       </>}
+      <Traffic messages={round.traffic} />
     </>
   )
 }

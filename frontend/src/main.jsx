@@ -4,6 +4,7 @@ import '@fontsource/source-sans-3/latin-700.css'
 import { useEffect } from 'react'
 import { createRoot } from 'react-dom/client'
 import { BrowserRouter, Link, Route, Routes, useLocation } from 'react-router-dom'
+import About from './pages/About'
 import Alerts from './pages/Alerts'
 import Audit from './pages/Audit'
 import BankDemo from './pages/BankDemo'
@@ -19,41 +20,31 @@ import Testing from './pages/Testing'
 import './style.css'
 
 const MENU = [
-  ['Home', [['/', 'Home', <Home />]]],
-  ['The idea', [['/how', 'How it works', <HowItWorks />], ['/research', 'Our research', <Research />]]],
-  ['Live demo', [
-    ['/train/aurora', 'Train together'],
-    ['/bank', 'One payment', <BankDemo />],
-    ['/payments', 'All payments', <Payments />],
-    ['/alerts', 'Alerts', <Alerts />],
-    ['/simulation', 'Simulation', <Simulation />],
-    ['/audit', 'Audit', <Audit />],
-  ]],
-  ['Results', [['/results', 'Results', <Results />]]],
-  ['System', [['/system', 'Design', <System />], ['/tests', 'Test cases', <Testing />]]],
+  ['Operations', [['/', 'Dashboard', <Home />], ['/bank', 'One payment', <BankDemo />], ['/payments', 'All payments', <Payments />], ['/alerts', 'Alerts', <Alerts />]]],
+  ['Federation', [['/train/aurora', 'Train together'], ['/simulation', 'Simulation', <Simulation />], ['/audit', 'Audit', <Audit />]]],
+  ['Evaluation', [['/results', 'Results', <Results />], ['/research', 'Our research', <Research />], ['/how', 'How it works', <HowItWorks />]]],
+  ['System', [['/system', 'Design', <System />], ['/tests', 'Test cases', <Testing />], ['/about', 'About', <About />]]],
 ]
 
-function Header() {
+function Sidebar() {
   const here = useLocation().pathname
   const at = (path) => path === here || (path.startsWith('/train') && here.startsWith('/train'))
-  const [, pages] = MENU.find(([, list]) => list.some(([path]) => at(path))) ?? MENU[0]
   useEffect(() => { window.scrollTo(0, 0) }, [here])
   return (
-    <header>
-      <Link to="/" className="brand">FinShield</Link>
-      <nav aria-label="Main">{MENU.map(([name, list]) => (
-        <Link key={name} to={list[0][0]} className={list === pages ? 'active' : ''}>{name}</Link>
+    <aside className="side">
+      <Link to="/" className="brand">FinShield<small>Fraud detection platform</small></Link>
+      <nav aria-label="Main">{MENU.map(([group, pages]) => (
+        <div key={group}><h2>{group}</h2>{pages.map(([path, name]) => (
+          <Link key={path} to={path} className={at(path) ? 'active' : ''} aria-current={at(path) ? 'page' : undefined}>{name}</Link>
+        ))}</div>
       ))}</nav>
-      {pages.length > 1 && <nav className="sub" aria-label="Pages in this part">{pages.map(([path, name]) => (
-        <Link key={path} to={path} className={at(path) ? 'active' : ''} aria-current={at(path) ? 'page' : undefined}>{name}</Link>
-      ))}</nav>}
-    </header>
+    </aside>
   )
 }
 
 createRoot(document.getElementById('root')).render(
   <BrowserRouter>
-    <Header />
+    <Sidebar />
     <main>
       <Routes>
         {MENU.flatMap(([, list]) => list).filter(([, , page]) => page).map(([path, , page]) => <Route key={path} path={path} element={page} />)}

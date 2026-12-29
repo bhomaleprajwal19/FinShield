@@ -1,5 +1,5 @@
 {
- "date": "2026-12-26",
+ "date": "2026-12-29",
  "cases": [
   {
    "id": "TC01",
@@ -39,7 +39,7 @@
    "input": "1,000 frauds that are not confirmed yet",
    "expected": "Trust does not change",
    "result": "passed",
-   "seconds": 3.35
+   "seconds": 1.46
   },
   {
    "id": "TC06",
@@ -47,7 +47,7 @@
    "input": "Every payment of the demo menu",
    "expected": "Risky ones become alerts; the truth stays hidden until the decision",
    "result": "passed",
-   "seconds": 0.18
+   "seconds": 0.05
   },
   {
    "id": "TC07",
@@ -55,7 +55,7 @@
    "input": "1 of 165 details; an unknown number",
    "expected": "Refused with error 422 or 404",
    "result": "passed",
-   "seconds": 0.01
+   "seconds": 0.0
   },
   {
    "id": "TC08",
@@ -63,7 +63,7 @@
    "input": "Data of three banks, step 44",
    "expected": "Three teachers, one student; every blend equals the formula",
    "result": "passed",
-   "seconds": 18.6
+   "seconds": 8.61
   },
   {
    "id": "TC09",
@@ -71,7 +71,7 @@
    "input": "Empty, wrong columns, not text, future labels",
    "expected": "Refused with a clear message",
    "result": "passed",
-   "seconds": 1.09
+   "seconds": 0.75
   },
   {
    "id": "TC10",
@@ -79,7 +79,7 @@
    "input": "Aurora, step 44; a file with 60 payments",
    "expected": "Riskiest first; 60 answers; looking creates no alert",
    "result": "passed",
-   "seconds": 0.05
+   "seconds": 0.02
   },
   {
    "id": "TC11",
@@ -87,7 +87,7 @@
    "input": "Three decisions on step 43 at Cobalt",
    "expected": "Used in round 44, not in round 43",
    "result": "passed",
-   "seconds": 2.58
+   "seconds": 1.05
   },
   {
    "id": "TC12",
@@ -95,7 +95,7 @@
    "input": "Equal banks, then different delays",
    "expected": "Equal trust, then most trust for the fastest bank",
    "result": "passed",
-   "seconds": 0.01
+   "seconds": 0.0
   },
   {
    "id": "TC13",
@@ -111,7 +111,7 @@
    "input": "Cobalt claims 200 frauds per step; 5 cases are opened",
    "expected": "Cobalt falls to 0% trust; the others share the rest",
    "result": "passed",
-   "seconds": 0.04
+   "seconds": 0.02
   },
   {
    "id": "TC15",
@@ -119,7 +119,23 @@
    "input": "One number in an old log entry is changed",
    "expected": "The check names that entry",
    "result": "passed",
-   "seconds": 0.02
+   "seconds": 0.01
+  },
+  {
+   "id": "TC16",
+   "name": "Banks as separate programs",
+   "input": "One round with three bank programs, and one inside a single program",
+   "expected": "The same result; no bank label reaches the server before the exam",
+   "result": "passed",
+   "seconds": 16.46
+  },
+  {
+   "id": "TC17",
+   "name": "A bank is switched off",
+   "input": "Cobalt's program is stopped",
+   "expected": "The server continues with two banks; Cobalt has trust 0",
+   "result": "passed",
+   "seconds": 6.83
   }
  ]
 }

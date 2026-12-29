@@ -13,7 +13,21 @@ cd "Final year project"
 
 Open http://localhost:8000. Stop with Ctrl+C. Only the page *Train together* trains models live. All other pages read the saved files in `results/`.
 
-The front page has an 11-minute demo plan. The menu has five parts: Home, The idea, Live demo, Results and System.
+### With the banks as separate programs
+
+```bash
+./start_federated.sh
+```
+
+Each bank then runs as its own program and loads only its own file. The website acts as the central server and reaches them
+over HTTP. The *Train together* pages list every message that carried data, with its size. The script prints how to switch a
+bank off; the server then continues with the other two. The result is the same as with `./start.sh` (test TC16).
+
+What this does and does not show: the programs run on one computer, with no login or encryption. The screen itself goes
+through the website, so an uploaded CSV file passes through it on the way to the bank. The other pages still read the saved
+files. The exam in step 5 sends risks and true answers back, for the comparison table only.
+
+The front page is a live dashboard: **Start payment stream** replays test transactions through the scoring service. The *About* page has an 11-minute demo plan. The menu has five parts: Home, The idea, Live demo, Results and System.
 
 | Page | What to show |
 |---|---|
@@ -53,7 +67,7 @@ The front page has an 11-minute demo plan. The menu has five parts: Home, The id
 | `ml/evaluate.py` | Compares all methods over five data splits, writes `results/results.json` |
 | `ml/second_dataset.py` | The same method on 284,807 card payments (plan: `docs/second_dataset_plan.md`) |
 | `ml/export.py` | Packs the demo files for the website |
-| `backend/` | `workflow.py` runs the live training, `scoring.py` scores a payment, `audit.py` checks reported frauds, `app.py` is the API, `database.py` stores alerts |
+| `backend/` | `workflow.py` runs the live training, `scoring.py` scores a payment, `audit.py` checks reported frauds, `bank.py` is everything inside a bank, `banknode.py` runs one bank alone, `app.py` is the API, `database.py` stores alerts |
 | `frontend/src/` | One file per page |
 
 ## The four novelties and where they are
@@ -131,10 +145,10 @@ fraud counts go to the central server. When the server makes practice payments, 
 
 ## Limits to say openly
 
-- The banks are simulated from one public dataset, and all of it runs on one computer.
+- The banks are simulated from one public dataset, and all of it runs on one computer, also when they are separate programs.
 - We chose the method while looking at steps 35 to 49. On a second dataset it did not beat equal trust.
 - Noise gives the fraud counts differential privacy. The shared predictions have no formal guarantee.
-- The deployed student is a set of 150 small decision trees, because it did better than the GraphSAGE student. The slides still say GraphSAGE.
+- The deployed student is a set of 150 small decision trees, because it did better than the GraphSAGE student. Present the updated slides: the first version still says GraphSAGE.
 - The audit needs a neutral auditor and was tested only on invented cases.
 - Banks learn from analyst decisions only when you tick the box on *Train together*. We have not measured how much this helps.
 - The fraud change warning noticed step 43 in all five splits (Aurora first), but it also gave 4 false warnings before it.

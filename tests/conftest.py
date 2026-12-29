@@ -1,7 +1,11 @@
 """Writes results/tests.json after a complete run, so that the website can show the test cases."""
 import datetime as dt
 import json
+import os
 from pathlib import Path
+
+# PyTorch and XGBoost each bring a threading library. On macOS both in one process can crash, unless it uses one thread.
+os.environ.setdefault("OMP_NUM_THREADS", "1")
 
 cases = []
 

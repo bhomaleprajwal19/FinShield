@@ -1,67 +1,131 @@
+import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { useApi } from '../api'
-import { Loading } from '../parts'
+import { api, BANK_COLOR, count, DECISION, pct, riskText, useApi } from '../api'
+import { Bar, Reasons } from '../parts'
 
-const TEAM = [['Prajwal Bhomale', 'BEBD23239'], ['Srushti Rananaware', 'BEBD23259'], ['Kartik Yadav', 'BEBD23230'], ['Vedant Mundada', 'BEBD23201']]
+const BANKS = Object.keys(BANK_COLOR)
+const STEPS = Array.from({ length: 15 }, (_, i) => 35 + i)
 
-const DEMO = [
-  ['1 min', '/how', 'How it works', 'Choose a transaction. Show the three answers and how the server blends them.', 'Three banks see the same payment. We trust the bank with recent experience.'],
-  ['3 min', '/train/aurora', 'Train together', 'Give each bank its data, train and send. Then open the central server and press Blend.', 'Only answers and fraud counts leave a bank. No customer data.'],
-  ['1 min', '/bank', 'One payment', 'Pay with one transaction and show the five reasons.', 'This is what a bank sees when a customer pays.'],
-  ['1 min', '/alerts', 'Alerts', 'Decide on a held payment, then see what it really was. Print the case report.', 'A person makes the last decision.'],
-  ['2 min', '/simulation', 'Simulation', 'Press Play and wait for step 43.', 'Fraud changed here. The old model fails and the trust moves.'],
-  ['2 min', '/research', 'Our research', 'Move a slider for each novelty, then show which ones helped and the second dataset.', 'We tested every idea separately and also report what did not work.'],
-  ['1 min', '/audit', 'Audit', 'Let Cobalt Trust lie, run the audit, then secretly change a log entry.', 'A lying bank is caught, and nobody can change a report later.'],
-]
+/** The test payments of one step, from all three banks, in a random order: the order in which they "arrive". */
+async function queueOf(step) {
+  const lists = await Promise.all(BANKS.map((_, k) => api(`/payments?bank=${k}&step=${step}`)))
+  const all = lists.flatMap((l) => l.payments.map((p) => p.transaction_id))
+  for (let i = all.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [all[i], all[j]] = [all[j], all[i]]
+  }
+  return all
+}
 
 export default function Home() {
-  const { data, error } = useApi('/results')
-  if (!data) return <Loading error={error} />
-  const s = data.scores[data.main_setup], frauds = Math.round(s.finshield.frauds_after)
-  const found = [['One model, never updated', s.never_retrained], ['Each bank alone', s.alone], ['FinShield', s.finshield]].map(([n, m]) => [n, Math.round(m.caught_after)])
+  const [step, setStep] = useState(42)
+  const [running, setRunning] = useState(false)
+  const [feed, setFeed] = useState([])
+  const [total, setTotal] = useState({ done: 0, hold: 0, check: 0, ms: 0 })
+  const [open, setOpen] = useState(null)
+  const [error, setError] = useState(null)
+  const [alerts, setAlerts] = useState([])
+  const queue = useRef([])
+  const { data: results } = useApi('/results')
+  const [round, setRound] = useState(null)
+  // banks that run as their own programs can stop or come back at any time
+  useEffect(() => {
+    const look = () => api('/workflow').then(setRound, () => {})
+    look()
+    const timer = setInterval(look, 3000)
+    return () => clearInterval(timer)
+  }, [])
+
+  const loadAlerts = () => api('/alerts').then(setAlerts, setError)
+  useEffect(() => { loadAlerts() }, [])
+
+  // one payment at a time: the next is sent only after the last one has been answered
+  useEffect(() => {
+    if (!running) return
+    let live = true, timer
+    const next = async () => {
+      try {
+        if (!queue.current.length) queue.current = await queueOf(step)
+        if (!live) return
+        const a = await api('/score', { transaction_id: queue.current.pop() })
+        if (!live) return
+        setFeed((f) => [{ ...a, at: new Date() }, ...f].slice(0, 12))
+        setTotal((t) => ({ done: t.done + 1, hold: t.hold + (a.decision === 'hold'), check: t.check + (a.decision === 'check'), ms: t.ms + a.answer_ms }))
+        if (a.decision !== 'approve') loadAlerts()
+        setError(null)
+        timer = setTimeout(next, 800)
+      } catch (e) { setError(e); setRunning(false) }
+    }
+    next()
+    return () => { live = false; clearTimeout(timer) }
+  }, [running, step])
+
+  const change = (s) => { queue.current = []; setStep(s); setFeed([]); setOpen(null); setTotal({ done: 0, hold: 0, check: 0, ms: 0 }) }
+  const shown = open ?? feed[0]
+  const trust = results?.trust[results.main_setup].find((h) => h.step === step)?.trust
+  const online = round ? round.banks.filter((b) => b.status !== 'offline').length : null
+  const waiting = alerts.filter((a) => !a.verdict).length
   return (
     <>
-      <div className="opening">
-        <div>
-          <h1>FinShield: banks that catch fraud together</h1>
-          <p className="lead">Three banks train one small fraud model without sharing customer data. When criminals change their method, FinShield listens most to the bank that has already seen the new fraud.</p>
-          <p className="actions"><Link className="button primary" to="/train/aurora">Start the live demo</Link><Link to="/how">See how it works</Link></p>
+      <div className="row">
+        <h1>Fraud operations</h1>
+        <div className="toolbar">
+          <label>Time step <select value={step} onChange={(e) => change(+e.target.value)}>{STEPS.map((s) => <option key={s} value={s}>{s}</option>)}</select></label>
+          <button className="primary" onClick={() => setRunning(!running)}>{running ? 'Pause stream' : 'Start payment stream'}</button>
         </div>
-        <figure className="found">
-          <figcaption><b>Frauds found after fraud changed</b><br />out of {frauds}, when analysts can check 5% of payments</figcaption>
-          {found.map(([name, n]) => (
-            <div key={name} className={name === 'FinShield' ? 'us' : ''}><span>{name}</span><i><i style={{ width: `${(n / frauds) * 100}%` }} /></i><b>{n}</b></div>
-          ))}
-          <p className="quiet">Average of {data.splits} data splits, when Aurora Bank confirms fraud first. In other situations the gain is smaller. <Link to="/results">All results</Link></p>
-        </figure>
+      </div>
+      <p className="quiet">The stream replays real test transactions of the Elliptic dataset through the scoring service, one at a time.</p>
+      {error && <p className="problem" role="alert">{error.message}</p>}
+
+      <div className="tiles">
+        <div><span>Payments scored</span><strong>{count(total.done)}</strong></div>
+        <div className="bad"><span>Held for an analyst</span><strong>{total.hold}</strong></div>
+        <div className="warn"><span>Extra checks</span><strong>{total.check}</strong></div>
+        <div><span>Average scoring time</span><strong>{total.done ? `${(total.ms / total.done).toFixed(1)} ms` : '–'}</strong></div>
+        <div><span>Alerts waiting</span><strong><Link to="/alerts">{waiting}</Link></strong></div>
+        <div className="good"><span>Banks online</span><strong>{online === null ? '–' : `${online} of 3`}</strong></div>
       </div>
 
-      <section>
-        <h2>The project in short</h2>
-        <table className="short"><tbody>
-          <tr><th>Problem</th><td>Banks may not share customer data, and fraud changes faster than some banks can confirm it.</td></tr>
-          <tr><th>Idea</th><td>Share answers instead of data, and trust each bank by the frauds it confirmed recently.</td></tr>
-          <tr><th>Data</th><td>203,769 real Bitcoin transactions (the public Elliptic dataset), split into three simulated banks.</td></tr>
-          <tr><th>Models</th><td>XGBoost and GraphSAGE + Transformer as teachers, 150 small decision trees as the student.</td></tr>
-          <tr><th>Main finding</th><td>Trust in recent experience raises PR-AUC from {s.equal.pr_auc.toFixed(3)} to {s.temporal.pr_auc.toFixed(3)}. Our two other novelties made almost no difference.</td></tr>
-          <tr><th>Safety</th><td>An auditor opens a few reported frauds, so a bank cannot gain trust by lying. In our tests a lying bank was caught in the first round.</td></tr>
-          <tr><th>Main limit</th><td>On a second dataset of card payments, trust did not help. The banks are also simulated.</td></tr>
-        </tbody></table>
-      </section>
+      <div className="dash">
+        <section>
+          <div className="row"><h2>Live transactions</h2>{running && <span className="live">Streaming</span>}</div>
+          {!feed.length ? <p className="quiet">Press <b>Start payment stream</b> to send payments to the service.</p> : (
+            <div className="scroll"><table className="pick">
+              <thead><tr><th>Time</th><th>Transaction</th><th>Bank</th><th>Risk</th><th>Decision</th></tr></thead>
+              <tbody>{feed.map((a) => (
+                <tr key={a.transaction_id + '-' + a.at.getTime()} className={shown?.transaction_id === a.transaction_id ? 'on' : ''}>
+                  <td className="quiet">{a.at.toLocaleTimeString('en-GB')}</td>
+                  <td><button className="link" onClick={() => setOpen(a)}>{a.transaction_id}</button></td>
+                  <td><i className="dot" style={{ background: BANK_COLOR[a.bank] }} />{a.bank.split(' ')[0]}</td>
+                  <td><div className="barcell"><Bar value={a.risk} color={a.decision === 'hold' ? '#d92d20' : a.decision === 'check' ? '#dc8a0b' : '#98a2b3'} /><span>{riskText(a.risk)}</span></div></td>
+                  <td><span className={`pill ${a.decision}`}>{a.decision === 'hold' ? 'Hold' : a.decision === 'check' ? 'Check' : 'Approve'}</span></td>
+                </tr>))}</tbody>
+            </table></div>
+          )}
+        </section>
 
-      <section>
-        <h2>Show it in 11 minutes</h2>
-        <div className="scroll"><table className="work">
-          <thead><tr><th>Time</th><th>Page</th><th>What to do</th><th>What to say</th></tr></thead>
-          <tbody>{DEMO.map(([time, path, name, act, say]) => <tr key={path}><td>{time}</td><td><Link to={path}>{name}</Link></td><td>{act}</td><td>{say}</td></tr>)}</tbody>
-        </table></div>
-      </section>
-
-      <section className="team">
-        <h2>Team</h2>
-        <ul>{TEAM.map(([n, roll]) => <li key={roll}>{n}<br /><span className="quiet">{roll}</span></li>)}</ul>
-        <p className="quiet">Department of Artificial Intelligence and Data Science, Dr. D. Y. Patil Institute of Engineering, Management & Research, Akurdi, Pune. B.E. project, 2026-27.</p>
-      </section>
+        <div>
+          <section>
+            <h2>Bank network</h2>
+            {BANKS.map((b, k) => {
+              const status = round?.banks[k].status
+              return (
+                <div className="trust" key={b}>
+                  <div className="row"><span><i className="dot" style={{ background: BANK_COLOR[b] }} />{b}</span><span className={`pill ${status === 'offline' ? 'hold' : 'approve'}`}>{status === 'offline' ? 'Offline' : 'Online'}</span></div>
+                  {trust && <><Bar value={trust[k]} color={BANK_COLOR[b]} /><span className="quiet">Trust in step {step}: {pct(trust[k])}</span></>}
+                </div>)
+            })}
+            <Link to="/train/aurora">Open training</Link>
+          </section>
+          <section>
+            <h2>Selected transaction</h2>
+            {!shown ? <p className="quiet">Nothing scored yet.</p> : <>
+              <p><b>{shown.transaction_id}</b>, {shown.bank}. Risk {riskText(shown.risk)}: {DECISION[shown.decision].toLowerCase()}.</p>
+              <Reasons items={shown.reasons} />
+            </>}
+          </section>
+        </div>
+      </div>
     </>
   )
 }

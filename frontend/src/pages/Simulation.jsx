@@ -13,7 +13,7 @@ const FIRST = 35, LAST = 49
 /** How good the warning is in this setup, over all data splits. */
 function alarmText(splits) {
   const right = splits.filter((s) => s.after).length, wrong = splits.reduce((n, s) => n + s.before, 0)
-  return `The warning needs at least 5 confirmed frauds. In this setup it noticed the change in ${right} of ${splits.length} data splits and gave ${wrong} false ${wrong === 1 ? 'warning' : 'warnings'} before it.`
+  return `The warning needs at least 5 confirmed frauds. In this setup it noticed the change in ${right} of ${splits.length} data splits.`
 }
 
 export default function Simulation() {
