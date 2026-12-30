@@ -11,7 +11,49 @@ cd "Final year project"
 ./start.sh
 ```
 
-Open http://localhost:8000. Stop with Ctrl+C. Only the page *Train together* trains models live. All other pages read the saved files in `results/`.
+Open http://localhost:8000. Stop with Ctrl+C. The Central Admin Federation page trains the shared student live. Other pages read saved files or the current federation state.
+
+### Bank analyst demo sign-in
+
+The local demonstration has three backend-configured passcodes; no token setup is needed and the passcodes are not embedded in frontend code.
+
+| Bank | Demo passcode | Demo analyst name |
+|---|---|---|
+| Aurora Bank | `aurora-demo` | Aurora Demo Analyst |
+| Borealis Credit | `borealis-demo` | Borealis Demo Analyst |
+| Cobalt Trust | `cobalt-demo` | Cobalt Demo Analyst |
+
+Central Admin uses a separate login: passcode `central-demo` (identity: FinShield Central Admin). Set `FINSHIELD_CENTRAL_ADMIN_PASSWORD` and optionally `FINSHIELD_CENTRAL_ADMIN_ID` before starting the backend to override it.
+
+Choose a bank and enter its passcode on the sign-in page. The backend returns a signed session that lasts 12 hours. It stays in the current browser tab across refreshes. The backend creates one private signing secret at `backend/.finshield-session-secret` on first login and reuses it after restarts. That file is ignored by Git. A deployment can set `FINSHIELD_SESSION_SECRET` instead. To change a demo passcode or analyst name, set `FINSHIELD_AURORA_ANALYST_PASSWORD` / `FINSHIELD_AURORA_ANALYST_ID` (and the matching `BOREALIS` or `COBALT` variables) before starting the backend.
+
+For Windows PowerShell, start from the project folder and run:
+
+```powershell
+$env:FINSHIELD_ARTIFACTS = "results/synthetic"
+$env:PYTHONPATH = "backend"
+venv\Scripts\python.exe -m uvicorn app:app --app-dir backend --port 8001
+```
+
+Open `http://127.0.0.1:8001`. Keep using port 8001 if another server already occupies 8000. Restart the backend after pulling or editing login code; the browser can keep serving a newer frontend while an older backend process is still running.
+
+The Bank Analyst portal exposes only the signed-in bank's payments, alerts, reports, and teacher workspace. Central workflow, trust, simulation, monitoring, and results APIs require a separate central admin session. If the backend rejects an expired or changed session, FinShield clears it and returns to the correct login page with an explanation.
+
+The app still runs the demonstration scoring service and in-process bank workflow on one host. Bank scoping prevents analysts from retrieving another bank's records through the app API, and verified feedback is sent to bank training as transaction IDs and labels for local feature lookup. These demo passcodes are public project credentials, so they are for local demonstrations only. They do not make the single-host demo equivalent to a production deployment where bank data never reaches a central host.
+
+### Train and score the generated synthetic dataset
+
+The generated card dataset has its own training script and saved model bundle. From PowerShell:
+
+```powershell
+venv\Scripts\python.exe tools\generate_synthetic_dataset.py
+venv\Scripts\python.exe tools\train_synthetic_model.py
+$env:FINSHIELD_ARTIFACTS = "results/synthetic"
+$env:PYTHONPATH = "backend"
+venv\Scripts\python.exe -m uvicorn app:app --app-dir backend --port 8000
+```
+
+This trains the bank teachers and student on the synthetic data and makes the payment scoring and live training workflow use that bundle. The original Elliptic artifacts stay in `results/`. The saved comparison and research Results page still report the Elliptic experiment, so do not attribute those scores to the synthetic model. See [the synthetic dataset guide](docs/synthetic_dataset.md) for the training setup and limits.
 
 ### With the banks as separate programs
 
@@ -22,6 +64,8 @@ Open http://localhost:8000. Stop with Ctrl+C. Only the page *Train together* tra
 Each bank then runs as its own program and loads only its own file. The website acts as the central server and reaches them
 over HTTP. The *Train together* pages list every message that carried data, with its size. The script prints how to switch a
 bank off; the server then continues with the other two. The result is the same as with `./start.sh` (test TC16).
+
+Bank-node HTTP endpoints are still a localhost-only demonstration interface without service authentication or transport encryption. Do not expose those ports on a network. The analyst keys protect the central website's bank-scoped routes; they do not replace bank-node service credentials, HTTPS, or a deployment-specific review.
 
 What this does and does not show: the programs run on one computer, with no login or encryption. The screen itself goes
 through the website, so an uploaded CSV file passes through it on the way to the bank. The other pages still read the saved
@@ -58,6 +102,7 @@ The front page is a live dashboard: **Start payment stream** replays test transa
 |---|---|
 | `ml/config.py` | All settings |
 | `ml/data.py` | Splits the Elliptic Bitcoin graph into three banks and one shared, unlabelled set |
+| `tools/train_synthetic_model.py` | Trains the bank teachers and deployable student from the generated synthetic card dataset |
 | `ml/models.py` | The GraphSAGE + Transformer teacher and the GraphSAGE student |
 | `ml/teachers.py` | Each bank trains two teachers (XGBoost, GraphSAGE + Transformer) again at every time step |
 | **`ml/trust.py`** | **The four novelties** |

@@ -22,7 +22,7 @@ export default function Research() {
   const main = data.scores[data.main_setup], gains = data.gains[data.main_setup]
   return (
     <>
-      <h1>Our research: whom should a bank trust when fraud changes?</h1>
+      <h1>Trust and Contributions</h1>
       <p className="lead">Banks do not confirm fraud at the same speed. When criminals change their method, the first bank to confirm the new cases knows something the others do not. We test whether trusting that bank more helps everyone.</p>
 
       <section>
@@ -36,7 +36,7 @@ export default function Research() {
 
       <section>
         <h2>Our novelties</h2>
-        <p>Move the sliders. The numbers come from the same code that runs the real system. The fourth novelty, audited trust, has <Link to="/audit">its own page</Link>.</p>
+        <p>Move the sliders. The numbers come from the same code that runs the real system. The fourth novelty, audited trust, has <Link to="/admin/monitoring">its own page</Link>.</p>
         <Playground />
       </section>
 
@@ -44,7 +44,7 @@ export default function Research() {
         <h2>What we found</h2>
         <ol className="findings">
           <li><b>Trusting recent experience works.</b> It raised PR-AUC from {main.equal.pr_auc.toFixed(3)} to {main.temporal.pr_auc.toFixed(3)} and found {Math.round(main.temporal.caught_after)} instead of {Math.round(main.equal.caught_after)} of {Math.round(main.equal.frauds_after)} frauds after the change.</li>
-          <li><b>The usual drift alarm stays silent.</b> It compares how the data looks. When fraud changed, its score was only {data.data_shift.find((d) => d.step === data.shift_step).psi.toFixed(2)}, far below the usual limit of 0.25. Our <Link to="/simulation">fraud change warning</Link> looks at confirmed frauds instead, and it raised a warning in {data.alarms[data.main_setup].filter((s) => s.after).length} of {data.splits} splits.</li>
+          <li><b>The usual drift alarm stays silent.</b> It compares how the data looks. When fraud changed, its score was only {data.data_shift.find((d) => d.step === data.shift_step).psi.toFixed(2)}, far below the usual limit of 0.25. Our <Link to="/admin/simulation">fraud change warning</Link> looks at confirmed frauds instead, and it raised a warning in {data.alarms[data.main_setup].filter((s) => s.after).length} of {data.splits} splits.</li>
         </ol>
       </section>
 
@@ -59,7 +59,7 @@ export default function Research() {
         <h2>What if a bank lies?</h2>
         <p>Trust depends on fraud counts, so a bank could invent frauds. We let Cobalt Trust do that in each of the newest three steps. In the test with an audit, an auditor opens 5 cases per bank and round. A bank with an invented case loses its trust for good.</p>
         <Versus rows={[['All banks are honest', main.finshield], ['Every bank counts the same', main.equal], ['Cobalt claims 200 frauds per step', main.liar], ['The same lie, with our audit', main.liar_audited], ['Cobalt claims 10 frauds per step', main.small_liar], ['The same lie, with our audit', main.small_audited]]} />
-        <p>Without an audit, the big lie pushes the result below equal trust. With the audit, the lying bank was caught in the first round in all {data.caught_in.liar_audited.length} splits, and the damage was gone. <Link to="/audit">Try it yourself</Link>.</p>
+        <p>Without an audit, the big lie pushes the result below equal trust. With the audit, the lying bank was caught in the first round in all {data.caught_in.liar_audited.length} splits, and the damage was gone. <Link to="/admin/monitoring">Try it yourself</Link>.</p>
         <p className="quiet">Known before us: spot checks, sealed reports, and <a href="https://arxiv.org/abs/2504.12577">a check of false data sizes in federated learning</a> (Wu et al., 2025). New here: the checks follow the trust that each case brings, so the biggest gain from lying is checked most. We found no paper that does this for fraud counts, but our search was short.</p>
       </section>
 

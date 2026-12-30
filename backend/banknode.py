@@ -45,8 +45,10 @@ def make_app(bank):
         return Response(bank.sample_csv(), media_type="text/csv")
 
     @app.post("/sample")
-    def sample():
-        bank.use_sample()
+    async def sample(request: Request):
+        raw = await request.body()
+        excluded = unpack(raw)["transaction_ids"] if raw else ()
+        bank.use_sample(excluded)
         return state()
 
     @app.post("/file")
@@ -59,7 +61,7 @@ def make_app(bank):
     async def train(request: Request):
         raw = await request.body()
         extra = unpack(raw) if raw else None
-        await run_in_threadpool(bank.train, None if extra is None else (extra["x"], extra["y"], extra["step"]))
+        await run_in_threadpool(bank.train, extra)
         return state()
 
     @app.get("/teacher.json")

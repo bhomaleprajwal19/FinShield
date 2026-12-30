@@ -55,17 +55,20 @@ class RemoteBank:
     def sample_csv(self):
         return self.call("/sample.csv", method="GET").decode()
 
-    def use_sample(self):
-        self.call("/sample")
+    def use_sample(self, excluded_ids=()):
+        body = pack(transaction_ids=np.asarray(list(excluded_ids), dtype=np.int64)) if excluded_ids else b""
+        self.call("/sample", body)
 
     def upload(self, name, raw):
         self.call("/file?name=" + urllib.parse.quote(name), raw)
 
     def train(self, extra=None):
-        body = b"" if extra is None else pack(x=extra[0], y=extra[1], step=extra[2])
+        # Only identifiers and verified labels cross to the bank process. It resolves
+        # the identifiers against its local rows and keeps feature vectors there.
+        body = b"" if extra is None else pack(transaction_ids=extra["transaction_ids"], y=extra["y"], step=extra["step"])
         self.call("/train", body)
         if extra is not None:
-            self.log(SERVER, self.name, f"{len(extra[1])} decisions of this bank's analysts", len(body))
+            self.log(SERVER, self.name, f"{len(extra['y'])} verified outcome IDs and labels", len(body))
 
     def model_file(self):
         return self.call("/teacher.json", method="GET")

@@ -13,7 +13,7 @@ import numpy as np
 import pandas as pd
 import xgboost as xgb
 
-from scoring import BANKS, FEATURES, RESULTS
+from scoring import ARTIFACTS, BANKS, FEATURES
 
 sys.path.append(str(Path(__file__).resolve().parent.parent / "ml"))
 import trees  # noqa: E402
@@ -21,7 +21,7 @@ import trust  # noqa: E402
 
 DELAYS = [1, 4, 8]           # Aurora confirms fraud after 1 time step, Borealis after 4, Cobalt after 8
 SHARED, REVIEW_SHARE, JOBS = 3, 0.05, 4
-SPLIT = RESULTS / "banks"    # one file per bank, written by ml/split_banks.py
+SPLIT = ARTIFACTS / "banks"    # one file per bank, written by ml/split_banks.py
 
 
 def short_name(k):
@@ -121,22 +121,31 @@ class Bank:
             table.insert(i, name, values[rows])
         return table.to_csv(index=False, float_format="%.6g")
 
-    def use_sample(self):
+    def use_sample(self, excluded_ids=()):
         d, rows = self.own, self.sample()
+        excluded = set(map(int, excluded_ids))
+        if excluded:
+            rows = rows[~np.isin(d["tx_id"][rows], np.fromiter(excluded, dtype=np.int64))]
         self.put_file("Sample file", d["x"][rows], d["y"][rows].astype(int), d["step"][rows])
 
     def upload(self, name, raw):
         table = read_csv(raw)
-        if missing := [c for c in ("step", "fraud") if c not in table]:
+        if missing := [c for c in ("transaction_id", "step", "fraud") if c not in table]:
             raise Problem(f"The column “{missing[0]}” is missing.")
         x = features_of(table)
+        ids = pd.to_numeric(table["transaction_id"], errors="coerce").to_numpy(float)
         y, step = (pd.to_numeric(table[c], errors="coerce").to_numpy(float) for c in ("fraud", "step"))
+        if not np.isfinite(ids).all() or not np.equal(ids, np.floor(ids)).all():
+            raise Problem("The transaction_id column must contain whole numeric payment IDs.")
+        if len(np.unique(ids)) != len(ids):
+            raise Problem("Each transaction_id may appear only once in the training file.")
         if not np.isin(y, (0, 1)).all():
             raise Problem("The column “fraud” may only hold 1 (fraud) and 0 (normal).")
-        if not ((step >= 1) & (step == np.floor(step))).all():
+        if not np.isfinite(step).all() or not ((step >= 1) & (step == np.floor(step))).all():
             raise Problem("The column “step” must hold whole numbers from 1.")
-        if step.max() >= self.step:
-            raise Problem(f"We are living in step {self.step}, so the file cannot hold confirmed cases from step {int(step.max())}.")
+        confirmed_through = self.step - DELAYS[self.k]
+        if step.max() > confirmed_through:
+            raise Problem(f"This bank has confirmed cases only through step {confirmed_through}. The file includes step {int(step.max())}; pending cases cannot be used for training.")
         self.put_file(name, x, y.astype(int), step.astype(int))
 
     def put_file(self, name, x, y, step):
@@ -155,7 +164,22 @@ class Bank:
 
     # ---- the teacher ----
     def train(self, extra=None):
-        """`extra`: payments an analyst has already decided on (x, y, step), before the bank's normal confirmation."""
+        """Resolve verified analyst feedback against this bank's local rows before training."""
+        if extra is not None:
+            ids = np.asarray(extra["transaction_ids"], dtype=np.int64)
+            labels = np.asarray(extra["y"], dtype=np.int8)
+            steps = np.asarray(extra["step"], dtype=np.int64)
+            local = {int(tx_id): i for i, tx_id in enumerate(self.own["tx_id"])}
+            if not (len(ids) == len(labels) == len(steps)):
+                raise Problem("The verified feedback record is incomplete.")
+            try:
+                rows = np.asarray([local[int(tx_id)] for tx_id in ids], dtype=np.int64)
+            except KeyError:
+                raise Problem("A verified payment is not present in this bank's local data.") from None
+            local_steps = self.own["step"][rows]
+            if not np.array_equal(local_steps, steps):
+                raise Problem("The verified payment stage does not match this bank's local record.")
+            extra = (self.own["x"][rows], labels, local_steps)
         with self.lock:
             self.idle()
             if self.info["status"] == "empty":

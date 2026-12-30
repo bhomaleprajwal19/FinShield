@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
-import { Link, NavLink, useParams } from 'react-router-dom'
-import { api, BANK_COLOR, count, pct, riskText, sendFile } from '../api'
+import { Link } from 'react-router-dom'
+import { api, BANK_COLOR, count, downloadFile, pct, riskText, sendFile } from '../api'
+import { useAnalyst } from '../auth'
 import { Bar, Loading } from '../parts'
 
 const SLUGS = ['aurora', 'borealis', 'cobalt']
@@ -27,13 +28,27 @@ function useRound() {
   return { round, error, act, busy }
 }
 
+function useBankRound(bankIndex) {
+  const [round, setRound] = useState(null)
+  const [error, setError] = useState(null)
+  const load = () => api(`/workflow/banks/${bankIndex}/status`).then(setRound, setError)
+  const busy = round?.bank?.status === 'training'
+  useEffect(() => { load() }, [bankIndex])
+  useEffect(() => {
+    if (!busy) return
+    const timer = setInterval(load, 400)
+    return () => clearInterval(timer)
+  }, [busy, bankIndex])
+  const act = async (work) => {
+    setError(null)
+    try { setRound(await work()) } catch (e) { setError(e) }
+  }
+  return { round, error, act, busy }
+}
+
 function Rooms({ round, act, busy }) {
   return (
-    <div className="rooms">
-      <nav aria-label="Banks and server">
-        {round.banks.map((b, k) => <NavLink key={b.name} to={`/train/${SLUGS[k]}`} style={{ '--mark': BANK_COLOR[b.name] }}><b>{b.name}</b><span>{BANK_STATE[b.status]}</span></NavLink>)}
-        <NavLink to="/train/server" style={{ '--mark': '#1b1f24' }}><b>Central server</b><span>{SERVER_STATE[round.server.status]}</span></NavLink>
-      </nav>
+    <div className="rooms central-round-controls">
       <label>We are living in step
         <select value={round.step} disabled={busy} onChange={(e) => act(() => api('/workflow', { step: +e.target.value }))}>
           {Array.from({ length: 15 }, (_, i) => 35 + i).map((s) => <option key={s} value={s}>{s}{s === 43 ? ' (fraud changes)' : ''}</option>)}
@@ -60,18 +75,19 @@ function Traffic({ messages }) {
 }
 
 export function BankRoom() {
-  const k = SLUGS.indexOf(useParams().bank)
-  const { round, error, act, busy } = useRound()
+  const { session } = useAnalyst()
+  const k = session.bank_index
+  const { round, error, act, busy } = useBankRound(k)
   const picker = useRef(null)
   const [learn, setLearn] = useState(false)
+  const download = (path, filename) => act(async () => { await downloadFile(path, filename); return round })
   if (!round || k < 0) return <Loading error={k < 0 ? new Error('there is no such bank') : error} />
-  const b = round.banks[k], base = `/workflow/banks/${k}`
+  if (k !== session.bank_index) return <p className="problem" role="alert">Sign in with the {SLUGS[session.bank_index]} bank analyst key to open this bank's training page.</p>
+  const b = round.bank, base = `/workflow/banks/${k}`
   if (b.status === 'offline') return (
     <>
-      <Rooms {...{ round, act, busy }} />
       <h1>{b.name} is offline</h1>
       <p className="lead">Its program is not running, so it can neither train nor send. The central server can continue with the other banks.</p>
-      <p><Link to="/train/server">Go to the central server</Link></p>
     </>
   )
   const has = b.status !== 'empty', trained = b.status === 'trained' || b.status === 'sent'
@@ -80,22 +96,20 @@ export function BankRoom() {
     e.target.value = ''
     if (file) act(() => sendFile(`${base}/file?name=${encodeURIComponent(file.name)}`, file))
   }
-  const next = round.banks.findIndex((x) => x.status !== 'sent' && x.status !== 'offline')
   return (
     <>
-      <Rooms {...{ round, act, busy }} />
       <h1>{b.name} trains its own teacher</h1>
       <p className="lead">Everything on this page happens inside the bank. {b.name} needs {b.delay} time {b.delay === 1 ? 'step' : 'steps'} to confirm a fraud, so in step {round.step} it only knows its cases up to step {b.confirmed_to}.</p>
       {error && <p className="problem" role="alert">{error.message}</p>}
       <ol className="work-steps">
         <li>
           <h2>Add the confirmed cases</h2>
-          <p>A CSV file with one row per old payment: its details, its time step, and whether it was fraud (1) or normal (0).</p>
+          <p>Use bank-confirmed payments only. The CSV needs a unique transaction ID, payment features, its time step and a fraud label. Payments already in Alerts are kept out; add those outcomes later only after verification.</p>
           <div className="actions">
             <button className="primary" disabled={b.status === 'training'} onClick={() => act(() => api(`${base}/sample`, {}))}>Use the bank's sample file</button>
             <button disabled={b.status === 'training'} onClick={() => picker.current.click()}>Upload a CSV file</button>
             <input ref={picker} type="file" accept=".csv,text/csv" hidden onChange={choose} />
-            <a href={`/api${base}/sample.csv`} download>Download the sample file</a>
+            <button className="link" onClick={() => download(`${base}/sample.csv`, `${SLUGS[k]}_confirmed_cases.csv`)}>Download the sample file</button>
           </div>
           {has && <dl className="facts">
             <div><dt>File</dt><dd>{b.file.name}</dd></div>
@@ -107,15 +121,15 @@ export function BankRoom() {
         </li>
         <li className={has ? '' : 'later'}>
           <h2>Train the teacher</h2>
-          <p>The program builds 200 small decision trees. Each new tree corrects the mistakes of the ones before it. Recent cases count more: a case that is 8 steps old counts half.</p>
+          <p>The bank trains an XGBoost teacher made of 200 boosted decision trees, each limited to depth 6. Later trees correct earlier mistakes. Recent confirmed cases count more; a case 8 steps old has half the weight of a new one.</p>
           {b.decisions > 0
-            ? <label className="tick"><input type="checkbox" checked={learn} onChange={(e) => setLearn(e.target.checked)} /> Also learn from {b.decisions} {b.decisions === 1 ? 'payment' : 'payments'} the bank's analysts have already decided in <Link to="/alerts">Alerts</Link></label>
+            ? <label className="tick"><input type="checkbox" checked={learn} onChange={(e) => setLearn(e.target.checked)} /> Include {b.decisions} verified {b.decisions === 1 ? 'outcome' : 'outcomes'} from <Link to="/alerts">Alerts</Link> in this later training cycle</label>
             : b.delay > 1 && <p className="quiet">Analysts can speed this up. If they decide on alerts from {b.confirmed_to + 1 === round.step - 1 ? `step ${round.step - 1}` : `steps ${b.confirmed_to + 1} to ${round.step - 1}`}, the bank can learn from them here before the normal confirmation arrives.</p>}
           <button className="primary" disabled={b.status !== 'file' && b.status !== 'trained'} onClick={() => act(() => api(`${base}/train?with_decisions=${learn && b.decisions > 0}`, {}))}>{trained ? 'Train again' : 'Train'}</button>
           {(b.status === 'training' || trained) && <div className="progress" aria-live="polite"><Bar value={b.trees / 200} color={BANK_COLOR[b.name]} label={`${b.trees} of 200 trees`} /><span>{b.status === 'training' && !b.trees ? 'Taking the practice exam first' : `${b.trees} of 200 trees`}</span></div>}
           {b.error && <p className="problem" role="alert">{b.error}</p>}
           {trained && <>
-            <p><b>The teacher is ready.</b> It took {b.seconds} seconds and the model is {count(b.model_kb)} KB.{b.learned_decisions > 0 && ` It also learned from ${b.learned_decisions} analyst ${b.learned_decisions === 1 ? 'decision' : 'decisions'}.`} <a href={`/api${base}/teacher.json`} download>Download the teacher</a></p>
+            <p><b>The teacher is ready.</b> It took {b.seconds} seconds and the model is {count(b.model_kb)} KB.{b.learned_decisions > 0 && ` It also learned from ${b.learned_decisions} verified ${b.learned_decisions === 1 ? 'outcome' : 'outcomes'}.`} <button className="link" onClick={() => download(`${base}/teacher.json`, `${SLUGS[k]}_teacher.json`)}>Download the teacher</button></p>
             {b.exam && <p>Exam: we first trained without steps {b.exam.steps.join(' and ')} and then showed them to the model. By reviewing its {count(b.exam.reviewed)} riskiest of {count(b.exam.payments)} payments, the bank would have found {b.exam.caught} of {b.exam.frauds} frauds.</p>}
           </>}
         </li>
@@ -136,10 +150,9 @@ export function BankRoom() {
           )}
           <p><b>Never sent:</b> customer payments, fraud labels, the teacher model.</p>
           <button className="primary" disabled={b.status !== 'trained'} onClick={() => act(() => api(`${base}/send`, {}))}>{b.status === 'sent' ? 'Sent' : 'Send'}</button>
-          {b.status === 'sent' && <p className="next">{next < 0 ? <Link to="/train/server">{round.banks.some((x) => x.status === 'offline') ? 'The banks that are online are done' : 'All three banks are done'}. Go to the central server</Link> : <Link to={`/train/${SLUGS[next]}`}>Next: {round.banks[next].name}</Link>}</p>}
+          {b.status === 'sent' && <p className="quiet">Your teacher contribution has been sent to the central server.</p>}
         </li>
       </ol>
-      <Traffic messages={round.traffic} />
       <p className="quiet">The full system also trains a second, slower teacher in each bank (GraphSAGE and Transformer). It needs several minutes, so this live page leaves it out. The Results page includes it.</p>
     </>
   )
@@ -160,12 +173,12 @@ export function ServerRoom() {
   return (
     <>
       <Rooms {...{ round, act, busy }} />
-      <h1>The central server decides whom to trust</h1>
+      <h1>Federation</h1>
       <p className="lead">It never sees a customer payment or a fraud label. It only has the banks' answers on the shared payments and their fraud counts.</p>
       {(error || server.error) && <p className="problem" role="alert">{error?.message ?? server.error}</p>}
       <table className="inbox">
         <thead><tr><th>Bank</th><th>Answers</th><th className="num">Knows its frauds up to</th></tr></thead>
-        <tbody>{banks.map((b, k) => <tr key={b.name}><td>{b.name}</td><td>{b.status === 'offline' ? 'Offline' : b.status === 'sent' ? `${count(b.answers)} received` : <Link to={`/train/${SLUGS[k]}`}>Not sent yet</Link>}</td><td className="num">step {b.confirmed_to}</td></tr>)}</tbody>
+        <tbody>{banks.map((b) => <tr key={b.name}><td>{b.name}</td><td>{b.status === 'offline' ? 'Offline' : b.status === 'sent' ? `${count(b.answers)} received` : 'Not sent yet'}</td><td className="num">step {b.confirmed_to}</td></tr>)}</tbody>
       </table>
       <button className="primary" disabled={!canBlend || busy} onClick={() => act(() => api('/workflow/server', {}))}>{server.status === 'working' ? 'Working…' : r ? 'Run again' : 'Blend the answers and train the student'}</button>
       <p className="stage" aria-live="polite">{server.stage ? `${server.stage}…` : online < 2 ? 'At least two banks must be online.' : !canBlend ? `${sent} of ${online} banks have sent their answers.` : online < 3 ? 'A bank is offline. The server continues without it.' : ''}</p>
@@ -226,7 +239,7 @@ export function ServerRoom() {
             <tbody>{METHODS.map(([m, name]) => { const s = r.exam.methods[m], best = Math.min(r.exam.frauds, r.exam.reviewed); return (
               <tr key={m} className={m === 'finshield' ? 'ours' : ''}><td>{name}</td><td><div className="barcell wide"><Bar value={s.caught / best} color={m === 'finshield' ? '#1b1f24' : '#a7afb6'} /><b>{s.caught} of {r.exam.frauds}</b></div></td><td className="num">{s.pr_auc === null ? '–' : s.pr_auc.toFixed(3)}</td></tr>) })}</tbody>
           </table></div>
-          <p className="quiet">This is one step. The <Link to="/results">Results page</Link> has the average over all steps and five data splits.</p>
+          <p className="quiet">This is one step. The <Link to="/admin/trust">Trust and Contributions</Link> page has the saved comparisons over all steps and data splits.</p>
         </section>
       </>}
       <Traffic messages={round.traffic} />

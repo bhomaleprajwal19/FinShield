@@ -16,7 +16,7 @@ import numpy as np
 from bank import (DELAYS, SHARED, SPLIT, Bank, Problem, background, features_of, load, read_csv, riskiest,  # noqa: F401
                   rows_of, trees, trust)
 from remote import RemoteBank
-from scoring import BANKS, RESULTS
+from scoring import ARTIFACTS, BANKS
 
 PRACTICE = 40000
 
@@ -56,7 +56,7 @@ class Workflow:
             self.data, self.shared = None, load(SPLIT / "shared.npz")
             self.banks = [RemoteBank(k, url, self.log) for k, url in enumerate(urls)]
         else:
-            self.data = load(RESULTS / "bank_files.npz")
+            self.data = load(ARTIFACTS / "bank_files.npz")
             self.shared = rows_of(self.data, SHARED)
             self.banks = [Bank(k, rows_of(self.data, k), self.shared) for k in range(len(BANKS))]
         self.start(44)
@@ -105,9 +105,9 @@ class Workflow:
     def sample_csv(self, k):
         return self.banks[k].sample_csv()
 
-    def use_sample(self, k):
+    def use_sample(self, k, excluded_ids=()):
         self.idle(k)
-        self.banks[k].use_sample()
+        self.banks[k].use_sample(excluded_ids)
         self.new_file(k)
 
     def upload(self, k, name, raw):
