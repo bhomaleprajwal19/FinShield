@@ -14,8 +14,8 @@ export default function Audit() {
   const send = (path, body, method) => { setBusy(true); return api(path, body, method).then((x) => { setLatest(x); setError(null) }, setError).finally(() => setBusy(false)) }
   return (
     <>
-      <h1>Can a bank lie about its frauds?</h1>
-      <p className="lead">Trust is earned with confirmed frauds. So a bank could invent some, to get more say. An auditor therefore opens a few of its cases in every round. A bank with an invented case loses all trust.</p>
+      <h1>System Monitoring</h1>
+      <p className="lead">Review bank-reported fraud counts, run consistency checks and inspect the audit trail for changes.</p>
       <Round key={r.step} r={r} send={send} busy={busy} />
       {error && <p className="problem">{error.message}</p>}
       <Chain r={r} send={send} busy={busy} />

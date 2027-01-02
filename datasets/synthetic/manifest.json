@@ -1,0 +1,33 @@
+{
+  "dataset": "FinShield synthetic card and account transaction dataset",
+  "version": "1.0",
+  "seed": 20261229,
+  "rows": 50000,
+  "fraud_rows": 750,
+  "fraud_rate": 0.015,
+  "rows_per_step": 1000,
+  "steps": 50,
+  "fraud_rate_per_step": 0.015,
+  "fraud_shift_step": 25,
+  "banks": [
+    "Aurora Bank",
+    "Borealis Credit",
+    "Cobalt Trust"
+  ],
+  "partition_counts": {
+    "Aurora Bank": 14116,
+    "Borealis Credit": 14266,
+    "Cobalt Trust": 14094,
+    "Shared set": 7524
+  },
+  "shared_fraction_target": 0.15,
+  "model_features": 165,
+  "synthetic_only": true,
+  "master_csv": "finshield_synthetic_transactions.csv",
+  "upload_samples_step": 44,
+  "confirmed_through": {
+    "Aurora Bank": 43,
+    "Borealis Credit": 40,
+    "Cobalt Trust": 36
+  }
+}

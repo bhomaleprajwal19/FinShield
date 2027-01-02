@@ -1,0 +1,353 @@
+{
+  "dataset": "FinShield synthetic card and account transactions",
+  "rows": 50000,
+  "frauds": 750,
+  "fraud_rate": 0.015,
+  "scored_rows": 12736,
+  "training_period": [
+    35,
+    49
+  ],
+  "model": "Three delayed bank XGBoost teachers; trust weighted XGBoost student trained on shared teacher predictions",
+  "features": 165,
+  "features_used": [
+    "local_1",
+    "local_2",
+    "local_3",
+    "local_4",
+    "local_5",
+    "local_6",
+    "local_7",
+    "local_8",
+    "local_9",
+    "local_10",
+    "local_11",
+    "local_12",
+    "local_13",
+    "local_14",
+    "local_15",
+    "local_16",
+    "local_17",
+    "local_18",
+    "local_19",
+    "local_20",
+    "local_21",
+    "local_22",
+    "local_23",
+    "local_24",
+    "local_25",
+    "local_26",
+    "local_27",
+    "local_28",
+    "local_29",
+    "local_30",
+    "local_31",
+    "local_32",
+    "local_33",
+    "local_34",
+    "local_35",
+    "local_36",
+    "local_37",
+    "local_38",
+    "local_39",
+    "local_40",
+    "local_41",
+    "local_42",
+    "local_43",
+    "local_44",
+    "local_45",
+    "local_46",
+    "local_47",
+    "local_48",
+    "local_49",
+    "local_50",
+    "local_51",
+    "local_52",
+    "local_53",
+    "local_54",
+    "local_55",
+    "local_56",
+    "local_57",
+    "local_58",
+    "local_59",
+    "local_60",
+    "local_61",
+    "local_62",
+    "local_63",
+    "local_64",
+    "local_65",
+    "local_66",
+    "local_67",
+    "local_68",
+    "local_69",
+    "local_70",
+    "local_71",
+    "local_72",
+    "local_73",
+    "local_74",
+    "local_75",
+    "local_76",
+    "local_77",
+    "local_78",
+    "local_79",
+    "local_80",
+    "local_81",
+    "local_82",
+    "local_83",
+    "local_84",
+    "local_85",
+    "local_86",
+    "local_87",
+    "local_88",
+    "local_89",
+    "local_90",
+    "local_91",
+    "local_92",
+    "local_93",
+    "agg_1",
+    "agg_2",
+    "agg_3",
+    "agg_4",
+    "agg_5",
+    "agg_6",
+    "agg_7",
+    "agg_8",
+    "agg_9",
+    "agg_10",
+    "agg_11",
+    "agg_12",
+    "agg_13",
+    "agg_14",
+    "agg_15",
+    "agg_16",
+    "agg_17",
+    "agg_18",
+    "agg_19",
+    "agg_20",
+    "agg_21",
+    "agg_22",
+    "agg_23",
+    "agg_24",
+    "agg_25",
+    "agg_26",
+    "agg_27",
+    "agg_28",
+    "agg_29",
+    "agg_30",
+    "agg_31",
+    "agg_32",
+    "agg_33",
+    "agg_34",
+    "agg_35",
+    "agg_36",
+    "agg_37",
+    "agg_38",
+    "agg_39",
+    "agg_40",
+    "agg_41",
+    "agg_42",
+    "agg_43",
+    "agg_44",
+    "agg_45",
+    "agg_46",
+    "agg_47",
+    "agg_48",
+    "agg_49",
+    "agg_50",
+    "agg_51",
+    "agg_52",
+    "agg_53",
+    "agg_54",
+    "agg_55",
+    "agg_56",
+    "agg_57",
+    "agg_58",
+    "agg_59",
+    "agg_60",
+    "agg_61",
+    "agg_62",
+    "agg_63",
+    "agg_64",
+    "agg_65",
+    "agg_66",
+    "agg_67",
+    "agg_68",
+    "agg_69",
+    "agg_70",
+    "agg_71",
+    "agg_72"
+  ],
+  "mean_pr_auc": 0.39957818542161205,
+  "mean_frauds_caught_top_5_percent": 13.333333333333334,
+  "steps": [
+    {
+      "step": 35,
+      "transactions": 839,
+      "frauds": 13,
+      "pr_auc": 0.30491650098762324,
+      "caught_in_top_5_percent": 13
+    },
+    {
+      "step": 36,
+      "transactions": 839,
+      "frauds": 14,
+      "pr_auc": 0.5958339221469473,
+      "caught_in_top_5_percent": 14
+    },
+    {
+      "step": 37,
+      "transactions": 874,
+      "frauds": 12,
+      "pr_auc": 0.2799597845170937,
+      "caught_in_top_5_percent": 12
+    },
+    {
+      "step": 38,
+      "transactions": 844,
+      "frauds": 13,
+      "pr_auc": 0.23875416694642165,
+      "caught_in_top_5_percent": 13
+    },
+    {
+      "step": 39,
+      "transactions": 841,
+      "frauds": 15,
+      "pr_auc": 0.526958591517415,
+      "caught_in_top_5_percent": 15
+    },
+    {
+      "step": 40,
+      "transactions": 843,
+      "frauds": 14,
+      "pr_auc": 0.410130578520723,
+      "caught_in_top_5_percent": 13
+    },
+    {
+      "step": 41,
+      "transactions": 836,
+      "frauds": 15,
+      "pr_auc": 0.41620210440462163,
+      "caught_in_top_5_percent": 15
+    },
+    {
+      "step": 42,
+      "transactions": 843,
+      "frauds": 14,
+      "pr_auc": 0.4183278018873266,
+      "caught_in_top_5_percent": 14
+    },
+    {
+      "step": 43,
+      "transactions": 855,
+      "frauds": 13,
+      "pr_auc": 0.2447642720458778,
+      "caught_in_top_5_percent": 10
+    },
+    {
+      "step": 44,
+      "transactions": 856,
+      "frauds": 14,
+      "pr_auc": 0.4680119379447542,
+      "caught_in_top_5_percent": 14
+    },
+    {
+      "step": 45,
+      "transactions": 853,
+      "frauds": 14,
+      "pr_auc": 0.33289288753574464,
+      "caught_in_top_5_percent": 13
+    },
+    {
+      "step": 46,
+      "transactions": 862,
+      "frauds": 13,
+      "pr_auc": 0.285324390757328,
+      "caught_in_top_5_percent": 12
+    },
+    {
+      "step": 47,
+      "transactions": 856,
+      "frauds": 13,
+      "pr_auc": 0.4181860061022177,
+      "caught_in_top_5_percent": 13
+    },
+    {
+      "step": 48,
+      "transactions": 835,
+      "frauds": 14,
+      "pr_auc": 0.5742197895393383,
+      "caught_in_top_5_percent": 14
+    },
+    {
+      "step": 49,
+      "transactions": 860,
+      "frauds": 15,
+      "pr_auc": 0.47919004647074814,
+      "caught_in_top_5_percent": 15
+    }
+  ],
+  "decision_limits": {
+    "35": {
+      "hold": 0.008059312589466572,
+      "check": 0.0005022906698286533
+    },
+    "36": {
+      "hold": 0.0016033261781558394,
+      "check": 0.0004132641479372978
+    },
+    "37": {
+      "hold": 0.0039707450196146965,
+      "check": 0.0006464780308306217
+    },
+    "38": {
+      "hold": 0.007081303745508194,
+      "check": 0.0006183083169162273
+    },
+    "39": {
+      "hold": 0.0028548790141940117,
+      "check": 0.0005317258182913065
+    },
+    "40": {
+      "hold": 0.0025959808845072985,
+      "check": 0.0004126627172809094
+    },
+    "41": {
+      "hold": 0.010860610753297806,
+      "check": 0.0006338098319247365
+    },
+    "42": {
+      "hold": 0.005071576684713364,
+      "check": 0.0005449741729535162
+    },
+    "43": {
+      "hold": 0.0019048646790906787,
+      "check": 0.00047653744695708156
+    },
+    "44": {
+      "hold": 0.0036990472581237555,
+      "check": 0.0004908042028546333
+    },
+    "45": {
+      "hold": 0.002623875392600894,
+      "check": 0.0004940612125210464
+    },
+    "46": {
+      "hold": 0.011487509123980999,
+      "check": 0.0005473676137626171
+    },
+    "47": {
+      "hold": 0.0062482720240950584,
+      "check": 0.0005411909660324454
+    },
+    "48": {
+      "hold": 0.0037870551459491253,
+      "check": 0.0005404582479968667
+    },
+    "49": {
+      "hold": 0.003065029624849558,
+      "check": 0.000371835776604712
+    }
+  },
+  "label_note": "Synthetic labels are generated by the project's designed score; results are synthetic-data results.",
+  "seconds": 57.5
+}

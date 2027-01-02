@@ -16,6 +16,7 @@ const DEMO = [
 
 export default function About() {
   const { data, error } = useApi('/results')
+  const { data: dataset } = useApi('/dataset')
   if (!data) return <Loading error={error} />
   const s = data.scores[data.main_setup], frauds = Math.round(s.finshield.frauds_after)
   const found = [['One model, never updated', s.never_retrained], ['Each bank alone', s.alone], ['FinShield', s.finshield]].map(([n, m]) => [n, Math.round(m.caught_after)])
@@ -41,11 +42,13 @@ export default function About() {
         <table className="short"><tbody>
           <tr><th>Problem</th><td>Banks may not share customer data, and fraud changes faster than some banks can confirm it.</td></tr>
           <tr><th>Idea</th><td>Share answers instead of data, and trust each bank by the frauds it confirmed recently.</td></tr>
-          <tr><th>Data</th><td>203,769 real Bitcoin transactions (the public Elliptic dataset), split into three simulated banks.</td></tr>
-          <tr><th>Models</th><td>XGBoost and GraphSAGE + Transformer as teachers, 150 small decision trees as the student.</td></tr>
-          <tr><th>Main finding</th><td>Trust in recent experience raises PR-AUC from {s.equal.pr_auc.toFixed(3)} to {s.temporal.pr_auc.toFixed(3)}.</td></tr>
+          <tr><th>Scoring data</th><td>{dataset?.rows?.toLocaleString() ?? '…'} {dataset?.dataset ?? 'transactions'}, split into three simulated banks.</td></tr>
+          <tr><th>Models</th><td>{dataset?.synthetic ? 'XGBoost bank teachers and a trust-weighted XGBoost student.' : 'XGBoost and GraphSAGE + Transformer as teachers, 150 small decision trees as the student.'}</td></tr>
+          <tr><th>Elliptic finding</th><td>Trust in recent experience raises PR-AUC from {s.equal.pr_auc.toFixed(3)} to {s.temporal.pr_auc.toFixed(3)}.</td></tr>
+          {dataset?.synthetic && <tr><th>Synthetic mean PR-AUC</th><td>{dataset.mean_pr_auc.toFixed(3)} across steps 35–49; synthetic-data result only.</td></tr>}
           <tr><th>Safety</th><td>An auditor opens a few reported frauds, so a bank cannot gain trust by lying. In our tests a lying bank was caught in the first round.</td></tr>
         </tbody></table>
+        {dataset?.synthetic && <p className="quiet">Payment scoring uses the synthetic dataset. The saved research comparisons below still describe the separate Elliptic experiment.</p>}
       </section>
 
       <section>

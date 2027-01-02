@@ -1,18 +1,18 @@
 import { useState } from 'react'
 import { api, DECISION, pct, riskText, useApi } from '../api'
-import { Links, Loading, Reasons, Why } from '../parts'
+import { FlagReasons, Loading } from '../parts'
 
 const MESSAGE = {
-  approve: ['Payment sent', 'Your payment went through.'],
-  check: ['One more check', 'Please enter the code we sent to your phone.'],
-  hold: ['Payment on hold', 'We are checking this payment and will contact you soon.'],
+  approve: ['Approved', 'The bank can complete the payment.'],
+  check: ['Verification requested', 'The bank can ask the customer for another check.'],
+  hold: ['Held for review', 'The bank can pause the payment for an analyst.'],
 }
 
 export default function BankDemo() {
   const { data: menu, error } = useApi('/transactions')
   const [pick, setPick] = useState(0)
   const [answer, setAnswer] = useState(null)
-  const [state, setState] = useState('ready') // ready, sending, failed
+  const [state, setState] = useState('ready')
   if (!menu) return <Loading error={error} />
   const tx = menu[pick]
   const choose = (i) => { setPick(i); setAnswer(null); setState('ready') }
@@ -20,63 +20,49 @@ export default function BankDemo() {
     setState('sending')
     try { setAnswer(await api('/score', { transaction_id: tx.transaction_id })); setState('ready') } catch { setState('failed') }
   }
-  return (
-    <>
-      <h1>What happens when a customer pays</h1>
-      <p className="lead">The bank keeps its own app. It adds one call to FinShield before it approves a payment.</p>
-      <div className="demo">
-        <section className="till">
-          <h2>{tx.bank}</h2>
-          <label>Payment
-            <select value={pick} onChange={(e) => choose(+e.target.value)}>
-              {menu.map((m, i) => <option key={m.transaction_id} value={i}>{m.bank}: {m.transaction_id}</option>)}
-            </select>
-          </label>
-          <dl><dt>Transaction</dt><dd>{tx.transaction_id}</dd><dt>Time step</dt><dd>{tx.step}</dd></dl>
-          <button className="primary" onClick={pay} disabled={state === 'sending'}>{state === 'sending' ? 'Checking…' : 'Pay'}</button>
-          <div className="receipt" aria-live="polite">
-            {state === 'failed' && <p>The bank could not reach FinShield. Is the service running?</p>}
-            {answer && <><h3>{MESSAGE[answer.decision][0]}</h3><p>{MESSAGE[answer.decision][1]}</p></>}
-          </div>
-          <p className="quiet">Payments are real Bitcoin transactions from the test data. The dataset hides amounts and names, so none are shown.</p>
-        </section>
-
-        <section>
-          <h2>Behind the counter</h2>
-          <ol className="steps">
-            <li><h3>The bank asks</h3><pre>{`POST /api/score\n{ "transaction_id": ${tx.transaction_id} }`}</pre></li>
-            <li className={answer ? '' : 'later'}>
-              <h3>FinShield answers</h3>
-              {answer
-                ? <pre>{`{ "risk": ${answer.risk},\n  "student": ${answer.student},\n  "own_teacher": ${answer.own_teacher},\n  "decision": "${answer.decision}",\n  "reasons": [ ${answer.reasons.length} items ],\n  "model": "${answer.model}" }`}</pre>
-                : <p>Press Pay to see the answer.</p>}
-            </li>
-            <li className={answer ? '' : 'later'}>
-              <h3>The bank acts</h3>
-              {answer
-                ? <p><b>{DECISION[answer.decision]}.</b> {answer.own_teacher !== null && <>The shared student says {riskText(answer.student)} and the bank's own teacher says {riskText(answer.own_teacher)}. The own teacher counts {pct(answer.own_share)}, because that is how much {answer.bank} is trusted in step {answer.step}. Together that is {riskText(answer.risk)}. </>}This bank checks payments from {pct(answer.limits.check, 1)} risk and holds payments from {pct(answer.limits.hold, 1)}.</p>
-                : <p>Payments with 50% risk or more are held, and from 20% they get an extra check. If fraud has just changed and all risks are low, the riskiest 5% are held anyway.</p>}
-            </li>
-          </ol>
-        </section>
+  return <>
+    <h1>One payment</h1>
+    <p className="lead">See how a bank checks a payment with FinShield before deciding what to do.</p>
+    <section className="till payment-start">
+      <h2>1. Customer starts a payment</h2>
+      <label>Example bank payment<select value={pick} onChange={(e) => choose(+e.target.value)}>
+        {menu.map((m, i) => <option key={m.transaction_id} value={i}>{m.bank} · {m.payment_id}</option>)}
+      </select></label>
+      <div className="overview-grid payment-overview">
+        <div><span>Bank</span><b>{tx.bank}</b></div>
+        <div><span>Payment ID</span><b>{tx.payment_id}</b></div>
+        <div><span>Amount</span><b>{tx.amount == null ? 'Not available' : tx.amount.toFixed(2)}</b></div>
+        <div><span>Channel</span><b>{tx.channel}</b></div>
       </div>
-      {answer && (
-        <div className="two">
-          <section><Why answer={answer} /><h2>What moved the score</h2><Reasons items={answer.reasons} /><p className="quiet">0 is average for this dataset. A value of +3 is far above average.</p></section>
-          <section><h2>Who it is linked to</h2><Links center={answer} linked={answer.linked} total={answer.links_total} /></section>
-        </div>
-      )}
-      <section>
-        <h2>What a bank installs</h2>
-        <table>
-          <thead><tr><th>Part</th><th>Where it runs</th><th>What it does</th><th>What leaves the bank</th></tr></thead>
-          <tbody>
-            <tr><td>Scoring service</td><td>Inside the bank</td><td>Holds the small student and the bank's own teacher, and answers each payment</td><td>Nothing</td></tr>
-            <tr><td>Training program</td><td>Inside the bank</td><td>Trains the bank's teachers when new fraud cases are confirmed</td><td>Predictions on shared transactions, and how many frauds it confirmed per step</td></tr>
-          </tbody>
-        </table>
-        <p className="quiet">In this project all three banks and the server run on one computer.</p>
-      </section>
-    </>
-  )
+      <button className="primary" onClick={pay} disabled={state === 'sending'}>{state === 'sending' ? 'Checking…' : 'Pay'}</button>
+      {state === 'failed' && <p className="problem">The bank could not reach FinShield. Check that the service is running.</p>}
+    </section>
+
+    <section className="payment-stage">
+      <h2>2. Bank asks FinShield to assess risk</h2>
+      <p>When you press Pay, the bank sends this payment ID to <code>POST /api/score</code>.</p>
+      {answer && <div className="prediction-grid">
+        <div><span>Shared student prediction</span><b>{riskText(answer.student)}</b></div>
+        <div><span>Bank teacher prediction</span><b>{answer.own_teacher == null ? 'Unavailable' : riskText(answer.own_teacher)}</b></div>
+        <div><span>Teacher weight</span><b>{answer.own_teacher == null ? '0%' : pct(answer.own_share)}</b></div>
+        <div className="prediction-final"><span>Final combined risk</span><b>{riskText(answer.risk)}</b></div>
+      </div>}
+      {answer && <p className="quiet">The bank teacher’s share and the shared student’s share are combined using FinShield’s existing trust weight.</p>}
+    </section>
+
+    <section className="payment-stage">
+      <h2>3. Bank receives the result and acts</h2>
+      {!answer ? <p>Press Pay to see the risk result and the bank’s decision.</p> : <>
+        <div className={`receipt ${answer.decision}`}><h3>{MESSAGE[answer.decision][0]}</h3><p>{MESSAGE[answer.decision][1]}</p><b>{DECISION[answer.decision]} · {riskText(answer.risk)} risk</b></div>
+        <p>Check threshold: {pct(answer.limits.check, 1)}. Hold threshold: {pct(answer.limits.hold, 1)}. Below the check threshold the bank can approve; above it, the bank checks or holds.</p>
+        <FlagReasons items={answer.why_flagged} />
+        <details className="technical-details"><summary>Technical details</summary><pre>{JSON.stringify({transaction_id: answer.transaction_id, risk: answer.risk, student: answer.student, own_teacher: answer.own_teacher, own_share: answer.own_share, decision: answer.decision, limits: answer.limits}, null, 2)}</pre></details>
+      </>}
+    </section>
+
+    <section className="payment-stage">
+      <h2>What a participating bank connects</h2>
+      <p>The bank keeps its payment system and local teacher. Before completing a payment, it calls FinShield with the payment ID or transaction features. FinShield returns the student prediction, bank teacher prediction, combined risk and decision. The bank then approves, verifies or holds the payment.</p>
+    </section>
+  </>
 }
